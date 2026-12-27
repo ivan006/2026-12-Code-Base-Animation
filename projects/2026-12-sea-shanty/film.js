@@ -1,4 +1,4 @@
-// Dock version, song 0:10-0:30. Animation and audio share the song timeline.
+// Dock version, song 0:10-0:40. Animation and audio share the song timeline.
 const LT={L:[.7,-.55],warm:'255,214,150',amb:'#3a4a7a',am:.65,wm:.5,rim:5,sh:[-1.1,.3,.45,7],shc:'#2a1c4a'};
 const hx=(p,q,u)=>'#'+[1,3,5].map(i=>Math.round(lerp(parseInt(p.substr(i,2),16),parseInt(q.substr(i,2),16),u)).toString(16).padStart(2,'0')).join('');
 const WOOD='#8a5232',DK='#4a2a30';
@@ -9,12 +9,12 @@ const barrel=(x,y,r,a)=>{const p=ell(x,y,r,r);solid(p,'#a8673c');stk(p,INK,7);st
 const gull=(x,y,s,f)=>{const p=new Path2D();p.moveTo(x-40*s,y-18*s*f);p.quadraticCurveTo(x-18*s,y-26*s,x,y);p.quadraticCurveTo(x+18*s,y-26*s,x+40*s,y-18*s*f);stk(p,'#f8f4ec',9*s)};
 const splash=(x,y,u)=>{if(u<=0||u>=1)return;for(let i=0;i<9;i++){const a=-PI*(.12+.095*i),d=60+180*u;
   b.fillStyle='#e8f8ff';b.fill(ell(x+Math.cos(a)*d,y+Math.sin(a)*d+240*u*u,18*(1-u),18*(1-u)))}};
-SCN.push({a:10,z:30,draw(songTime){
+SCN.push({a:10,z:40,draw(songTime){
   const t=songTime-10; // elapsed time for the existing dock choreography
   const g=1400,dg=g,k=1,by=(8+15*io(P0(t,15,17)))*Math.sin(t*2.1);
   const phase=(a,z)=>io(P0(t,a,z)), blend=(a,b,u)=>a.map((v,i)=>lerp(v,b[i],u));
   // The hull, cargo, crew and handhold share one moving coordinate system.
-  const dx= t>=10?706.665+38.333*(t-10)+25*Math.max(0,t-14)**2:t<3.8?0:t<5?95*((t-3.8)/1.2)**2:190/2+158.333*(Math.min(t,7)-5)+
+  const dx= t>=10?706.665+38.333*(t-10)+25*Math.max(0,Math.min(t,20)-14)**2+300*Math.max(0,t-20):t<3.8?0:t<5?95*((t-3.8)/1.2)**2:190/2+158.333*(Math.min(t,7)-5)+
     (t>7?158.333*(t-7)-20*(t-7)**2:0);
   const runner=-395+775*(t-4.85), take=6.12, catchAt=6.95;
   const rail=[758+dx,1280+by], jump=P0(t,take,catchAt);
@@ -26,12 +26,12 @@ SCN.push({a:10,z:30,draw(songTime){
     {x:lerp(follow,1225+dx,widen),y:lerp(1110-110*Math.sin(PI*jump),975,widen),
      z:lerp(1.19,.825,widen)};
 
-  const wind=phase(14.55,15.8);
+  const wind=phase(14.55,15.8)-.38*phase(26,28)+.54*phase(28.55,29.35);
   if(t>=10){
     const shot=KF(t,[[10,[1225,975,.825]],[11.32,[986,1113,1.56]],[11.59,[986,1113,1.56]],
       [12.35,[1490,1065,1.91]],[13.53,[1490,1080,2.17]],[14.11,[1480,1035,1.76]],
       [14.78,[1010,1084,1.52]],[15.98,[1190,741,1.14]],[16.75,[1310,941,.79]],
-      [17.82,[1380,1060,.74]],[18.9,[1310,960,.8]],[19.27,[1260,982,1.03]],[20,[1260,910,1.31]]]);
+      [17.82,[1380,1060,.74]],[18.9,[1310,960,.8]],[19.27,[1260,982,1.03]],[20,[1260,910,1.31]],[21.1,[1350,875,1.55]],[21.65,[1360,980,1.13]],[23.43,[1350,972,1.16]],[23.86,[1350,877,1.32]],[24.35,[1270,830,1.85]],[25.1,[1260,910,2.03]],[26.35,[1170,1090,1.54]],[27.62,[1390,1050,1.48]],[28.25,[1370,1020,1.39]],[29.87,[1230,968,.81]]]);
     Object.assign(cam,{x:dx+shot[0],y:shot[1],z:shot[2]});
   }
   const dark=P0(t,6.5,10);
@@ -40,14 +40,14 @@ SCN.push({a:10,z:30,draw(songTime){
   sv();LYR(cam,.12);halo(880,420,520,'255,225,160',.75*(1-.6*dark));b.fillStyle='#fff2c8';b.fill(ell(880,420,80,80));
   SET.cput('c1',180+14*t,330,1.1);
   if(dark>0){SET.cput('c2',1950-970*dark,300,2);SET.cput('c2',-350+450*dark,480,1.6)}rs();
-  const wave=(y0,amp,sp,c1,c2)=>{const p=[];for(let x=-1000;x<=6000;x+=40)p.push([x,y0+amp*Math.sin(x*.016+t*sp)]);
-    p.push([6000,3200],[-1000,3200]);solid(poly(p),LG(b,0,y0,0,y0+600,[[0,c1],[1,c2]]))};
+  const wave=(y0,amp,sp,c1,c2)=>{const p=[];for(let x=-1000;x<=12000;x+=40)p.push([x,y0+amp*Math.sin(x*.016+t*sp)]);
+    p.push([12000,3200],[-1000,3200]);solid(poly(p),LG(b,0,y0,0,y0+600,[[0,c1],[1,c2]]))};
   sv();VIEW(cam.x,cam.y,cam.z);
   // Distant headlands, then the water and its moving reflections.
   for(let j=0;j<2;j++){
     const pts=[[-1600,1400]];
-    for(let x=-1600;x<=6000;x+=40)pts.push([x,1160+j*60+53*Math.sin(x*.006+j*2)+23*Math.cos(x*.014+j)]);
-    pts.push([6000,1400]);solid(poly(pts),j?'#659696':'#90afa9');
+    for(let x=-1600;x<=12000;x+=40)pts.push([x,1160+j*60+53*Math.sin(x*.006+j*2)+23*Math.cos(x*.014+j)]);
+    pts.push([12000,1400]);solid(poly(pts),j?'#659696':'#90afa9');
   }
   wave(1260,10,1.6,'#4f9aa8','#1d4a68');
   for(let i=0;i<64;i++){const x=-1100+hash(i+400)*4200+18*Math.sin(t+i),y=1280+hash(i+800)*420;
@@ -183,7 +183,7 @@ function reef(x,y,size,ink,lit){
   stk(p,DK,Math.max(3,size*.024));
 }
 function passage(t,phase,blend,dx,by){
-  const haul=phase(14.16,14.92)-.36*phase(15.14,15.8)+.36*phase(15.82,16.32);
+  const haul=phase(14.16,14.92)-.36*phase(15.14,15.8)+.36*phase(15.82,16.32)-.6*phase(20.85,21.5)+.46*Math.sin(3*PI*(t-21.5))*phase(21.5,21.68)*(1-phase(23.32,23.5))+.77*phase(28.33,28.92);
   const hold=phase(10.2,11.28), strain=phase(11,11.8)+haul;
   const shipLight=LT;
   sv();TR(dx,by);
@@ -207,7 +207,7 @@ function passage(t,phase,blend,dx,by){
   });
   barrel(1230,1292,108,1260/108);
   const linePts=crew.flat().map((h,i)=>blend([h[0],1245-i*12],h,phase(10+i*.08,11+i*.08)));
-  const windFill=phase(14.55,15.8);const rope=new Path2D();rope.moveTo(735,1300);
+  const windFill=phase(14.55,15.8)-.38*phase(26,28)+.54*phase(28.55,29.35);const rope=new Path2D();rope.moveTo(735,1300);
   rope.quadraticCurveTo(798,1315-152*hold,...linePts[0]);
   for(const pt of linePts.slice(1))rope.lineTo(...pt);
   const end=[1220,877+37*windFill];
@@ -220,11 +220,11 @@ function passage(t,phase,blend,dx,by){
   const open=phase(11.86,12.38)-phase(13.61,14.04);
   const trace=phase(12.38,13.54), point=phase(13.7,14.2);
   C.face=t<10.35||t>13.85&&t<14.6?'talk':'smile';
-  C.ht=.16*open;C.armTop=1;
-  C.hands[1]=ARM([135-125*phase(10,11.5)+93*point,15]);
+  if(t>20.6&&t<21.42)C.face="shock";if(t>28&&t<28.52)C.face="talk";C.ht=.16*open+.12*Math.sin(PI*phase(27.32,27.92));C.armTop=1;
+  C.hands[1]=ARM([135-125*phase(10,11.5)+93*point-90*phase(23.55,24.32)+96*phase(27.65,28.17)-72*phase(28.18,28.53),15]);
   const chartX=1500,chartY=1180,route=[[1476,1172],[1473,1148],[1504,1146],[1551,1153],[1590,1194]];
   const pen=KF(trace,route.map((v,i)=>[i/4,v,lin]));
-  const left=blend(handAt(C,0,1),[1383,1190],open);
+  const left=blend(blend(handAt(C,0,1),[1383,1190],open),[1353,1140],phase(25.1,26.37));
   const right=blend(handAt(C,1,1),pen,open);
   C.hw=[left,right];man(C,1,1400,LT);
   if(open>.001){
@@ -238,25 +238,73 @@ function passage(t,phase,blend,dx,by){
     for(const a of [-1,1])line(poly([[1581,1194-9*a],[1599,1194+9*a]]),'#a83325',5);
     rs();fist(left,1);fist(right,1);
   }
-  // The old chorus motif: separate blue sparks leap across the gap.
-  for(let i=0;i<3;i++){
-    const born=19.03+i*.32,age=t-born;
-    if(age<0)continue;
-    const start=i===1?right:linePts[3],dir=i===1?-1:1;
-    const at=u=>[start[0]+dir*(i===1?418:235)*u,
-      lerp(start[1],870+i*48,u)-(i===1?357:226)*Math.sin(PI*u)];
-    const u=age/1.14;
-    if(u>=1){const q=at(1);POOF(...q,55,t,born+1.14);continue}
-    for(let j=4;j>=0;j--){
-      const q=at(cl(u-j*.055));halo(...q,141-j*22,'120,240,255',.72-j*.14);
+  // Continuous flight from the first chorus pickup, in deck coordinates.
+  const link=phase(25.12,26.43);
+  const L=linePts[3],B=left;
+  const nodes=[.18,.5,.82].map((u,i)=>{
+    const q=blend(L,B,u);q[1]-=18+23*Math.sin(PI*u)+5*Math.sin(t*5-i);
+    return q;
+  });
+  const pulse=(t-26.32)/1.26,echo=(t-28.24)/1.1;
+  if(link>0){
+    const chain=[L,...nodes,B];
+    b.save();b.globalAlpha=link;
+    stk(polyOpen(chain),'#225678',10);stk(polyOpen(chain),'#a4f7ff',5);b.restore();
+    for(const u of [pulse,echo])if(u>=0&&u<=1){
+      const point=KF(u,chain.map((q,j)=>[j/4,q,lin]));
+      halo(...point,100,'93,245,255',.98);
+      solid(ell(...point,10,10),'#fffde8');
     }
-    const [X,Y]=at(u),r=[32,28,24][i]*eo(cl(age/.14));
+  }
+  const flight=(i,time)=>{
+    const born=19.03+i*.32,start=i===1?right:L,dir=i===1?-1:1;
+    const u=cl((time-born)/1.14);
+    const end=[start[0]+dir*(i===1?418:235),870+i*48];
+    if(u<1)return [lerp(start[0],end[0],u),lerp(start[1],end[1],u)-(i===1?357:226)*Math.sin(PI*u)];
+    const v=cl((time-21.5)/2),hop=4*fr(v*3)*(1-fr(v*3));
+    const tip=[right[0],right[1]-29-117*hop];
+    const work=[L[0]+52,L[1]-58-54*(1-hop)];
+    const small=[1320+24*Math.sin(v*PI*3),813+14*Math.cos(v*PI*3)];
+    const dip=20*Math.sin(PI*P0(time,24.44,24.96));
+    const cradle=[1260+(i===0?-48:i===1?48:0),(i===2?902:936)+dip];
+    const target=nodes[[0,2,1][i]];
+    if(i===0)return KF(time,[[born+1.14,end],[20.59,[1332,994]],[21.12,[1207,934]],[21.5,work],[23.5,work],[24.18,[1165,909]],[24.44,cradle],[25.12,cradle],[26.43,target]]);
+    if(i===1)return KF(time,[[born+1.14,end],[20.88,[1435,644]],[21.23,[1660,702]],[21.5,tip],[23.5,tip],[23.81,[1655,682]],[24.12,[1376,669]],[24.44,cradle],[25.12,cradle],[26.43,target]]);
+    if(time<23.5)return KF(time,[[born+1.14,end],[21.04,[1340,849]],[21.5,small],[23.5,small]]);
+    const leap=P0(time,23.68,24.44);
+    const q=blend([1320,856],cradle,leap);q[1]-=268*4*leap*(1-leap);
+    if(time<23.68)return blend(small,[1320,856],io(P0(time,23.5,23.68)));
+    return blend(q,target,io(P0(time,25.12,26.43)));
+  };
+  for(const i of [0,1,2]){
+    const born=19.03+i*.32,age=t-born;if(age<0)continue;
+    const [X,Y]=flight(i,t),place=[.25,.75,.5][i];
+    const flash=Math.max(0,1-5*Math.min(Math.abs(pulse-place),Math.abs(echo-place)));
+    const r=[32,28,24][i]*eo(cl(age/.14))*(1+.22*flash+.16*phase(20.2,21.5)*(1-link));
     if(r<1)continue;
-    const orb=ell(X,Y,r,r);
-    solid(orb,RG(b,X-r*.28,Y-r*.4,0,r*1.48,[[0,'#ffffff'],[.62,'#eaffff'],[1,'#69ddeb']]));
+    for(let j=4;j>=0;j--){
+      const q=flight(i,Math.max(born,t-j*.0627));
+      halo(...q,(141-j*22)*(1+.34*flash),'120,240,255',(.72-j*.14)*(1-.7*phase(20.5,21.5)+.3*flash));
+    }
+    sv();TR(X,Y);
+    if(i===2)RO(2*PI*phase(23.68,24.44));
+    const squash=(phase(24.4,24.54)-phase(24.54,24.81))*.2;
+    SC(1+squash,1-squash);
+    const orb=ell(0,0,r,r);
+    solid(orb,RG(b,-r*.28,-r*.4,0,r*1.48,[[0,'#ffffff'],[.62,'#eaffff'],[1,flash>.5?'#fff49f':'#69ddeb']]));
     stk(orb,'#2aa8c8',4);
-    for(const a of [-1,1])solid(ell(X+r*(dir*.18+a*.24),Y-r*.05,r*.082,r*.16),'#244364');
+    const look=i===2?KF(t,[[20.9,1],[21.16,-1],[21.9,-1],[22.16,1],[22.74,1],[23,-1],[25.1,1]]):i===1?-1:1;
+    const blink=1-.91*Math.max(0,1-Math.abs(t-(i===2?21.12:24.74+i*.1))/.11);
+    for(const a of [-1,1])solid(ell(r*(look*.18+a*.24),-r*.05,r*.082,r*.16*blink),'#244364');
+    if(t>20.82){
+      b.save();b.globalAlpha=phase(20.82,21.02);const smile=new Path2D();smile.moveTo(-.15*r,.23*r);smile.quadraticCurveTo(0,.44*r,.17*r,.23*r);
+      stk(smile,'#244364',2.6);b.restore();
+    }
+    rs();
   }
   rs();
 }
+function polyOpen(points){const p=new Path2D();p.moveTo(...points[0]);for(const v of points.slice(1))p.lineTo(...v);return p}
+
+
 

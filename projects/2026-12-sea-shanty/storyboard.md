@@ -2,7 +2,7 @@
 
 ## Part 2 — Dock departure
 
-The ten-second vertical clip begins at song time 0:10. All times below use the audio.mp3 timeline in this folder. Select Part 2 for the dock or Part 3 for the passage. Animate at 15 fps. Export at 30 fps by displaying each frame twice.
+The ten-second vertical clip begins at song time 0:10. All times below use the audio.mp3 timeline in this folder. Select Part 2 for the dock, Part 3 for the passage or Part 4 for the chorus. Animate at 15 fps. Export at 30 fps by displaying each frame twice.
 
 | Time | Action | Camera and transition | Continuity check |
 |---|---|---|---|
@@ -23,7 +23,7 @@ The verse starts at 19 s while the late sailor is climbing aboard. Keep that ove
 | 26.5–29 s | The ship gathers speed. A real rock matching the chart slips past as the wake lengthens. | Pull back to reveal the safe passage. Track the ship to the right as the rock moves left. | Keep the same crew and cargo aboard. Let the hull rise and settle with the swell. |
 | 29–30 s | Three little blue synapses hop between the crew and captain, trailing light. | Frame the gap between them as the chorus begins. | Continue their flight into Part 4, clear of faces and lettering. |
 
-## Part 4 — The missing link (30–40 s, proposed)
+## Part 4 — The missing link (30–40 s)
 
 | Time | Action | Camera and transition | Continuity check |
 |---|---|---|---|

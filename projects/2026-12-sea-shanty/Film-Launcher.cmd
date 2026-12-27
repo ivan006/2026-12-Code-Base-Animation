@@ -26,10 +26,11 @@ if not exist "%studio%" (
 if exist "%root%\tools\ffmpeg\ffmpeg.exe" set "FFMPEG=%root%\tools\ffmpeg\ffmpeg.exe"
 echo Film: "%film%"
 set "launcher=%~f0"
-echo Starting render monitor...
+:choosePart
+echo.
 node -e "const s=require('fs').readFileSync(process.env.launcher,'utf8');eval(s.slice(s.lastIndexOf('// NODE START')+13))"
+if %errorlevel% equ 42 goto choosePart
 if errorlevel 1 goto fail
-pause
 exit /b 0
 :fail
 echo Render failed. Check the message above and make sure Node.js is available.
@@ -49,7 +50,7 @@ const rl=require('readline').createInterface({input:process.stdin,output:process
 const lines=rl[Symbol.asyncIterator]();
 async function pick(prompt,n){
  while(true){
-  process.stdout.write(prompt+' (1-'+n+', Q to cancel): ');
+  process.stdout.write(prompt+' (1-'+n+', Q to quit): ');
   const x=await lines.next(),s=(x.value||'').trim();
   if(x.done||/^q$/i.test(s))process.exit(0);
   if(/^\d+$/.test(s)&&Number(s)>=1&&Number(s)<=n)return Number(s);
@@ -180,8 +181,10 @@ p.on('close',code=>{
  show(true);
  console.log('Total render time: '+clock(elapsed)+' ('+(elapsed/1000).toFixed(1)+' seconds)');
  console.log('Saved '+out);
+ process.exitCode=42; // Return to the picker after a successful export.
  if(process.env.FILM_TEST!=='1')spawn('explorer.exe',[out],{detached:true,stdio:'ignore'}).unref()
 });
 }
 main().catch(e=>{console.error(e.message);process.exitCode=1});
+
 
