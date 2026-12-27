@@ -1,10 +1,12 @@
-// Test clip: song 0:10-0:20, "There once was a ship that set to sea". Vertical 1080x1920.
+﻿// Test clip: song 0:10-0:20, "There once was a ship that set to sea". Vertical 1080x1920.
 const LT={L:[.7,-.55],warm:'255,214,150',amb:'#3a4a7a',am:.65,wm:.5,rim:5,sh:[-1.1,.3,.45,7],shc:'#2a1c4a'};
-SCN.push({a:0,z:10,draw(t){
+SCN.push({a:0,z:31,draw(t){
   const g=1400,k=1.1,by=14*Math.sin(t*2.1);
-  const cam={x:KF(t,[[0,540],[3.8,540],[4.6,740],[6.4,740],[7.3,540]]),
-    y:KF(t,[[0,960],[3.8,960],[4.6,1160],[6.4,1160],[7.3,960]]),
-    z:KF(t,[[0,1],[3.8,1.07],[4.6,1.45],[6.4,1.52],[7.3,1],[10,1.05]])};
+  // one camera key per row: time, x, y, zoom
+  const K=[[0,540,960,1],[3.8,540,960,1.07],[4.6,860,840,1.45],[6.4,860,840,1.52],[7.3,540,960,1],[10,540,960,1.05],
+    [10.9,290,840,1.45],[11.9,290,840,1.5],[12.7,860,840,1.45],[14.6,860,840,1.52],[15.5,540,960,1],[19,540,960,1.04],
+    [20,540,1020,1.03],[24.5,540,1020,1.06],[25.3,540,960,1],[28,540,1000,1.02],[31,540,1020,1.06]];
+  const cam={x:KF(t,K.map(r=>[r[0],r[1]])),y:KF(t,K.map(r=>[r[0],r[2]])),z:KF(t,K.map(r=>[r[0],r[3]]))};
   b.fillStyle=LG(b,0,0,0,1300,[[0,'#3f6fb0'],[.6,'#8cc4d8'],[1,'#ffd9a0']]);BIG(b);
   SET.cloud('c1','#fff6e0','#f2d4c0','#b8a0c0',1);
   sv();LYR(cam,.12);halo(880,420,520,'255,225,160',.75);b.fillStyle='#fff2c8';b.fill(ell(880,420,80,80));
@@ -33,11 +35,11 @@ SCN.push({a:0,z:10,draw(t){
   const pull=Math.sin(t*PI*1.2),men=[['sailor',165],['sailor_b',365]].map(([c,x],i)=>{
     const Q=stand({c,x,g,k,v:'side',t:t+i*.4}),h=Math.sin(t*PI*1.2-i*.35);
     const p=[x+85*k-30*h*k,g-235*k+10*h];Q.hw=[[p[0]+16,p[1]-14],[p[0]-8,p[1]+4]];
-    Q.tilt=-.06-.09*h;Q.face=t>8.2?'talk':'smile';if(t>8.2&&hash(Math.floor(t*6)+i)<.5)Q.face='smile';
+    Q.tilt=-.06-.09*h;Q.face=((t>8.2&&t<10)||t>19)&&hash(Math.floor(t*6)+i)>.45?'talk':'smile';
     return {Q,p}});
   // the head studies his plans, facing away
-  const C=stand({c:'top_hat_man',x:860,g,k,v:'34',t});C.face=(t>4.8&&t<6.2)?'talk':'smile';
-  C.head=[0,7*pul(t,5.2)];const q=[948,g-245*k+5*Math.sin(t*2)];C.hw=[null,q];
+  const C=stand({c:'top_hat_man',x:860,g,k,v:'34',t});C.face=((t>4.8&&t<6.2)||(t>12&&t<14.5)||t>19)&&hash(Math.floor(t*5))>.35?'talk':'smile';
+  C.head=[0,7*pul(t,5.2)];const q=[948,g-245*k+5*Math.sin(t*2)-38*P0(t,11.9,12.4)*(1-P0(t,14.4,15))];C.hw=[null,q];
   man(C,k,g,LT);
   solid(rrect(q[0]-34,q[1]-72,104,118,8),'#f6ead0');stk(rrect(q[0]-34,q[1]-72,104,118,8),INK,5);
   for(let i=0;i<4;i++)line(poly([[q[0]-14,q[1]-44+i*22],[q[0]+48,q[1]-44+i*22]]),'#5a6a9a',4);
@@ -45,6 +47,12 @@ SCN.push({a:0,z:10,draw(t){
   for(const m of men)man(m.Q,k,g,LT);
   const rope=new Path2D();rope.moveTo(592,620+6*pull);rope.lineTo(men[1].p[0],men[1].p[1]);rope.lineTo(men[0].p[0],men[0].p[1]);
   stk(rope,'#c9a46a',11);for(const m of men)fist(m.p,k);
+  // chorus: sparks try to cross from the hands to the head, then fizzle
+  for(let n=0;n<8;n++){const T=19.3+n*1.45,u=(t-T)/1.1;if(u<0||u>1.45)continue;
+    const back=n%2,x0=back?800:440,x1=back?650:610,at=v=>[lerp(x0,x1,v),1010-190*Math.sin(PI*v*.75)];
+    if(u<1){for(let j=4;j>=0;j--){const p=at(cl(u-j*.07));halo(p[0],p[1],150-j*22,'120,240,255',.8-j*.14)}
+      const p=at(u);b.fillStyle='#eaffff';b.fill(ell(p[0],p[1],28,28));stk(ell(p[0],p[1],28,28),'#2aa8c8',5)}
+    else{const e=at(1);POOF(e[0],e[1],55,t,T+1.1)}}
   rs();
   wave(1665,24,2.4,'#3f8a9c','#12314e');
   rs();
