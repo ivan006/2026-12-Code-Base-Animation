@@ -133,5 +133,15 @@ The crew spends days hauling water out of the hold. Every bucketful ends up back
 | 130–132 s | The battlefield shrinks into the speaker’s fingertip. The deck rattles. | Follow his gaze straight down to the floorboards. | Save the crew reveal for the question. |
 | 132–134 s | Two synapses help the stuck secretary pop free. | Stay with the floor committee. | The secretary is in the middle. |
 | 134–135.7 s | The secretary sharpens his pencil and looks up at the sailors. | Move in on his face. | The soapbox speaker listens. |
-| 135.7–139.53 s | The secretary asks the sailors to repeat their pleas once more. | Pull back during the question to include the seated captain and both sailors. Keep the secretary visible through the last word. | The crew watches the secretary. |
-| 139.53–140 s | The dark-hatted sailor looks over first. Red Cap returns the glance. | Cut to the two seated sailors and hold their eye contact. | Start Part 15 on the shared look. |
+| 135.7–139.53 s | The secretary asks the sailors to repeat their pleas once more. | Pull back during the question to include the seated captain and both sailors. Keep the secretary visible through the last word and begin a gentle zoom toward the sailors. | The crew watches the secretary. |
+| 139.53–140 s | The dark-hatted sailor looks over first. Red Cap returns the glance. | Continue the same zoom as the seated sailors exchange a look. | Start Part 15 on the shared look. |
+
+## Part 15 — Finally, someone listens (140–150 s, built, awaiting review)
+
+| Time | Action | Camera and transition | Continuity check |
+|---|---|---|---|
+| 140–142 s | Red Cap inhales and hops over the captain as the captain slides between the sailors. | Continue the shared look and widen for the hop. | Clear the captain’s crown. |
+| 142–144 s | Red Cap makes his case. The dark-hatted sailor cups a hand to whisper corroboration into the other ear. | Move from one speaker to the other. | The captain’s eyes follow the testimony. |
+| 144–146 s | The secretary scribbles with a smoking pencil. The captain asks for quiet and sees the flooded hold, damaged bucket and deckhand. | Follow the evidence up to the captain. | Keep the memory inside a bubble on the real deck. |
+| 146–148 s | The captain removes his hat, revealing flattened hair, and puts a hand to his heart. | Move closer on his change of expression. | Keep the hat in his other hand. |
+| 148–150 s | The crew joins hands, the synapses pile on and the gull adds its foot. | Pull back as golden signals run across the hull. | Keep the captain bareheaded for the chorus handoff. |

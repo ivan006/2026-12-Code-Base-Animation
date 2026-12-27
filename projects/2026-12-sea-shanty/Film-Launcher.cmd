@@ -77,8 +77,93 @@ const known=ranges.length>0&&ranges.length===(js.match(/SCN\.push\(/g)||[]).leng
 const available=i=>!known||ranges.some(m=>+m[1]<10*i+lengthAt(i)&&+m[2]>10*i);
 console.log('Animation and audio use the same timestamps.');
 for(let i=0;i<count;i++)console.log('  Part '+(i+1)+'   '+(10*i)+'s - '+Number((10*i+lengthAt(i)).toFixed(3))+'s'+(available(i)?'':' (no animation)'));
+console.log(`  ${count+1}. Merge latest parts`);
+
 let part;
-while(!available((part=await pick('Choose part',count))-1))console.log('No animation here yet. Choose another part.');
+while(true){
+ const choice=await pick('Choose option',count+1);
+
+ if(choice===count+1){
+  const files=fs.readdirSync(film).sort().reverse();
+  const selected=[];
+
+  for(let i=1;i<=count;i++){
+   const prefix='Part-'+String(i).padStart(2,'0')+'-720p-';
+   const latest=files.find(n=>n.startsWith(prefix)&&n.endsWith('.mp4'));
+
+   if(latest)selected.push(latest);
+   else {
+     const name=`Blank-Part-${i}.mp4`;
+     const [w,h]=[cfg.w??1920,cfg.h??1080];
+     const size=[w,h].map(x=>2*Math.round(x*720/Math.min(w,h)/2)).join('x');
+
+     require('child_process').execFileSync(
+      process.env.FFMPEG||'ffmpeg',
+      ['-hide_banner','-loglevel','error','-stats','-y','-f','lavfi','-i',`color=black:s=${size}:r=${fps===15?30:fps}`,
+       '-f','lavfi','-i','anullsrc=r=44100:cl=stereo',
+       '-t',String(lengthAt(i-1)),
+       '-c:v','libx264','-pix_fmt','yuv420p',
+       '-c:a','aac',file(name)],
+      {stdio:'inherit'}
+     );
+     selected.push(name);
+    }
+  }
+
+  if(selected.length!==count){
+   console.log('Render missing parts first.');
+   continue;
+  }
+
+  const stamp=new Date().toISOString().replace(/[:.]/g,'-');
+  const list=file('.merge-'+stamp+'.txt');
+  const output=file('Merged-'+stamp+'.mp4');
+
+  fs.writeFileSync(list,selected.map(n=>"file '"+n+"'").join('\n'));
+
+  try {
+   const inputs=selected.flatMap(n=>['-i',file(n)]);
+
+   const filters=selected.map((n,i)=>
+    `[${i}:v]fps=30,settb=AVTB,setpts=PTS-STARTPTS,setsar=1[v${i}];`+
+    `[${i}:a]aresample=48000,aformat=channel_layouts=stereo,asetpts=PTS-STARTPTS[a${i}]`
+   ).join(';');
+
+   const streams=selected.map((n,i)=>
+    `[v${i}][a${i}]`
+   ).join('');
+
+   require('child_process').execFileSync(
+    process.env.FFMPEG||'ffmpeg',
+    [
+     '-hide_banner','-loglevel','error','-stats',
+     ...inputs,
+     '-filter_complex',
+     filters+';'+streams+
+      `concat=n=${selected.length}:v=1:a=1[v][a]`,
+     '-map','[v]','-map','[a]',
+     '-c:v','libx264','-crf','18',
+     '-c:a','aac','-b:a','192k',
+     output
+    ],
+    {stdio:'inherit'}
+   );
+
+   console.log('Saved '+output);
+  }finally{
+   fs.unlinkSync(list);
+  }
+
+  continue;
+ }
+
+ if(available(choice-1)){
+  part=choice;
+  break;
+ }
+
+ console.log('No animation here yet.');
+}
 const W=Number(cfg.w??1920),H=Number(cfg.h??1080);
 const dims=n=>[W,H].map(x=>2*Math.round(x*n/Math.min(W,H)/2));
 const quality=720;

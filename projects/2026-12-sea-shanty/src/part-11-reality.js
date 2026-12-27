@@ -44,7 +44,7 @@ function part11(s,next){
   b.font=FD(96);b.textAlign='center';b.fillStyle='#ffe2a0';b.fillText('DIPLOMACY',270,1500);
   const plank=poly([[end-510,g-13],[end,g+sag-13],[end,g+sag+20],[end-510,g+20]]);
   solid(plank,'#c99358');stk(plank,INK,6);
-  {
+  if(next?.crew)next.crew();else{
   const grab=ph(106.65,107.1),hit=ph(108.06,108.84);
   const hands=[];
   for(let i=0;i<2;i++){

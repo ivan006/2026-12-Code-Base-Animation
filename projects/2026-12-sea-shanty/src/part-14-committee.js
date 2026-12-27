@@ -39,6 +39,13 @@ function part14(s){
     const pivot=captain?P.hip[1]:P.hip[1]-(i?191:93);
     // The plank starts at x=195, thirteen units above the deck.
     solid(ell(dest,floor,83,6),'#40223488');
+    // Fold the knees upward even when a foot rests on the higher plank.
+    P.noL0=P.noL1=true;
+    for(const d of [-1,1]){
+      const fx=dest+d*99,fy=(fx>=195?1287:1300)-6;
+      const sole=limb(b,[dest+d*33,hip-8],[fx,fy],82.6,{s:-d},11.5,8.5);
+      solid(ell(sole[0]+d*4,sole[1],15,6),INK)
+    }
     TR(dest-x,hip-pivot);
     P.v='34';P.fl=0;P.head=[0,0];
     P.tilt=captain?.08:i?.09-.15*turn:.05+.023*turn;
@@ -46,9 +53,7 @@ function part14(s){
     P.face=captain?'mad':listeningFace14(P.c,i,turn);
     for(let j=0;j<2;j++){
       const d=j?1:-1;
-      const footX=dest+d*101,footFloor=footX>=195?1287:1300;
-      P.feet[j]=[x+d*101,P.hip[1]+footFloor-hip-5];
-      P.hands[j]=ARM([d*17,15])
+      P.hands[j]=ARM([d*26,20])
     }
     return 0
   }
@@ -71,7 +76,7 @@ function listeningFace14(c,i,u){
   }
   return face
 }
-function committee14(s,ph,jaw,round){
+function committee14(s,ph,jaw,round,action={}){
   if(s<131.36)return;
   const rescue=ph(133.18,133.68),tug=Math.sin(PI*rescue),arrive=ph(133.82,134.48);
   const shake=(1-rescue)*Math.sin(41*s)*ph(131.36,131.75);
@@ -83,7 +88,7 @@ function committee14(s,ph,jaw,round){
   rs();
   for(let j=0;j<3;j++){
     const u=ph(131.72+j*.28,132.17+j*.28);
-    if(!u)continue;
+    if(!u||action.leave===1)continue;
     const stuck=j===1?1-rescue:0,scale=.68;
     const x=[421,526,637][j]+(j===0?47:j===2?-53:0)*ph(132.67,133.16)*(1-rescue);
     const y=floor-44+71*(1-u)+25*stuck-66*tug*(j===1?1:.18)-20*Math.sin(PI*u);
@@ -99,15 +104,15 @@ function committee14(s,ph,jaw,round){
       hands[0]=[-43,18-29*ask-10*jaw];
     }
     sv();for(const q of ALL){q.beginPath();q.rect(300,1090,480,floor-1095);q.clip()}
-    TR(x,y);SC(scale,scale);RO(j===1?shake*.14-.13*ask-.08*jaw:(1-j)*(.24*reach-.37*tug));
+    TR(x,y);SC(scale*(1-(action.leave||0)),scale*(1-(action.leave||0)));RO(j===1?shake*.14-.13*ask-.08*jaw:(1-j)*(.24*reach-.37*tug));
     blueSynapse({id:'committee'+j,jaw:j===1?jaw:0,round,face:stuck>.1||j===1&&scratch?'panic':ask&&s<139.53?'talk':'smile',look:j===2?-1:1-2*ask,hands,squash:.045*jaw*(j===1)});
     if(arrive&&j===0){
       sv();TR(-29,35);SC(arrive*.76,arrive*.76);RO(-.15);
       box(-37,-27,74,55,'#355670',4);box(-31,-25,64,48,'#fff0bc',3);
       for(const y of [-13,-3,7])stk(polyOpen([[-22,y],[22,y]]),'#826d55',2);rs()}
     if(j===1&&arrive){
-      sv();TR(43,hands[1][1]);SC(arrive,arrive);RO(.43+scratch*(-.24+.13*Math.sin(33*s)));
-      box(-8,-112,16,140,'#ffbd3c',3);box(-9,-121,18,20,'#e98980',3);
+      sv();TR(43,hands[1][1]);SC(arrive,arrive);RO(.43+(action.note||0)*(.88+.22*Math.sin(s*38))+scratch*(-.24+.13*Math.sin(33*s)));
+      SC(1,1-.46*(action.note||0));box(-8,-112,16,140,'#ffbd3c',3);box(-9,-121,18,20,'#e98980',3);
       solid(poly([[-8,28],[8,28],[0,52]]),'#ffe5a7');solid(poly([[-3,44],[3,44],[0,53]]),INK);
       if(scratch>.2){box(-14,33,28,20,'#5b888b',3);for(let a=0;a<4;a++){
         const v=fr(s*3+a*.25);solid(ell(14+v*27,41-28*v+50*v*v,5*(1-v),3),'#ffd069')}}
