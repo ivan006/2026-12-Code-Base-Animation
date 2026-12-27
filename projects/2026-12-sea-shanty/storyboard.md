@@ -80,6 +80,16 @@ The crew spends days hauling water out of the hold. Every bucketful ends up back
 
 | Time | Action | Camera and transition | Continuity check |
 |---|---|---|---|
-| 80–83 s | The sailor drops the mop. Both hands hop and spin in turn. | Push in from the plank to the pair. | Carry the gull, plank wobble and unattended wheel across the cut. |
-| 83–86.65 s | They sing face to face and each gestures to himself. | Tighten on their duet. | The mop stays on deck. |
+| 80–83 s | The sailor drops the mop. The sailors prance around each other in six quick skips, trading the lead on the two crossings. | Push in from the plank to the pair. | Carry the gull, plank wobble and unattended wheel across the cut. |
+| 83–86.65 s | They keep bouncing face to face as they sing and each gestures to himself. | Tighten on their duet. | The mop stays on deck. |
 | 86.65–90 s | Each imagines himself steering. | Tilt up to both thought bubbles as the dream border appears. | Keep both bubbles visible into the chorus. |
+
+## Part 10 — Too many captains (90–100 s, built, awaiting review)
+
+| Time | Action | Camera and transition | Continuity check |
+|---|---|---|---|
+| 90–92 s | The two thought bubbles merge. Both sailors get captain hats and grab one wheel. | Flash into a bow view. | Carry the dream border throughout. |
+| 92–94 s | The sailors wrestle for control as barrels roll and the gull skids backwards. | Hold the wheel at centre and roll the deck. | Keep the sailors on opposite sides. |
+| 94–96 s | Three synapses intervene. The smallest catches a spoke. | Push in on the wheel. | Follow the same spoke around. |
+| 96–98 s | Red Cap steers while his mate takes the line. The sail fills and the smallest flies free. | Level the deck and widen. | Two guides stay beside the crew. |
+| 98–100 s | The ship clears the rocks. The little synapse lands on the gull. | Move in for the landing. | Stay in the dream for the chorus tail. |

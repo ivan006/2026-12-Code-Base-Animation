@@ -1,8 +1,5 @@
 // ===== SHARED | Timeline, ship motion and camera =====
-SCN.push({a:10,z:90,draw(songTime){
-  if(songTime>=80){part9(songTime);return}
-  if(songTime>=70){part8(songTime);return}
-  if(songTime>=61.4){part7(songTime);return}
+function drawEarlyVoyage(songTime){
   const t=songTime-10; // elapsed time for the existing dock choreography
   const crest=io(P0(t,46.3,47.52))*(1-io(P0(t,47.52,48.56)));
   const g=1400,dg=g,k=1,by=-206*crest+(8+15*io(P0(t,15,17)))*Math.sin(t*2.1);
@@ -187,8 +184,4 @@ SCN.push({a:10,z:90,draw(songTime){
   }
   dreamFrame(songTime,dream);
   if(songTime>=60)part7Open(songTime);
-}});
-
-
-
-// Shared silhouette for the chart symbol and the reef that passes the bow.
+}
