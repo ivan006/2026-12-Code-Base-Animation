@@ -75,3 +75,11 @@ The crew spends days hauling water out of the hold. Every bucketful ends up back
 | 73.5-76 s | The captain inches to the end. The plank bows and a shark fin circles below. | Tilt down past his boots to the fin. | His arms windmill for balance. |
 | 76-78 s | He spins round and jabs a finger at the ship: "as good as sank." | Push in on his face. | Feet stay on the plank. |
 | 78-80 s | The unattended wheel spins and a rock looms ahead. The sailors swap a worried look. A gull lands on the plank and it dips. | Whip to the wheel, then pull back to show the rock and the captain together. | Carry the wobble into Part 9. |
+
+## Part 9 — Two would-be captains (80–90 s, built, awaiting review)
+
+| Time | Action | Camera and transition | Continuity check |
+|---|---|---|---|
+| 80–83 s | The sailor drops the mop. Both hands hop and spin in turn. | Push in from the plank to the pair. | Carry the gull, plank wobble and unattended wheel across the cut. |
+| 83–86.65 s | They sing face to face and each gestures to himself. | Tighten on their duet. | The mop stays on deck. |
+| 86.65–90 s | Each imagines himself steering. | Tilt up to both thought bubbles as the dream border appears. | Keep both bubbles visible into the chorus. |

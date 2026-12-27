@@ -54,7 +54,8 @@ function dreamFrame(time,amount){
 }
 
 // ===== SHARED | Timeline, ship motion and camera =====
-SCN.push({a:10,z:80,draw(songTime){
+SCN.push({a:10,z:90,draw(songTime){
+  if(songTime>=80){part9(songTime);return}
   if(songTime>=70){part8(songTime);return}
   if(songTime>=61.4){part7(songTime);return}
   const t=songTime-10; // elapsed time for the existing dock choreography
@@ -877,7 +878,7 @@ function part7(s){
 }
 
 // ===== PART 8 | 70-80s | Walk the plank (times are song seconds) =====
-function part8(s){
+function part8(s,next){
   if(s<70.5){part7(s);const u=P0(s,70.1,70.5);
     if(u>0){for(let i=0;i<14;i++){const a=i*PI*2/14,r=200+750*u;solid(ell(540+r*Math.cos(a),960+r*1.5*Math.sin(a),50*(1-u),50*(1-u)),'#e4fbff')}
       b.save();b.globalAlpha=u*u;b.fillStyle='#f4fdff';BIG(b);b.restore()}
@@ -886,7 +887,7 @@ function part8(s){
   const cx=KF(s,[[71.8,640],[75.4,1060]]);
   const K=[[70.5,[250,930,1.8]],[71.19,[250,930,1.85]],[71.2,[720,1100,1.15]],[71.9,[720,1100,1.15]],[73.4,[760,1050,1.05]],
     [74.2,[880,1230,1.15]],[75.9,[900,1230,1.2]],[76.2,[1050,940,1.9]],[77.9,[1050,940,2.05]],[78.15,[-70,1100,1.8]],[78.7,[-70,1100,1.8]],[79.3,[610,1050,.7]],[80,[610,1050,.7]]];
-  const c=KF(s,K),sway=8*Math.sin(s*2);
+  const c=next?next.camera:KF(s,K),sway=8*Math.sin(s*2);
   b.fillStyle=LG(b,0,0,0,1500,[[0,'#2a3050'],[.6,'#66708c'],[1,'#f0b887']]);BIG(b);
   SET.cloud('c2','#8a8aa0','#666684','#44446a',1);
   sv();SET.cput('c2',300+20*s%200,300,1.8);SET.cput('c2',900-10*s%200,520,1.4);rs();
@@ -918,7 +919,7 @@ function part8(s){
     for(let i=0;i<5;i++){const v=fr(s*1.3+i*.21);drip(x-40+i*20,gy-260+v*v*250,6*(1-v))}
   }
   // crew: Red Cap watches, his mate prods with the mop
-  const R=stand({c:'red_cap_sailor',x:s<71.2?250:111,g,k:1,v:'34',t:s});R.face=s<71?'smile':s<78.6?'mad':'shock';
+  if(next)next.crew();else{  const R=stand({c:'red_cap_sailor',x:s<71.2?250:111,g,k:1,v:'34',t:s});R.face=s<71?'smile':s<78.6?'mad':'shock';
   if(s>=71.2&&s<71.7){R.hands[1]=ARM([150-110*land,15]);R.armTop=1}
   man(R,1,g,LT);
   if(s<71.2){const h=headAt(R,1),u=P0(s,70.55,70.95);if(u>0&&u<1)drip(h[0]+16,h[1]+15-305*(1-u*u),16);splash(h[0]+16,h[1],P0(s,70.95,71.2))}
@@ -933,6 +934,30 @@ function part8(s){
     const grip=[shoulder[0]+28+27*push,shoulder[1]+85-26*rest];
     const along=d=>[grip[0]+d*cs,grip[1]+d*sn];
     M.hw=[grip,along(56)];man(M,1,g,LT);
+    wetMop(s,grip,angle,along,cx);
+    fist(grip,1,angle);fist(M.hw[1],1,angle);
+  }
+
+  } // end Part 8 crew
+  box(-300,g-135,950,20,'#7a4a32');
+  const hull=poly([[-400,g],[760,g],[690,1650],[-300,1650]]);solid(hull,LG(b,0,g,0,1650,[[0,'#a8673c'],[.12,'#8a4c30'],[1,'#4a2430']]));stk(hull,INK,7);
+  b.font=FD(96);b.textAlign='center';b.fillStyle='#ffe2a0';b.fillText('DIPLOMACY',240,1500);
+  // shark fin circling under the plank
+  if(s>73.6){const fx=960+210*Math.sin(s*2.2),d=Math.cos(s*2.2)>0?1:-1,fy=1530-60*ph(73.6,74.4);
+    const f=poly([[fx-70*d,fy+60],[fx+15*d,fy-75],[fx+25*d,fy-15],[fx+75*d,fy+60]]);solid(f,'#5d6b7c');stk(f,INK,6)}
+  sea(1580,24,'#3f7a8c','#12263e');
+  // the gull lands on the end of the plank
+  if(s>78.4){const u=ph(78.4,79),x=lerp(1450,1125,u),y=lerp(700,g+sag-45,u);
+    solid(ell(x,y,38,28),'#f8f4ec');stk(ell(x,y,38,28),INK,4);solid(ell(x-30,y-28,20,20),'#f8f4ec');stk(ell(x-30,y-28,20,20),INK,4);
+    solid(poly([[x-48,y-32],[x-78,y-24],[x-48,y-18]]),'#e7b14a');solid(ell(x-34,y-33,4,4),INK);
+    if(u<1)gull(x+10,y-20,1.6,Math.sin(s*18));else{line(poly([[x-10,y+27],[x-10,y+45]]),'#e7b14a',6);line(poly([[x+12,y+27],[x+12,y+45]]),'#e7b14a',6)}}
+  rs();
+  vg(.35,'#1a1c40');
+  if(s<70.8){b.save();b.globalAlpha=1-P0(s,70.5,70.8);b.fillStyle='#f4fdff';BIG(b);b.restore()}
+}
+
+function wetMop(s,grip,angle,along,cx){
+    const push=io(P0(s,71.67,71.98))-io(P0(s,72.12,72.48))+io(P0(s,72.55,72.92))-io(P0(s,73.14,73.66));
     const [X,Y]=along(139);
     sv();TR(...grip);RO(angle);
     box(-95,-9,233,18,'#b37640',8);
@@ -949,23 +974,65 @@ function part8(s){
     }
     const v=fr((s-71.2)*1.62);
     if(v<.86)drip(X+35+lag,Y+91+142*v*v,8*(1-v));
-    fist(grip,1,angle);fist(M.hw[1],1,angle);
-  }
+}
 
-  // hull, rail
-  box(-300,g-135,950,20,'#7a4a32');
-  const hull=poly([[-400,g],[760,g],[690,1650],[-300,1650]]);solid(hull,LG(b,0,g,0,1650,[[0,'#a8673c'],[.12,'#8a4c30'],[1,'#4a2430']]));stk(hull,INK,7);
-  b.font=FD(96);b.textAlign='center';b.fillStyle='#ffe2a0';b.fillText('DIPLOMACY',240,1500);
-  // shark fin circling under the plank
-  if(s>73.6){const fx=960+210*Math.sin(s*2.2),d=Math.cos(s*2.2)>0?1:-1,fy=1530-60*ph(73.6,74.4);
-    const f=poly([[fx-70*d,fy+60],[fx+15*d,fy-75],[fx+25*d,fy-15],[fx+75*d,fy+60]]);solid(f,'#5d6b7c');stk(f,INK,6)}
-  sea(1580,24,'#3f7a8c','#12263e');
-  // the gull lands on the end of the plank
-  if(s>78.4){const u=ph(78.4,79),x=lerp(1450,1125,u),y=lerp(700,g+sag-45,u);
-    solid(ell(x,y,38,28),'#f8f4ec');stk(ell(x,y,38,28),INK,4);solid(ell(x-30,y-28,20,20),'#f8f4ec');stk(ell(x-30,y-28,20,20),INK,4);
-    solid(poly([[x-48,y-32],[x-78,y-24],[x-48,y-18]]),'#e7b14a');solid(ell(x-34,y-33,4,4),INK);
-    if(u<1)gull(x+10,y-20,1.6,Math.sin(s*18));else{line(poly([[x-10,y+27],[x-10,y+45]]),'#e7b14a',6);line(poly([[x+12,y+27],[x+12,y+45]]),'#e7b14a',6)}}
-  rs();
-  vg(.35,'#1a1c40');
-  if(s<70.8){b.save();b.globalAlpha=1-P0(s,70.5,70.8);b.fillStyle='#f4fdff';BIG(b);b.restore()}
+// ===== PART 9 | 80–90 s | Two would-be captains =====
+function part9(s){
+  const ph=(a,z)=>io(P0(s,a,z));
+  const camera=KF(s,[[80,[610,1050,.7]],[80.95,[350,1000,1.19]],
+    [82.9,[350,1000,1.28]],[84.85,[350,953,1.48]],[86.6,[350,850,1.32]],
+    [88.5,[350,740,1.12]],[89.95,[350,565,1.36]]]);
+  part8(s,{camera,crew:()=>duet9(s,ph)});
+  dreamFrame(s,ph(89.35,90));
+}
+function duet9(s,ph){
+  const g=1300,drop=ph(80.35,80.88);
+  // Set down the same wet mop. Let its cotton touch the deck first.
+  const M=stand({c:'sailor',x:590,g,k:1,v:'side',t:s});
+  const shoulder=handAt({...M,hands:[[0,0],[0,0]]},1,1);
+  const grip=[shoulder[0]+28,lerp(shoulder[1]+59,g-46,drop)];
+  const angle=.39-.62*drop,along=d=>[grip[0]+d*Math.cos(angle),grip[1]+d*Math.sin(angle)];
+  const claim=ph(84.9,85.55)-ph(86.55,87.1);
+  for(let i=0;i<2;i++){
+    const t=s-i*.18,u=ph(81+i*.18,82.22+i*.18);
+    const turn=2*PI*u+PI*i*ph(82.46,82.91);
+    const hop=Math.sin(PI*u),beat=Math.max(0,Math.sin((t-82.75)*PI*2))**2*ph(82.8,83.3);
+    const x=lerp(i?590:111,i?500:200,u),y=g-86*hop-21*beat;
+    const P=stand({c:i?'sailor':'red_cap_sailor',x,g:y,k:1,v:i?'side':'34',t:s});
+    const open=[[82.94,83.22],[83.31,83.63],[83.72,84.09],[84.19,84.81],[85,85.27],[85.35,85.58],[85.68,86.04],[86.15,86.53],[86.66,87.35],[87.49,88.88]].some(([a,z])=>s>=a&&s<z);
+    P.face=t<80.52?(i?'mad':'shock'):open?'talk':'smile';
+    P.tilt=.12*hop-.085*beat+.08*claim;
+    const raise=ph(82.83,83.38),proud=ph(86.5,87.14);
+    P.hands=[ARM([-8-83*hop-raise*36-proud*83,0]),ARM([9+81*hop+raise*56+proud*66,0])];
+    if(claim>0){const h=handAt({...P,hands:[[0,0],[0,0]]},1,1);P.hw=[null,[h[0]+105-85*claim,h[1]+56-9*claim]]}
+    if(i&&s<80.45)P.hw=[grip,along(56)];
+    sv();TR(x,0);SC((Math.cos(turn)<0?-1:1)*(.68+.32*Math.abs(Math.cos(turn))),1);TR(-x,0);man(P,1,y,LT);rs();
+    if(hop>.1)for(const side of [-1,1]){
+      const arc=new Path2D();arc.ellipse(x,y-180,168*hop,34,0,side<0?PI:0,(side<0?PI:0)+1.32);
+      stk(arc,'#fff1c6',5)}
+    if(s>83&&s<85.35){
+      const v=fr((s-83)*1.24+i*.5),nx=x+(i?1:-1)*(80+54*v),ny=835-220*v;
+      const r=13*Math.sin(PI*v);solid(ell(nx,ny,r,r*.68),'#ffe390');
+      line(poly([[nx+r,ny],[nx+r,ny-3*r],[nx+2*r,ny-2.6*r]]),'#ffe390',r*.42)}
+  }
+  wetMop(s,grip,angle,along,1060);
+  if(s<80.45){fist(grip,1,angle);fist(along(56),1,angle)}
+  // Their identical daydreams rise separately and meet on the chorus.
+  for(let i=0;i<2;i++){
+    const a=86.65+i*.48,u=ph(a,a+.57),x=i?557:143;
+    for(let j=0;j<3;j++){
+      const r=(10+6*j)*ph(a-.38+j*.12,a-.13+j*.12);
+      if(r>0)solid(ell(lerp(i?500:200,x,j/2),745-59*j,r,r),'#cffaff')}
+    if(!u)continue;
+    sv();TR(x,419+10*Math.sin(s*3+i));SC(u,u);
+    halo(0,0,260,'102,237,255',.6);
+    const o=ell(0,0,183,192);solid(o,'#284565');stk(o,'#baffff',10);
+    sv();for(const q of ALL){q.beginPath();q.ellipse(0,0,179,187,0,0,2*PI);q.clip()}
+    const H=stand({c:i?'sailor':'red_cap_sailor',x:0,g:384,k:1,v:'34',t:s});
+    H.face='smile';H.hw=[[-91,85],[91,85]];man(H,1,384,LT);
+    sv();TR(0,146);RO(.27*Math.sin(s*4+i));
+    for(let j=0;j<8;j++){RO(PI/4);box(-6,-139,12,139,'#b87342')}
+    stk(ell(0,0,110,110),'#e2a45a',19);solid(ell(0,0,23,23),'#ffdc80');rs();
+    fist([-91,85],1,0);fist([91,85],1,0);rs();rs();
+  }
 }

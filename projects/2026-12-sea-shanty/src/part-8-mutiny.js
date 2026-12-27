@@ -1,5 +1,5 @@
 // ===== PART 8 | 70-80s | Walk the plank (times are song seconds) =====
-function part8(s){
+function part8(s,next){
   if(s<70.5){part7(s);const u=P0(s,70.1,70.5);
     if(u>0){for(let i=0;i<14;i++){const a=i*PI*2/14,r=200+750*u;solid(ell(540+r*Math.cos(a),960+r*1.5*Math.sin(a),50*(1-u),50*(1-u)),'#e4fbff')}
       b.save();b.globalAlpha=u*u;b.fillStyle='#f4fdff';BIG(b);b.restore()}
@@ -8,7 +8,7 @@ function part8(s){
   const cx=KF(s,[[71.8,640],[75.4,1060]]);
   const K=[[70.5,[250,930,1.8]],[71.19,[250,930,1.85]],[71.2,[720,1100,1.15]],[71.9,[720,1100,1.15]],[73.4,[760,1050,1.05]],
     [74.2,[880,1230,1.15]],[75.9,[900,1230,1.2]],[76.2,[1050,940,1.9]],[77.9,[1050,940,2.05]],[78.15,[-70,1100,1.8]],[78.7,[-70,1100,1.8]],[79.3,[610,1050,.7]],[80,[610,1050,.7]]];
-  const c=KF(s,K),sway=8*Math.sin(s*2);
+  const c=next?next.camera:KF(s,K),sway=8*Math.sin(s*2);
   b.fillStyle=LG(b,0,0,0,1500,[[0,'#2a3050'],[.6,'#66708c'],[1,'#f0b887']]);BIG(b);
   SET.cloud('c2','#8a8aa0','#666684','#44446a',1);
   sv();SET.cput('c2',300+20*s%200,300,1.8);SET.cput('c2',900-10*s%200,520,1.4);rs();
@@ -40,7 +40,7 @@ function part8(s){
     for(let i=0;i<5;i++){const v=fr(s*1.3+i*.21);drip(x-40+i*20,gy-260+v*v*250,6*(1-v))}
   }
   // crew: Red Cap watches, his mate prods with the mop
-  const R=stand({c:'red_cap_sailor',x:s<71.2?250:111,g,k:1,v:'34',t:s});R.face=s<71?'smile':s<78.6?'mad':'shock';
+  if(next)next.crew();else{  const R=stand({c:'red_cap_sailor',x:s<71.2?250:111,g,k:1,v:'34',t:s});R.face=s<71?'smile':s<78.6?'mad':'shock';
   if(s>=71.2&&s<71.7){R.hands[1]=ARM([150-110*land,15]);R.armTop=1}
   man(R,1,g,LT);
   if(s<71.2){const h=headAt(R,1),u=P0(s,70.55,70.95);if(u>0&&u<1)drip(h[0]+16,h[1]+15-305*(1-u*u),16);splash(h[0]+16,h[1],P0(s,70.95,71.2))}
@@ -55,6 +55,30 @@ function part8(s){
     const grip=[shoulder[0]+28+27*push,shoulder[1]+85-26*rest];
     const along=d=>[grip[0]+d*cs,grip[1]+d*sn];
     M.hw=[grip,along(56)];man(M,1,g,LT);
+    wetMop(s,grip,angle,along,cx);
+    fist(grip,1,angle);fist(M.hw[1],1,angle);
+  }
+
+  } // end Part 8 crew
+  box(-300,g-135,950,20,'#7a4a32');
+  const hull=poly([[-400,g],[760,g],[690,1650],[-300,1650]]);solid(hull,LG(b,0,g,0,1650,[[0,'#a8673c'],[.12,'#8a4c30'],[1,'#4a2430']]));stk(hull,INK,7);
+  b.font=FD(96);b.textAlign='center';b.fillStyle='#ffe2a0';b.fillText('DIPLOMACY',240,1500);
+  // shark fin circling under the plank
+  if(s>73.6){const fx=960+210*Math.sin(s*2.2),d=Math.cos(s*2.2)>0?1:-1,fy=1530-60*ph(73.6,74.4);
+    const f=poly([[fx-70*d,fy+60],[fx+15*d,fy-75],[fx+25*d,fy-15],[fx+75*d,fy+60]]);solid(f,'#5d6b7c');stk(f,INK,6)}
+  sea(1580,24,'#3f7a8c','#12263e');
+  // the gull lands on the end of the plank
+  if(s>78.4){const u=ph(78.4,79),x=lerp(1450,1125,u),y=lerp(700,g+sag-45,u);
+    solid(ell(x,y,38,28),'#f8f4ec');stk(ell(x,y,38,28),INK,4);solid(ell(x-30,y-28,20,20),'#f8f4ec');stk(ell(x-30,y-28,20,20),INK,4);
+    solid(poly([[x-48,y-32],[x-78,y-24],[x-48,y-18]]),'#e7b14a');solid(ell(x-34,y-33,4,4),INK);
+    if(u<1)gull(x+10,y-20,1.6,Math.sin(s*18));else{line(poly([[x-10,y+27],[x-10,y+45]]),'#e7b14a',6);line(poly([[x+12,y+27],[x+12,y+45]]),'#e7b14a',6)}}
+  rs();
+  vg(.35,'#1a1c40');
+  if(s<70.8){b.save();b.globalAlpha=1-P0(s,70.5,70.8);b.fillStyle='#f4fdff';BIG(b);b.restore()}
+}
+
+function wetMop(s,grip,angle,along,cx){
+    const push=io(P0(s,71.67,71.98))-io(P0(s,72.12,72.48))+io(P0(s,72.55,72.92))-io(P0(s,73.14,73.66));
     const [X,Y]=along(139);
     sv();TR(...grip);RO(angle);
     box(-95,-9,233,18,'#b37640',8);
@@ -71,23 +95,4 @@ function part8(s){
     }
     const v=fr((s-71.2)*1.62);
     if(v<.86)drip(X+35+lag,Y+91+142*v*v,8*(1-v));
-    fist(grip,1,angle);fist(M.hw[1],1,angle);
-  }
-
-  // hull, rail
-  box(-300,g-135,950,20,'#7a4a32');
-  const hull=poly([[-400,g],[760,g],[690,1650],[-300,1650]]);solid(hull,LG(b,0,g,0,1650,[[0,'#a8673c'],[.12,'#8a4c30'],[1,'#4a2430']]));stk(hull,INK,7);
-  b.font=FD(96);b.textAlign='center';b.fillStyle='#ffe2a0';b.fillText('DIPLOMACY',240,1500);
-  // shark fin circling under the plank
-  if(s>73.6){const fx=960+210*Math.sin(s*2.2),d=Math.cos(s*2.2)>0?1:-1,fy=1530-60*ph(73.6,74.4);
-    const f=poly([[fx-70*d,fy+60],[fx+15*d,fy-75],[fx+25*d,fy-15],[fx+75*d,fy+60]]);solid(f,'#5d6b7c');stk(f,INK,6)}
-  sea(1580,24,'#3f7a8c','#12263e');
-  // the gull lands on the end of the plank
-  if(s>78.4){const u=ph(78.4,79),x=lerp(1450,1125,u),y=lerp(700,g+sag-45,u);
-    solid(ell(x,y,38,28),'#f8f4ec');stk(ell(x,y,38,28),INK,4);solid(ell(x-30,y-28,20,20),'#f8f4ec');stk(ell(x-30,y-28,20,20),INK,4);
-    solid(poly([[x-48,y-32],[x-78,y-24],[x-48,y-18]]),'#e7b14a');solid(ell(x-34,y-33,4,4),INK);
-    if(u<1)gull(x+10,y-20,1.6,Math.sin(s*18));else{line(poly([[x-10,y+27],[x-10,y+45]]),'#e7b14a',6);line(poly([[x+12,y+27],[x+12,y+45]]),'#e7b14a',6)}}
-  rs();
-  vg(.35,'#1a1c40');
-  if(s<70.8){b.save();b.globalAlpha=1-P0(s,70.5,70.8);b.fillStyle='#f4fdff';BIG(b);b.restore()}
 }
