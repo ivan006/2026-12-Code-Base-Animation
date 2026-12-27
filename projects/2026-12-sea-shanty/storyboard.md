@@ -94,3 +94,13 @@ The crew spends days hauling water out of the hold. Every bucketful ends up back
 | 94–96 s | The shortcut ends at a gap. The smallest skids to a stop, clutching its pulse. The others double back. | Stop with the little racer, then widen to show the gap and both friends returning. | The far side stays dark. The helpers park their pulses in the two nearest junctions. |
 | 96–98 s | The three link up across the gap. They pass the last pulse from one to the next until it reaches the far side. | Follow the handoffs across the bridge. Hold for a beat as the far junction lights up. | Each synapse glows as it receives the pulse. All three junctions are now lit. |
 | 98–100 s | Light races down every branch and bursts like fireworks. The three bounce together in celebration. | Pull back to reveal the whole network, then settle on the trio. | Keep the network glowing into the last beat of the chorus. |
+
+## Part 11 — Back to reality (100–110 s, built, awaiting review)
+
+| Time | Action | Camera and transition | Continuity check |
+|---|---|---|---|
+| 100–101 s | The relay celebration ends in a burst of gold. | Let the flash fill the frame. | Lose the dream border on the return to deck. |
+| 101–103 s | The sailors reach up and discover their ordinary hats. | Hold on their disappointed faces. | No captain hats on the sailors. |
+| 103–106 s | The ship squeezes between two rocks. Even the gull sucks in its belly. | Widen for the channel, then push toward the plank. | Keep the bucket on the rigging. |
+| 106–108 s | The captain wobbles. The sailors haul the plank back in two pulls. | Follow the rope back to the crew. | The gull hops clear. |
+| 108–110 s | The captain tumbles into both sailors. A tiny blue light appears between them. | Hold all three faces in frame. | Begin Part 12 on the glow, without a dream border. |
