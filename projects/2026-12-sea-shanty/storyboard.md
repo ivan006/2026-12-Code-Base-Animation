@@ -33,7 +33,7 @@ The verse starts at 19 s while the late sailor is climbing aboard. Keep that ove
 | 35–38 s | They stretch into a chain from the crew to the captain. Each passes a blue flash to the next. | Follow the flash along the chain, then show the captain noticing it. | Keep the lights below the faces and above the barrel. |
 | 38–40 s | The captain gives a beat and the sailors pull together. The sail fills as all three synapses light up in sequence. | Ease back to the ship as it rises over a swell. | Keep the cloud border until the daydream dissolves during the final syllable. |
 
-## Part 5 — The leaky bucket (40–50 s, proposed revision)
+## Part 5 — The leaky bucket (40–50 s)
 
 The crew spends days hauling water out of the hold. Every bucketful ends up back where it started. The captain has a dry spot under his umbrella.
 
@@ -45,3 +45,13 @@ The crew spends days hauling water out of the hold. Every bucketful ends up back
 | 45–46.6 s | The bucket bottom swings open. Water pours straight back through the hatch. Cut below for the drenched deckhand and the rat surfing back past him. | Let the falling water lead the cut. Give the deckhand a beat to stare up. | The empty bucket stays suspended. End the reaction before the complaint begins. |
 | 46.6–49.4 s | The sailors glare at the dangling bucket, then sing their complaint to the captain. One last drop lands on Red Cap’s nose. | Push in on the singers, keeping the bucket at the edge of frame. | Preserve the existing mouth cues and the sustained final vowel. Keep hands on the line and faces clear. |
 | 49.4–50 s | Widen to reveal the captain perfectly dry beneath a parasol. He raises his free hand to dismiss them. | Carry the raised palm and the final sung note into Part 6. | Keep the corrected hand shape. The parasol is already open when the captain comes into view. |
+
+## Part 6 — A little breeze (50–60 s, proposed)
+
+| Time | Action | Camera and transition | Continuity check |
+|---|---|---|---|
+| 50–52 s | The singers finish the held note. The captain turns his raised palm into a finger wag, then presses that hand over his ear. | Start on the Part 5 wide shot. Push in as he shuts out the crew. | Keep the parasol in his other hand, the broken bucket hanging and the sailors on the hoist. |
+| 52–54.5 s | Red Cap points at the broken bucket. The captain shuts his eyes and sticks his nose in the air. The pennant snaps straight. | Cut from the swinging bucket bottom to the captain’s refusal. Tilt up to the first warning of wind. | His mate keeps tension on the hoist. Red Cap keeps one hand on the line. |
+| 54.5–57 s | Wind races down the sail and flips the parasol inside out. The captain grabs the handle with both hands as his heels lift off the deck. | Follow the gust from the mast to the canopy. Pull back until the dangling boots are visible. | Bend the ribs under load. Keep the hands on the shaft and the shadow on the deck. |
+| 57–59 s | On the long sung note, the ship crests a swell. The captain hangs weightless for a beat. The parasol folds and he drops into a sheet of spray. | Hold the wide silhouette at the crest. Follow him down into the splash. | Let the soaked hat settle a beat after he lands. Keep the ship moving right. |
+| 59–60 s | A stream of water pours off the captain’s hat. Red Cap stifles a grin. Thought bubbles rise above him just before the chorus. | Cut to the reaction and follow the bubbles upward into Part 7. | Keep the synapses out of reality. The dream starts at 60 s. |
