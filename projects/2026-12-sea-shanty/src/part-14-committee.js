@@ -21,6 +21,7 @@ function part14(s){
   const round=ph(136.72,136.9)-ph(137.02,137.14)+ph(138.16,138.32)-ph(139.39,139.54);
   const point=1-ph(131.15,131.65);
   part12(s,{cam,pose:seat,perform(){
+    for(const x of [151,407,-67])seatedLegs14(x);
     sv();TR(610,1189);RO(.17*Math.sin(PI*ph(131.12,132.4)));
     halo(0,0,109,'105,245,255',.64);
     blueSynapse({point,look:-ph(131.2,131.65),face:s<133.6?'shock':'smile',
@@ -41,11 +42,6 @@ function part14(s){
     solid(ell(dest,floor,83,6),'#40223488');
     // Fold the knees upward even when a foot rests on the higher plank.
     P.noL0=P.noL1=true;
-    for(const d of [-1,1]){
-      const fx=dest+d*99,fy=(fx>=195?1287:1300)-6;
-      const sole=limb(b,[dest+d*33,hip-8],[fx,fy],82.6,{s:-d},11.5,8.5);
-      solid(ell(sole[0]+d*4,sole[1],15,6),INK)
-    }
     TR(dest-x,hip-pivot);
     P.v='34';P.fl=0;P.head=[0,0];
     P.tilt=captain?.08:i?.09-.15*turn:.05+.023*turn;
@@ -118,5 +114,16 @@ function committee14(s,ph,jaw,round,action={}){
         const v=fr(s*3+a*.25);solid(ell(14+v*27,41-28*v+50*v*v,5*(1-v),3),'#ffd069')}}
       rs()}
     rs()
+  }
+}
+// Seated knees are in front of the coat. The plank is 13 units above deck.
+function seatedLegs14(x){
+  const y=x>=195?1284:1297;
+  for(const d of [-1,1]){
+    const fx=x+d*89,fy=(fx>=195?1287:1300)-6;
+    const hip=[x+d*22,y-8];
+    b.save();b.shadowColor='#ffe2ac';b.shadowBlur=3;
+    const foot=limb(b,hip,[fx,fy],82.6,{s:-d},12,9);
+    b.restore();solid(ell(foot[0]+d*5,foot[1],15,6),INK)
   }
 }

@@ -136,12 +136,14 @@ The crew spends days hauling water out of the hold. Every bucketful ends up back
 | 135.7–139.53 s | The secretary asks the sailors to repeat their pleas once more. | Pull back during the question to include the seated captain and both sailors. Keep the secretary visible through the last word and begin a gentle zoom toward the sailors. | The crew watches the secretary. |
 | 139.53–140 s | The dark-hatted sailor looks over first. Red Cap returns the glance. | Continue the same zoom as the seated sailors exchange a look. | Start Part 15 on the shared look. |
 
-## Part 15 — Finally, someone listens (140–150 s, built, awaiting review)
+## Part 15 — Finally heard (140–150 s, revised animation, awaiting review)
+
+The crew stays seated. The synapses quietly observe throughout.
 
 | Time | Action | Camera and transition | Continuity check |
 |---|---|---|---|
-| 140–142 s | Red Cap inhales and hops over the captain as the captain slides between the sailors. | Continue the shared look and widen for the hop. | Clear the captain’s crown. |
-| 142–144 s | Red Cap makes his case. The dark-hatted sailor cups a hand to whisper corroboration into the other ear. | Move from one speaker to the other. | The captain’s eyes follow the testimony. |
-| 144–146 s | The secretary scribbles with a smoking pencil. The captain asks for quiet and sees the flooded hold, damaged bucket and deckhand. | Follow the evidence up to the captain. | Keep the memory inside a bubble on the real deck. |
-| 146–148 s | The captain removes his hat, revealing flattened hair, and puts a hand to his heart. | Move closer on his change of expression. | Keep the hat in his other hand. |
-| 148–150 s | The crew joins hands, the synapses pile on and the gull adds its foot. | Pull back as golden signals run across the hull. | Keep the captain bareheaded for the chorus handoff. |
+| 140–142 s | The dark-hatted sailor tries to explain. His lip trembles and he bursts into tears. | Push in from the shared look. | Match the seated poses from Part 14. |
+| 142–144 s | He leans onto Red Cap’s shoulder. Red Cap starts patting his back. | Widen to include both friends. | Keep the sailor’s hips grounded through the sobs. |
+| 144–146 s | Red Cap struggles to hold back tears while comforting his friend. | Move in on Red Cap’s eyes. | Keep the dark hat clear of the tears. |
+| 146–148 s | The captain gasps as he takes in their distress. | Pan across and ease in on his face. | The top hat stays on. |
+| 148–150 s | His shoulders sink. He puts a hand over his heart and a single tear rolls down his cheek. | Ease back enough to see his hand. | Hold the captain’s reaction into Part 16. |
