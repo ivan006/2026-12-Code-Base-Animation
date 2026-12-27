@@ -64,4 +64,14 @@ The crew spends days hauling water out of the hold. Every bucketful ends up back
 | 62–64 s | Below deck, the stranded deckhand points at a jammed pump. One synapse follows the pipe up, one taps the crew’s rope and the smallest rings the captain’s brass bell with its whole body. | Follow the signal up the pipe to the bell. Hold for the tiny rebound. | Use the same flooded hold, lantern and rat on the ladle. Give each synapse one job. |
 | 64–66 s | The captain tosses his parasol aside and joins the sailors on the pump handle. Their first downstroke fires a jet over the rail. | Cut on the bell strike to the crew leaning together. Follow the jet into the air. | The captain joining in is Red Cap’s wish. Keep the glowing border visible. |
 | 66–68 s | The deckhand lifts the rat on its ladle through the hatch. The rat tips onto the water jet and surfs over the rail, wide-eyed. | Match the falling handle to the rising ladle. Track the rat in a clean arc. | Keep the rat outside the pipe. Show the ladle landing on the water. |
-| 68–70 s | Pull back to a cutaway of the ship. The crew pumps above, the water level falls below and the three synapses flash in rhythm. The rat salutes from its ladle out on the sea. | Hold the whole mechanism in view through the last beat. | The chorus runs to 71 s. Keep the dream intact at 70 s and return to reality in Part 8. |
+| 68–70 s | Pull back to a cutaway of the ship. The crew pumps above, the water level falls below and the three synapses flash in rhythm. Push in on the rat as it laughs from its ladle out on the sea. | Hold the whole mechanism in view through the last beat. | The chorus runs to 71 s. Keep the dream intact at 70 s and return to reality in Part 8. |
+
+## Part 8 - Walk the plank (70-80 s, built, awaiting review)
+
+| Time | Action | Camera and transition | Continuity check |
+|---|---|---|---|
+| 70-71.2 s | The rat’s last laugh shakes the dream border until it pops. Back on deck, a drip lands on Red Cap’s nose and he scowls. | Burst the border on the final syllable and cut to the drip. | Real deck, broken bucket hanging, captain soaked. No synapses. |
+| 71.2-73.5 s | A sailor slams a plank over the rail. The other prods the captain forward with a mop. | Low angle on the plank hitting, then track the march. | The plank drop lands on "plank". |
+| 73.5-76 s | The captain inches to the end. The plank bows and a shark fin circles below. | Tilt down past his boots to the fin. | His arms windmill for balance. |
+| 76-78 s | He spins round and jabs a finger at the ship: "as good as sank." | Push in on his face. | Feet stay on the plank. |
+| 78-80 s | The unattended wheel spins and a rock looms ahead. The sailors swap a worried look. A gull lands on the plank and it dips. | Whip to the wheel, then pull back to show the rock and the captain together. | Carry the wobble into Part 9. |

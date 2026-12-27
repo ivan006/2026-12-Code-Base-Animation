@@ -1,5 +1,6 @@
 // ===== SHARED | Timeline, ship motion and camera =====
-SCN.push({a:10,z:70,draw(songTime){
+SCN.push({a:10,z:80,draw(songTime){
+  if(songTime>=70){part8(songTime);return}
   if(songTime>=61.4){part7(songTime);return}
   const t=songTime-10; // elapsed time for the existing dock choreography
   const crest=io(P0(t,46.3,47.52))*(1-io(P0(t,47.52,48.56)));
