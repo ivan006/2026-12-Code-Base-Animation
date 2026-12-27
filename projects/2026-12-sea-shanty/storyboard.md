@@ -1,6 +1,6 @@
 # Dock departure
 
-The ten-second vertical clip begins at song time 0:10. All times below use the parent audio.mp3 timeline. Select Part 2. Animate at 15 fps. Export at 30 fps by displaying each frame twice.
+The ten-second vertical clip begins at song time 0:10. All times below use the audio.mp3 timeline in this folder. Select Part 2. Animate at 15 fps. Export at 30 fps by displaying each frame twice.
 
 | Time | Action | Camera and transition | Continuity check |
 |---|---|---|---|

@@ -42,7 +42,7 @@ const {film,studio}=process.env, file=n=>path.join(film,n);
 const cfg=JSON.parse(fs.readFileSync(file('film.json'),'utf8').replace(/^\uFEFF/,''));
 const fps=Number(cfg.fps??60),duration=Number(cfg.duration);
 if(!(duration>0&&fps>0))throw Error('Check duration and fps in film.json');
-const folder=path.dirname(film),tracks=fs.readdirSync(folder,{withFileTypes:true})
+const folder=film,tracks=fs.readdirSync(folder,{withFileTypes:true})
  .filter(e=>e.isFile()&&/\.(mp3|wav|m4a|aac|flac|ogg|opus)$/i.test(e.name)).map(e=>e.name);
 if(!tracks.length)throw Error('No audio found in '+folder+'. Place the full audio track there.');
 const rl=require('readline').createInterface({input:process.stdin,output:process.stdout});
