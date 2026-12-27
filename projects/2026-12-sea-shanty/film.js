@@ -1,4 +1,13 @@
+// SEA SHANTY | Search for PART 2 through PART 6 to find the related code.
+// songTime is absolute. In draw and passage, t = songTime - 10.
+// Part   Song seconds   Local t   Action
+//   2       10-20         0-10    Dock departure and rail catch
+//   3       20-30        10-20    Chart, reef and first sparks
+//   4       30-40        20-30    Dream, tumble and synapse chain
+//   5       40-50        30-40    Leaky bucket and complaint
+//   6       50-60        40-50    Parasol flip, flight and landing
 // Dock version, song 0:10-1:00. Animation and audio share the song timeline.
+// ===== SHARED | Drawing helpers and props =====
 const LT={L:[.7,-.55],warm:'255,214,150',amb:'#3a4a7a',am:.65,wm:.5,rim:5,sh:[-1.1,.3,.45,7],shc:'#2a1c4a'};
 const hx=(p,q,u)=>'#'+[1,3,5].map(i=>Math.round(lerp(parseInt(p.substr(i,2),16),parseInt(q.substr(i,2),16),u)).toString(16).padStart(2,'0')).join('');
 const WOOD='#8a5232',DK='#4a2a30';
@@ -9,6 +18,7 @@ const barrel=(x,y,r,a)=>{const p=ell(x,y,r,r);solid(p,'#a8673c');stk(p,INK,7);st
 const gull=(x,y,s,f)=>{const p=new Path2D();p.moveTo(x-40*s,y-18*s*f);p.quadraticCurveTo(x-18*s,y-26*s,x,y);p.quadraticCurveTo(x+18*s,y-26*s,x+40*s,y-18*s*f);stk(p,'#f8f4ec',9*s)};
 const splash=(x,y,u)=>{if(u<=0||u>=1)return;for(let i=0;i<9;i++){const a=-PI*(.12+.095*i),d=60+180*u;
   b.fillStyle='#e8f8ff';b.fill(ell(x+Math.cos(a)*d,y+Math.sin(a)*d+240*u*u,18*(1-u),18*(1-u)))}};
+// ===== SHARED | Timeline, ship motion and camera =====
 SCN.push({a:10,z:60,draw(songTime){
   const t=songTime-10; // elapsed time for the existing dock choreography
   const crest=io(P0(t,46.3,47.52))*(1-io(P0(t,47.52,48.56)));
@@ -30,6 +40,7 @@ SCN.push({a:10,z:60,draw(songTime){
 
   const wind=phase(14.55,15.8)-.38*phase(26,28)+.54*phase(28.55,29.35)+.85*(phase(44.25,44.97)-phase(47.6,48.91));
   if(t>=10){
+    // ===== SHARED | Camera keys for Parts 3-6 use local t =====
     const shot=KF(t,[[10,[1225,975,.825]],[11.32,[986,1113,1.56]],[11.59,[986,1113,1.56]],
       [12.35,[1490,1065,1.91]],[13.53,[1490,1080,2.17]],[14.11,[1480,1035,1.76]],
       [14.78,[1010,1084,1.52]],[15.98,[1190,741,1.14]],[16.75,[1310,941,.79]],
@@ -60,6 +71,7 @@ SCN.push({a:10,z:60,draw(songTime){
     line(poly([[x,y],[x+20+hash(i)*80,y]]),'#a7dedb88',4)}
 
   for(let i=0;i<4;i++){const up=P0(t,1.4+i*.15,4);gull(160+i*230+120*t*(i%2?1:-.4),620+i*70-260*up+20*Math.sin(t*3+i),1+.2*(i%2),Math.sin(t*9+i*2))}
+  // ===== SHARED | Ship, sail and hull lettering =====
   // ship
   sv();TR(dx,by);
   box(1185,230,36,1180,'#6a4230');
@@ -72,6 +84,7 @@ SCN.push({a:10,z:60,draw(songTime){
   const hull=poly([[680,dg],[1720,dg],[1810,1345],[1650,1700],[790,1700]]);
   solid(hull,LG(b,0,dg,0,1700,[[0,'#a8673c'],[.12,'#8a4c30'],[1,'#4a2430']]));stk(hull,INK,7);
   b.font=FD(96);b.textAlign='center';b.fillStyle='#ffe2a0';b.fillText('DIPLOMACY',1230,1575);
+  // ===== PART 2 | Hull glint at 17.07-18.72s =====
   // Sweep a narrow diagonal reflection through the painted name.
   if(t>7.07&&t<8.72){
     const u=P0(t,7.07,8.72),w=b.measureText('DIPLOMACY').width;
@@ -89,6 +102,7 @@ SCN.push({a:10,z:60,draw(songTime){
     }
   }
   rs();
+  // ===== PART 2 | 10-20s | Dock departure and late sailor =====
   // Dock, spectators and the fixed bollard.
   for(let x=-950;x<620;x+=190)box(x,g,40,420,DK);
   box(-1300,g,1940,64,WOOD);
@@ -194,6 +208,7 @@ SCN.push({a:10,z:60,draw(songTime){
 
 
 // Shared silhouette for the chart symbol and the reef that passes the bow.
+// ===== PART 3 | 20-30s | Chart and reef =====
 function reef(x,y,size,ink,lit){
   const pts=[[-1,0],[-.66,-.52],[-.4,-.39],[-.08,-1],[.31,-.59],[.5,-.72],[1,0]];
   const at=([u,v])=>[x+u*size,y+v*size];
@@ -201,6 +216,7 @@ function reef(x,y,size,ink,lit){
   solid(poly([pts[3],pts[4],[.52,-.08],[.08,-.25],[-.2,-.09]].map(at)),lit);
   stk(p,DK,Math.max(3,size*.024));
 }
+// ===== SHARED | Parts 3-6 | Crew, rope, cargo and captain =====
 function passage(t,phase,blend,dx,by){
   const haul=phase(14.16,14.92)-.36*phase(15.14,15.8)+.36*phase(15.82,16.32)-.6*phase(20.85,21.5)+.46*Math.sin(3*PI*(t-21.5))*phase(21.5,21.68)*(1-phase(23.32,23.5))+.77*phase(28.33,28.92);
   const weary=phase(32.5,35),sag=phase(35.28,36.24),shout=phase(36.48,36.93);
@@ -258,6 +274,7 @@ function passage(t,phase,blend,dx,by){
     stk(polyOpen([[a,b],[ex,ey],[x,y]]),INK,10);
     fist([x,y],1);stk(polyOpen([[x,y],[x+31*pointOut,y-22*pointOut]]),INK,9)
   }
+  // ===== PART 3 | Dream transition at 29s =====
   // A chain of thought bubbles rises from Red Cap before the dream fills the frame.
   if(t>18.34&&t<19.55){
     for(let i=0;i<3;i++){
@@ -279,6 +296,7 @@ function passage(t,phase,blend,dx,by){
   if(t>10){b.save();b.globalAlpha=phase(10,10.48);rig(rope);b.restore()}
   linePts.forEach((pt,i)=>{if(t>=11+i*.08&&(i!==1||pointOut<.04))fist(pt,1)});
   if(t>=32.5)hoist(t,phase);
+  // ===== PART 6 | Captain and next chorus pickup =====
   if(t>=40){
     littleBreeze(t,phase,blend);
     for(let i=0;i<3;i++){
@@ -288,6 +306,7 @@ function passage(t,phase,blend,dx,by){
     }
     rs();return
   }
+  // ===== PART 3 | Chart reveal and shared captain poses for Parts 4-5 =====
   // A folded chart comes out of the captain's coat.
   const C=stand({c:'top_hat_man',x:t>=32.5?1600:1500,g:1400,k:1,v:'34',t});
   const open=phase(11.86,12.38)-phase(13.61,14.04);
@@ -335,6 +354,7 @@ function passage(t,phase,blend,dx,by){
       halo(x,y,size*5,'140,243,255',.62);solid(ell(x,y,size,size),'#ddffff');
     }
   }
+  // ===== PART 4 | 30-40s | Synapses and chain, starting at 29s =====
   // Continuous flight from the first chorus pickup, in deck coordinates.
   const link=phase(25.12,26.43)*(1-fade);
   const L=linePts[3],B=left;
@@ -401,6 +421,7 @@ function passage(t,phase,blend,dx,by){
   }
   rs();
 }
+// ===== SHARED | Open paths and dream effects =====
 function polyOpen(points){const p=new Path2D();p.moveTo(...points[0]);for(const v of points.slice(1))p.lineTo(...v);return p}
 
 
@@ -433,6 +454,7 @@ function dreamFrame(time,amount){
   }
   b.restore();
 }
+// ===== PART 5 | 40-50s | Passing days, complaint and leaky bucket =====
 function passingDays(t,night){
   b.save();b.globalAlpha=night;
   for(let j=0;j<65;j++){
@@ -511,6 +533,7 @@ function cascade(x,y,h,w,t){
     stk(polyOpen([[X,y+h*u],[X+2,y+h*Math.min(1,u+.12)]]),'#eaffff',4)
   }
 }
+// ===== PART 5 | Deck hoist, also visible in Part 6 =====
 function hoist(t,phase){
   const lift=phase(32.5,32.97)*207+phase(33.34,33.81)*155+phase(34.16,34.72)*121;
   const x=1288+10*Math.sin(6*t),y=1344-lift,open=phase(35,35.23);
@@ -555,6 +578,7 @@ function castaway(x,y,t,dir){
   solid(scoop,'#cb8040');stk(scoop,INK,6);rs()
 }
 
+// ===== PART 5 | Flooded hold and rat on the ladle =====
 function flooded(t,phase){
   const back=t>=35.55,rush=phase(35.55,35.93),k=1.72,g=1500;
   const lift=phase(32.02,32.55),yank=(Math.sin(2*PI*P0(t,31.4,32.04))**2)*41;
@@ -622,6 +646,7 @@ function blinkFace(id,face){
 
 
 // Part 6. The captain, handle and canopy share the same moving grip.
+// ===== PART 6 | 50-60s | A little breeze =====
 function littleBreeze(t,phase,blend){
   const q=t-40,up=phase(45.84,47.03),drop=ei(P0(t,47.68,48.35));
   const fly=up*(1-drop),air=fly*(359+12*Math.sin(q*8));
@@ -708,6 +733,7 @@ function littleBreeze(t,phase,blend){
     }
   }
 }
+// ===== PART 6 | Wind streaks =====
 function squall(t,dx,by,phase){
   const strength=phase(44,44.8)*(1-phase(48.25,49.1));
   if(strength<=0)return;
