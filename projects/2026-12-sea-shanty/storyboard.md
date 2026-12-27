@@ -2,7 +2,7 @@
 
 ## Part 2 — Dock departure
 
-The ten-second vertical clip begins at song time 0:10. All times below use the audio.mp3 timeline in this folder. Select Part 2 for the dock, Part 3 for the passage or Part 4 for the chorus. Animate at 15 fps. Export at 30 fps by displaying each frame twice.
+The ten-second vertical clip begins at song time 0:10. All times below use the audio.mp3 timeline in this folder. Select Part 2 for the dock, Part 3 for the passage Part 4 for the dream or Part 5 for the return to work. Animate at 15 fps. Export at 30 fps by displaying each frame twice.
 
 | Time | Action | Camera and transition | Continuity check |
 |---|---|---|---|
@@ -21,9 +21,9 @@ The verse starts at 19 s while the late sailor is climbing aboard. Keep that ove
 | 21.8–24 s | Follow the taut line to the captain. He unfolds a chart and traces a route around a sketched rock. | Follow the upward glance of the crew to the captain, then ease closer to the chart. | The captain stays on the right. The chart comes from his coat. Keep the route legible on a phone. |
 | 24–26.5 s | The captain points ahead. The sailors lean back together, the line tightens and the sail fills. | Cut on the pointing gesture to the answering pull, then tilt up with the sail. | Keep hands on the line, feet planted and the load moving a beat after the pull. |
 | 26.5–29 s | The ship gathers speed. A real rock matching the chart slips past as the wake lengthens. | Pull back to reveal the safe passage. Track the ship to the right as the rock moves left. | Keep the same crew and cargo aboard. Let the hull rise and settle with the swell. |
-| 29–30 s | Three little blue synapses hop between the crew and captain, trailing light. | Frame the gap between them as the chorus begins. | Continue their flight into Part 4, clear of faces and lettering. |
+| 29–30 s | Thought bubbles rise from Red Cap. A luminous cloud frames the imagined arrival of three blue synapses. | Frame the gap between them as the chorus begins. | Continue their flight into Part 4, clear of faces and lettering. |
 
-## Part 4 — The missing link (30–40 s)
+## Part 4 — The missing link (30–40 s, daydream)
 
 | Time | Action | Camera and transition | Continuity check |
 |---|---|---|---|
@@ -31,4 +31,17 @@ The verse starts at 19 s while the late sailor is climbing aboard. Keep that ove
 | 31.5–33.5 s | One synapse bobs with the sailors’ pulls. Another bounces on the captain’s fingertip. The third watches them alternate. | Include both ends of the exchange so the rhythm reads. | Keep the rope taut and the right sailor’s hands higher. |
 | 33.5–35 s | The little one tries the same bounce, overdoes it and tumbles. Its two friends catch it between them. | Push in on the catch and hold for a blink. | Let the tumble follow an arc. Keep the same three characters. |
 | 35–38 s | They stretch into a chain from the crew to the captain. Each passes a blue flash to the next. | Follow the flash along the chain, then show the captain noticing it. | Keep the lights below the faces and above the barrel. |
-| 38–40 s | The captain gives a beat and the sailors pull together. The sail fills as all three synapses light up in sequence. | Ease back to the ship as it rises over a swell. | Hold the connection into 41 s for the end of the sung phrase. |
+| 38–40 s | The captain gives a beat and the sailors pull together. The sail fills as all three synapses light up in sequence. | Ease back to the ship as it rises over a swell. | Keep the cloud border until the daydream dissolves during the final syllable. |
+
+## Part 5 — The leaky bucket (40–50 s, proposed revision)
+
+The crew spends days hauling water out of the hold. Every bucketful ends up back where it started. The captain has a dry spot under his umbrella.
+
+| Time | Action | Camera and transition | Continuity check |
+|---|---|---|---|
+| 40–41 s | The dream breaks into sparks. The last glint becomes a drop of water that hits Red Cap on the nose. He blinks. | Follow the drop down from the fading chain. | Start on the same swell as Part 4. All dream elements vanish by 41 s. |
+| 41–42.5 s | Below deck, a deckhand knee-deep in water clips a bucket to a hoist and gives the line two quick tugs. A rat rides a floating ladle past his knees. | Follow the drip through the hatch to the lantern-lit hold. Tilt up as the bucket rises. | Establish the hatch, pulley and hook. The hoist line is separate from the sail rigging. |
+| 42.5–45 s | Match three increasingly weary pulls across daylight, moonlight and dawn. The bucket climbs past the hatch. A widening crack spits a thin jet sideways. | Cut on the taut line to the two sailors hauling. Keep the pulley in the same spot through the time jumps. | The right sailor grips higher. Keep the barrel beside the mast and the same cracked bucket on the hook. |
+| 45–46.6 s | The bucket bottom swings open. Water pours straight back through the hatch. Cut below for the drenched deckhand and the rat surfing back past him. | Let the falling water lead the cut. Give the deckhand a beat to stare up. | The empty bucket stays suspended. End the reaction before the complaint begins. |
+| 46.6–49.4 s | The sailors glare at the dangling bucket, then sing their complaint to the captain. One last drop lands on Red Cap’s nose. | Push in on the singers, keeping the bucket at the edge of frame. | Preserve the existing mouth cues and the sustained final vowel. Keep hands on the line and faces clear. |
+| 49.4–50 s | Widen to reveal the captain perfectly dry beneath a parasol. He raises his free hand to dismiss them. | Carry the raised palm and the final sung note into Part 6. | Keep the corrected hand shape. The parasol is already open when the captain comes into view. |

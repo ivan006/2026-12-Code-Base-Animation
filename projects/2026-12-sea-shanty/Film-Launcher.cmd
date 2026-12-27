@@ -29,7 +29,10 @@ set "launcher=%~f0"
 :choosePart
 echo.
 node -e "const s=require('fs').readFileSync(process.env.launcher,'utf8');eval(s.slice(s.lastIndexOf('// NODE START')+13))"
-if %errorlevel% equ 42 goto choosePart
+if %errorlevel% equ 42 (
+  "%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -Command "[System.Media.SystemSounds]::Asterisk.Play(); Start-Sleep -Milliseconds 650"
+  goto choosePart
+)
 if errorlevel 1 goto fail
 exit /b 0
 :fail

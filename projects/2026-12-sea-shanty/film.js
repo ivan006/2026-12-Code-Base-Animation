@@ -1,4 +1,4 @@
-// Dock version, song 0:10-0:40. Animation and audio share the song timeline.
+// Dock version, song 0:10-0:50. Animation and audio share the song timeline.
 const LT={L:[.7,-.55],warm:'255,214,150',amb:'#3a4a7a',am:.65,wm:.5,rim:5,sh:[-1.1,.3,.45,7],shc:'#2a1c4a'};
 const hx=(p,q,u)=>'#'+[1,3,5].map(i=>Math.round(lerp(parseInt(p.substr(i,2),16),parseInt(q.substr(i,2),16),u)).toString(16).padStart(2,'0')).join('');
 const WOOD='#8a5232',DK='#4a2a30';
@@ -9,7 +9,7 @@ const barrel=(x,y,r,a)=>{const p=ell(x,y,r,r);solid(p,'#a8673c');stk(p,INK,7);st
 const gull=(x,y,s,f)=>{const p=new Path2D();p.moveTo(x-40*s,y-18*s*f);p.quadraticCurveTo(x-18*s,y-26*s,x,y);p.quadraticCurveTo(x+18*s,y-26*s,x+40*s,y-18*s*f);stk(p,'#f8f4ec',9*s)};
 const splash=(x,y,u)=>{if(u<=0||u>=1)return;for(let i=0;i<9;i++){const a=-PI*(.12+.095*i),d=60+180*u;
   b.fillStyle='#e8f8ff';b.fill(ell(x+Math.cos(a)*d,y+Math.sin(a)*d+240*u*u,18*(1-u),18*(1-u)))}};
-SCN.push({a:10,z:40,draw(songTime){
+SCN.push({a:10,z:50,draw(songTime){
   const t=songTime-10; // elapsed time for the existing dock choreography
   const g=1400,dg=g,k=1,by=(8+15*io(P0(t,15,17)))*Math.sin(t*2.1);
   const phase=(a,z)=>io(P0(t,a,z)), blend=(a,b,u)=>a.map((v,i)=>lerp(v,b[i],u));
@@ -31,23 +31,27 @@ SCN.push({a:10,z:40,draw(songTime){
     const shot=KF(t,[[10,[1225,975,.825]],[11.32,[986,1113,1.56]],[11.59,[986,1113,1.56]],
       [12.35,[1490,1065,1.91]],[13.53,[1490,1080,2.17]],[14.11,[1480,1035,1.76]],
       [14.78,[1010,1084,1.52]],[15.98,[1190,741,1.14]],[16.75,[1310,941,.79]],
-      [17.82,[1380,1060,.74]],[18.9,[1310,960,.8]],[19.27,[1260,982,1.03]],[20,[1260,910,1.31]],[21.1,[1350,875,1.55]],[21.65,[1360,980,1.13]],[23.43,[1350,972,1.16]],[23.86,[1350,877,1.32]],[24.35,[1270,830,1.85]],[25.1,[1260,910,2.03]],[26.35,[1170,1090,1.54]],[27.62,[1390,1050,1.48]],[28.25,[1370,1020,1.39]],[29.87,[1230,968,.81]]]);
+      [17.82,[1380,1060,.74]],[18.9,[1310,960,.8]],[19.27,[1260,982,1.03]],[20,[1260,910,1.31]],[21.1,[1350,875,1.55]],[21.65,[1360,980,1.13]],[23.43,[1350,972,1.16]],[23.86,[1350,877,1.32]],[24.35,[1270,830,1.85]],[25.1,[1260,910,2.03]],[26.35,[1170,1090,1.54]],[27.62,[1390,1050,1.48]],[28.25,[1370,1020,1.39]],[29.87,[1230,968,.81]],[31,[1230,968,.81]],[31.6,[1210,944,.83]],[34.85,[1210,944,.83]],[35.89,[959,1110,1.57]],[37.12,[959,1110,1.57]],[38.92,[969,1062,1.85]],[39.24,[969,1062,1.85]],[39.78,[1170,1070,1.04]],[40,[1170,1070,1.04]]]);
     Object.assign(cam,{x:dx+shot[0],y:shot[1],z:shot[2]});
   }
-  const dark=P0(t,6.5,10);
-  b.fillStyle=LG(b,0,0,0,1300,[[0,hx('#3f6fb0','#2a3050',dark)],[.6,hx('#8cc4d8','#66708c',dark)],[1,'#ffd9a0']]);BIG(b);
+  const dream=phase(18.86,19.55)*(1-phase(30.26,31));
+  const night=phase(31.91,32.58)-phase(33.4,34.15);
+  const dark=P0(t,6.5,10)*(1-phase(30.7,31.38));
+  const dusk=phase(31.68,32.1)-phase(32.1,32.56)+phase(33.45,33.8)-phase(33.8,34.24);
+  b.fillStyle=LG(b,0,0,0,1300,[[0,hx(hx('#3f6fb0','#2a3050',dark),'#151947',night)],[.6,hx(hx(hx('#8cc4d8','#66708c',dark),'#f19069',dusk),'#36497a',night)],[1,'#ffd9a0']]);BIG(b);
   SET.cloud('c1','#fff6e0','#f2d4c0','#b8a0c0',1);SET.cloud('c2','#8a8aa0','#666684','#44446a',1);
-  sv();LYR(cam,.12);halo(880,420,520,'255,225,160',.75*(1-.6*dark));b.fillStyle='#fff2c8';b.fill(ell(880,420,80,80));
+  sv();LYR(cam,.12);const daylight=1-phase(30.45,31);if(daylight>0){halo(880,420,520,'255,225,160',.75*(1-.6*dark)*daylight);b.save();b.globalAlpha=daylight;b.fillStyle='#fff2c8';b.fill(ell(880,420,80,80));b.restore()}
   SET.cput('c1',180+14*t,330,1.1);
   if(dark>0){SET.cput('c2',1950-970*dark,300,2);SET.cput('c2',-350+450*dark,480,1.6)}rs();
-  const wave=(y0,amp,sp,c1,c2)=>{const p=[];for(let x=-1000;x<=12000;x+=40)p.push([x,y0+amp*Math.sin(x*.016+t*sp)]);
-    p.push([12000,3200],[-1000,3200]);solid(poly(p),LG(b,0,y0,0,y0+600,[[0,c1],[1,c2]]))};
+  if(t>30.8)passingDays(t,night);
+  const wave=(y0,amp,sp,c1,c2)=>{const p=[];for(let x=-1000;x<=16000;x+=40)p.push([x,y0+amp*Math.sin(x*.016+t*sp)]);
+    p.push([16000,3200],[-1000,3200]);solid(poly(p),LG(b,0,y0,0,y0+600,[[0,c1],[1,c2]]))};
   sv();VIEW(cam.x,cam.y,cam.z);
   // Distant headlands, then the water and its moving reflections.
   for(let j=0;j<2;j++){
     const pts=[[-1600,1400]];
-    for(let x=-1600;x<=12000;x+=40)pts.push([x,1160+j*60+53*Math.sin(x*.006+j*2)+23*Math.cos(x*.014+j)]);
-    pts.push([12000,1400]);solid(poly(pts),j?'#659696':'#90afa9');
+    for(let x=-1600;x<=16000;x+=40)pts.push([x,1160+j*60+53*Math.sin(x*.006+j*2)+23*Math.cos(x*.014+j)]);
+    pts.push([16000,1400]);solid(poly(pts),j?'#659696':'#90afa9');
   }
   wave(1260,10,1.6,'#4f9aa8','#1d4a68');
   for(let i=0;i<64;i++){const x=-1100+hash(i+400)*4200+18*Math.sin(t+i),y=1280+hash(i+800)*420;
@@ -170,6 +174,10 @@ SCN.push({a:10,z:40,draw(songTime){
   }
   rs();
   vg(.28+.15*dark,'#1a1c40');
+  if(night>0||dusk>0){
+    b.save();b.globalAlpha=.33*night+.12*dusk;b.fillStyle=hx('#f58242','#11154e',night);BIG(b);b.restore();
+  }
+  dreamFrame(songTime,dream);
 }});
 
 
@@ -184,17 +192,26 @@ function reef(x,y,size,ink,lit){
 }
 function passage(t,phase,blend,dx,by){
   const haul=phase(14.16,14.92)-.36*phase(15.14,15.8)+.36*phase(15.82,16.32)-.6*phase(20.85,21.5)+.46*Math.sin(3*PI*(t-21.5))*phase(21.5,21.68)*(1-phase(23.32,23.5))+.77*phase(28.33,28.92);
-  const hold=phase(10.2,11.28), strain=phase(11,11.8)+haul;
+  const weary=phase(31,35),sag=phase(35.28,36.24),shout=phase(36.48,36.93);
+  const pulls=cl((t-31)/4);
+  const strain=lerp(phase(11,11.8)+haul,.44+(1.8-.98*weary)*Math.sin(3*PI*pulls)**2+.5*shout,phase(30.63,31.1));
+  const hold=phase(10.2,11.28);
   const shipLight=LT;
   sv();TR(dx,by);
   const crew=['red_cap_sailor','sailor'].map((c,i)=>{
     const X=i?1045:825,grip=phase(10.04+i*.28,11.03+i*.28);
     const P=stand({c,x:X,g:1400,k:1,v:'side',t,sq:.12*strain});
-    P.hip[1]=1235+7*strain;
-    P.tilt=.17*grip-.21*strain;
+    P.hip[1]=1235+7*strain+24*sag-18*shout;
+    P.tilt=.17*grip-.21*strain+.12*sag-.14*shout;
     const start=i?[[30,20],[32,18]]:[[3,14],[123+15*Math.sin(t*9),21]];
     P.hands=start.map(([a,f],j)=>ARM([lerp(a,44+j*11-6*strain,grip),lerp(f,33+6*strain,grip)]));
     P.face=haul>.43?'mad':'smile';P.armTop=!i&&grip<.45;
+    if(t>=30.96){
+      const glance=phase(35+i*.26,35.45+i*.26)-phase(36.45,37.12);
+      P.ht=.16*weary+.22*sag-.56*shout+(i?.3:-.31)*glance;
+      P.head=[-4*glance,6*sag-5*shout];
+      P.face=complaintFace(c,t+10);
+    }
     // Four grips on one taut line, rising toward the sail.
     const shoulder=handAt({...P,hands:[[0,0],[0,0]]},1,1);
     const hands=[0,1].map(j=>{
@@ -205,6 +222,15 @@ function passage(t,phase,blend,dx,by){
     P.hw=hands;man(P,1,1400,shipLight);
     return hands;
   });
+  // A chain of thought bubbles rises from Red Cap before the dream fills the frame.
+  if(t>18.34&&t<19.55){
+    for(let i=0;i<3;i++){
+      const u=phase(18.34+i*.15,18.62+i*.15)*(1-phase(19.02,19.54));
+      if(!u)continue;
+      const x=720+54*i,y=800-i*84-24*u,r=(16+13*i)*u;
+      b.save();b.globalAlpha=.86;solid(ell(x,y,r,r),'#bbf3ff');stk(ell(x,y,r,r),'#f9ffff',4);b.restore();
+    }
+  }
   barrel(1230,1292,108,1260/108);
   const linePts=crew.flat().map((h,i)=>blend([h[0],1245-i*12],h,phase(10+i*.08,11+i*.08)));
   const windFill=phase(14.55,15.8)-.38*phase(26,28)+.54*phase(28.55,29.35);const rope=new Path2D();rope.moveTo(735,1300);
@@ -224,7 +250,10 @@ function passage(t,phase,blend,dx,by){
   C.hands[1]=ARM([135-125*phase(10,11.5)+93*point-90*phase(23.55,24.32)+96*phase(27.65,28.17)-72*phase(28.18,28.53),15]);
   const chartX=1500,chartY=1180,route=[[1476,1172],[1473,1148],[1504,1146],[1551,1153],[1590,1194]];
   const pen=KF(trace,route.map((v,i)=>[i/4,v,lin]));
-  const left=blend(blend(handAt(C,0,1),[1383,1190],open),[1353,1140],phase(25.1,26.37));
+  const refuse=phase(39.49,39.92);
+  if(t>31){C.ht=-.14*phase(37.5,38.6);C.face=t>39.65?'mad':'smile'}
+  if(t>=39.45)C.hands[0]=ARM([-23-121*refuse,14+23*Math.sin(PI*refuse)]);
+  const left=blend(blend(handAt(C,0,1),[1383,1190],open),[1353,1140],phase(25.1,26.37)*(1-phase(30.75,31.28)));
   const right=blend(handAt(C,1,1),pen,open);
   C.hw=[left,right];man(C,1,1400,LT);
   if(open>.001){
@@ -238,8 +267,24 @@ function passage(t,phase,blend,dx,by){
     for(const a of [-1,1])line(poly([[1581,1194-9*a],[1599,1194+9*a]]),'#a83325',5);
     rs();fist(left,1);fist(right,1);
   }
+  // The same dark, rounded hand as the rig, with a thumb opening on the lift.
+  if(t>=39.45){
+    sv();TR(...left);RO(-.24*refuse);
+    solid(ell(0,-5*refuse,11+3*refuse,11+11*refuse),INK);
+    if(refuse>.01)solid(ell(-12*refuse,-3,7*refuse,11*refuse),INK);
+    rs()
+  }
+  if(t>=31){rs();return}
+  const fade=phase(30.1,30.93);
+  if(fade>0){
+    for(let i=0;i<3;i++)for(let j=0;j<14;j++){
+      const a=hash(j+50*i)*PI*2,r=fade*(45+100*hash(j+17)),size=7*Math.sin(PI*fade);
+      const x=1160+i*71+r*Math.cos(a),y=1070+r*Math.sin(a)-140*fade;
+      halo(x,y,size*5,'140,243,255',.62);solid(ell(x,y,size,size),'#ddffff');
+    }
+  }
   // Continuous flight from the first chorus pickup, in deck coordinates.
-  const link=phase(25.12,26.43);
+  const link=phase(25.12,26.43)*(1-fade);
   const L=linePts[3],B=left;
   const nodes=[.18,.5,.82].map((u,i)=>{
     const q=blend(L,B,u);q[1]-=18+23*Math.sin(PI*u)+5*Math.sin(t*5-i);
@@ -250,7 +295,7 @@ function passage(t,phase,blend,dx,by){
     const chain=[L,...nodes,B];
     b.save();b.globalAlpha=link;
     stk(polyOpen(chain),'#225678',10);stk(polyOpen(chain),'#a4f7ff',5);b.restore();
-    for(const u of [pulse,echo])if(u>=0&&u<=1){
+    for(const u of [pulse,echo,(t-29.94)/.46])if(u>=0&&u<=1){
       const point=KF(u,chain.map((q,j)=>[j/4,q,lin]));
       halo(...point,100,'93,245,255',.98);
       solid(ell(...point,10,10),'#fffde8');
@@ -280,11 +325,11 @@ function passage(t,phase,blend,dx,by){
     const born=19.03+i*.32,age=t-born;if(age<0)continue;
     const [X,Y]=flight(i,t),place=[.25,.75,.5][i];
     const flash=Math.max(0,1-5*Math.min(Math.abs(pulse-place),Math.abs(echo-place)));
-    const r=[32,28,24][i]*eo(cl(age/.14))*(1+.22*flash+.16*phase(20.2,21.5)*(1-link));
+    const r=(1-fade)*[32,28,24][i]*eo(cl(age/.14))*(1+.22*flash+.16*phase(20.2,21.5)*(1-link));
     if(r<1)continue;
     for(let j=4;j>=0;j--){
       const q=flight(i,Math.max(born,t-j*.0627));
-      halo(...q,(141-j*22)*(1+.34*flash),'120,240,255',(.72-j*.14)*(1-.7*phase(20.5,21.5)+.3*flash));
+      halo(...q,(141-j*22)*(1+.34*flash),'120,240,255',(1-fade)*(.72-j*.14)*(1-.7*phase(20.5,21.5)+.3*flash));
     }
     sv();TR(X,Y);
     if(i===2)RO(2*PI*phase(23.68,24.44));
@@ -308,3 +353,74 @@ function polyOpen(points){const p=new Path2D();p.moveTo(...points[0]);for(const 
 
 
 
+
+// A soft, scalloped thought cloud encloses the chorus. All times here are song seconds.
+function dreamFrame(time,amount){
+  if(amount<=0)return;
+  b.save();
+  b.globalAlpha=amount;
+  b.fillStyle=RG(b,540,960,180,1080,[[0,'#59ebff08'],[.7,'#75cbff28'],[1,'#8076ee99']]);BIG(b);
+  const edge=new Path2D();
+  const around=(x,y,X,Y,n,ax,ay)=>{
+    for(let j=0;j<n;j++){
+      const m=(j+.5)/n,v=(j+1)/n,wob=1+.13*Math.sin(time*1.8+j*2.7);
+      edge.quadraticCurveTo(lerp(x,X,m)+ax*wob,lerp(y,Y,m)+ay*wob,lerp(x,X,v),lerp(y,Y,v));
+    }
+  };
+  edge.moveTo(63,126);around(63,126,1017,126,5,0,-143);
+  around(1017,126,1017,1794,9,95,0);around(1017,1794,63,1794,5,0,144);
+  around(63,1794,63,126,9,-95,0);edge.closePath();
+  const rim=new Path2D(edge);rim.rect(-5,-5,1090,1930);
+  b.shadowBlur=48;b.shadowColor='#93f6ff';b.fillStyle='#cbf4ffe0';b.fill(rim,'evenodd');
+  b.strokeStyle='#fcffff';b.lineWidth=8;b.stroke(edge);b.shadowBlur=0;
+  for(let i=0;i<40;i++){
+    const x=100+hash(i+93)*880,y=165+fr(hash(i+102)-time*.04)*1550;
+    if(y>620&&y<1340&&x>185&&x<895)continue;
+    const r=4+9*(.5+.5*Math.sin(time*3+i*2));
+    b.fillStyle='#eeffff';b.fill(poly([[x,y-r],[x+2,y-2],[x+r*.7,y],[x+2,y+2],[x,y+r],[x-2,y+2],[x-r*.7,y],[x-2,y-2]]));
+  }
+  b.restore();
+}
+function passingDays(t,night){
+  b.save();b.globalAlpha=night;
+  for(let j=0;j<65;j++){
+    b.fillStyle='#fff4db';b.fill(ell(1080*hash(j+55),60+850*hash(j+160),2+j%3,2+j%3));
+  }
+  b.restore();
+  for(const [a,z,moon] of [[30.83,32.48,false],[32.23,33.77,true],[33.55,35.28,false]]){
+    const u=P0(t,a,z);if(u<=0||u>=1)continue;
+    const x=lerp(-92,1172,u),y=535-405*Math.sin(PI*u);
+    halo(x,y,235,moon?'151,215,255':'255,195,72',.85);
+    b.fillStyle=moon?'#f1faff':'#fff0ac';b.fill(ell(x,y,62,62));
+    if(moon){b.fillStyle='#b7d2ed';for(const [i,j,r] of [[-24,-16,13],[18,19,17],[-28,25,7]])b.fill(ell(x+i,y+j,r,r))}
+  }
+}
+
+
+
+// Time in seconds on the original song. Anchors estimated from the vocal attacks
+// and the held vowel in the mixed recording, quantized by the 15 fps draw clock.
+function complaintFace(c,time){
+  const keys=[[46.61,0],[46.76,.44],[46.94,.82],[47.28,.59],[47.46,0],
+    [47.83,0],[48.01,.58],[48.26,.94],[48.41,.45],[48.55,0],
+    [48.63,.41],[48.78,0],[48.94,0],[49.08,1],[49.28,.83],[49.72,.97],
+    [50.08,.76],[50.26,0]];
+  const step=Math.round(KF(time,keys)*5);
+  if(!step)return 'mad';
+  // Preserve the painted eyes and brow. Only the jaw opening changes.
+  const suffix='complaint'+step,base=c+'_side_',name=base+suffix;
+  if(!IM[name]){
+    const src=IM[base+'mad'],box=BOX[base+'mad'];
+    const canvas=document.createElement('canvas');canvas.width=416;canvas.height=252;
+    const ctx=canvas.getContext('2d');ctx.scale(4,4);
+    ctx.save();ctx.beginPath();ctx.rect(0,0,104,28);ctx.clip();
+    ctx.drawImage(src,0,0,104,50);ctx.restore();
+    const a=step/5;
+    ctx.translate(46,39+5*a);ctx.rotate(-.15);
+    ctx.fillStyle='#38202a';ctx.beginPath();ctx.ellipse(0,0,19-6*a,3+12*a,0,0,Math.PI*2);
+    ctx.fill();ctx.clip();
+    ctx.fillStyle='#bc6960';ctx.beginPath();ctx.ellipse(0,5+11*a,11,3+4*a,0,0,Math.PI*2);ctx.fill();
+    IM[name]=canvas;BOX[name]=[box[0],box[1],box[2],box[3]*1.26];
+  }
+  return suffix;
+}
