@@ -7,7 +7,7 @@
 //   5       40-50        30-40    Leaky bucket and complaint
 //   6       50-60        40-50    Parasol flip, flight and landing
 //   7       60-70        50-60    All hands on the pump (dream)
-// Dock version, song 0:10-1:10. Animation and audio share the song timeline.
+// Dock version, song 0:10-1:00. Animation and audio share the song timeline.
 // ===== SHARED | Drawing helpers and props =====
 const LT={L:[.7,-.55],warm:'255,214,150',amb:'#3a4a7a',am:.65,wm:.5,rim:5,sh:[-1.1,.3,.45,7],shc:'#2a1c4a'};
 const hx=(p,q,u)=>'#'+[1,3,5].map(i=>Math.round(lerp(parseInt(p.substr(i,2),16),parseInt(q.substr(i,2),16),u)).toString(16).padStart(2,'0')).join('');
@@ -20,12 +20,13 @@ const gull=(x,y,s,f)=>{const p=new Path2D();p.moveTo(x-40*s,y-18*s*f);p.quadrati
 const splash=(x,y,u)=>{if(u<=0||u>=1)return;for(let i=0;i<9;i++){const a=-PI*(.12+.095*i),d=60+180*u;
   b.fillStyle='#e8f8ff';b.fill(ell(x+Math.cos(a)*d,y+Math.sin(a)*d+240*u*u,18*(1-u),18*(1-u)))}};
 // ===== SHARED | Timeline, ship motion and camera =====
-SCN.push({a:10,z:60,draw(songTime){
+SCN.push({a:10,z:70,draw(songTime){
   const t=songTime-10; // elapsed time for the existing dock choreography
   const crest=io(P0(t,46.3,47.52))*(1-io(P0(t,47.52,48.56)));
   const g=1400,dg=g,k=1,by=-206*crest+(8+15*io(P0(t,15,17)))*Math.sin(t*2.1);
   const phase=(a,z)=>io(P0(t,a,z)), blend=(a,b,u)=>a.map((v,i)=>lerp(v,b[i],u));
   if((t>=31&&t<32.5)||(t>=35.55&&t<36.6)){flooded(t,phase);return}
+  if(t>=52&&t<52.95){part7Hold(t-50,songTime,phase);dreamFrame(songTime,1);return}
   // The hull, cargo, crew and handhold share one moving coordinate system.
   const dx= t>=10?706.665+38.333*(t-10)+25*Math.max(0,Math.min(t,20)-14)**2+300*Math.max(0,t-20):t<3.8?0:t<5?95*((t-3.8)/1.2)**2:190/2+158.333*(Math.min(t,7)-5)+
     (t>7?158.333*(t-7)-20*(t-7)**2:0);
@@ -45,10 +46,15 @@ SCN.push({a:10,z:60,draw(songTime){
     const shot=KF(t,[[10,[1225,975,.825]],[11.32,[986,1113,1.56]],[11.59,[986,1113,1.56]],
       [12.35,[1490,1065,1.91]],[13.53,[1490,1080,2.17]],[14.11,[1480,1035,1.76]],
       [14.78,[1010,1084,1.52]],[15.98,[1190,741,1.14]],[16.75,[1310,941,.79]],
-      [17.82,[1380,1060,.74]],[18.9,[1310,960,.8]],[19.27,[1260,982,1.03]],[20,[1260,910,1.31]],[21.1,[1350,875,1.55]],[21.65,[1360,980,1.13]],[23.43,[1350,972,1.16]],[23.86,[1350,877,1.32]],[24.35,[1270,830,1.85]],[25.1,[1260,910,2.03]],[26.35,[1170,1090,1.54]],[27.62,[1390,1050,1.48]],[28.25,[1370,1020,1.39]],[29.87,[1230,968,.81]],[31,[875,1000,1.33]],[32.5,[1030,874,1.44]],[34.88,[1030,874,1.44]],[35.54,[1110,1050,1.85]],[36.6,[1020,1090,1.39]],[37.12,[959,1110,1.57]],[38.92,[969,1062,1.85]],[39.24,[969,1062,1.85]],[39.78,[1235,1020,.91]],[40,[1235,1020,.91]],[40.98,[1580,1020,1.68]],[41.972,[1580,1020,1.68]],[41.99,[1028,1040,1.38]],[43.172,[1046,1010,1.39]],[43.19,[1560,940,1.46]],[43.6,[1560,940,1.46]],[44.31,[1320,440,1.32]],[45.19,[1570,836,1.27]],[45.87,[1600,869,1.29]],[46.98,[1400,683,.76]],[47.66,[1400,683,.76]],[48.4,[1550,1024,1.24]],[49.173,[1570,1010,1.49]],[49.19,[950,1000,1.49]],[50,[963,822,1.26]]]);
+      [17.82,[1380,1060,.74]],[18.9,[1310,960,.8]],[19.27,[1260,982,1.03]],[20,[1260,910,1.31]],[21.1,[1350,875,1.55]],[21.65,[1360,980,1.13]],[23.43,[1350,972,1.16]],[23.86,[1350,877,1.32]],[24.35,[1270,830,1.85]],[25.1,[1260,910,2.03]],[26.35,[1170,1090,1.54]],[27.62,[1390,1050,1.48]],[28.25,[1370,1020,1.39]],[29.87,[1230,968,.81]],[31,[875,1000,1.33]],[32.5,[1030,874,1.44]],[34.88,[1030,874,1.44]],[35.54,[1110,1050,1.85]],[36.6,[1020,1090,1.39]],[37.12,[959,1110,1.57]],[38.92,[969,1062,1.85]],[39.24,[969,1062,1.85]],[39.78,[1235,1020,.91]],[40,[1235,1020,.91]],[40.98,[1580,1020,1.68]],[41.972,[1580,1020,1.68]],[41.99,[1028,1040,1.38]],[43.172,[1046,1010,1.39]],[43.19,[1560,940,1.46]],[43.6,[1560,940,1.46]],[44.31,[1320,440,1.32]],[45.19,[1570,836,1.27]],[45.87,[1600,869,1.29]],[46.98,[1400,683,.76]],[47.66,[1400,683,.76]],[48.4,[1550,1024,1.24]],[49.173,[1570,1010,1.49]],[49.19,[950,1000,1.49]],[50,[963,822,1.26]],
+      [50.55,[1095,905,1.04]],[51.15,[1210,1045,1.12]],[51.98,[1290,1155,1.28]],
+      [52.95,[1420,1040,1.22]],[53.38,[1475,990,1.32]],[53.99,[1465,1010,1.26]],
+      [54.35,[1300,1080,.90]],[55.25,[1520,1015,.85]],[55.99,[1475,1035,.88]],
+      [56,[1350,1105,1.14]],[56.55,[1515,995,1.02]],[57.25,[1760,995,.95]],[57.99,[1870,1095,.89]],
+      [58,[1500,1165,.70]],[58.55,[1375,1215,.58]],[60,[1385,1225,.60]]]);
     Object.assign(cam,{x:dx+shot[0],y:shot[1],z:shot[2]});
   }
-  const dream=phase(18.86,19.55)*(1-phase(30.26,31));
+  const dream=t>=50?phase(50.22,50.72):phase(18.86,19.55)*(1-phase(30.26,31));
   const night=phase(33.05,33.48)-phase(34,34.43);
   const dark=P0(t,6.5,10)*(1-phase(30.7,31.38));
   const dusk=phase(32.86,33.18)-phase(33.18,33.48)+phase(34,34.27)-phase(34.27,34.54);
@@ -58,14 +64,14 @@ SCN.push({a:10,z:60,draw(songTime){
   SET.cput('c1',180+14*t,330,1.1);
   if(dark>0){SET.cput('c2',1950-970*dark,300,2);SET.cput('c2',-350+450*dark,480,1.6)}rs();
   if(t>30.8)passingDays(t,night);
-  const wave=(y0,amp,sp,c1,c2)=>{const p=[];for(let x=-1000;x<=16000;x+=40)p.push([x,y0-206*crest*Math.exp(-(((x-dx-1220)/960)**2))+amp*Math.sin(x*.016+t*sp)]);
-    p.push([16000,3200],[-1000,3200]);solid(poly(p),LG(b,0,y0,0,y0+600,[[0,c1],[1,c2]]))};
+  const wave=(y0,amp,sp,c1,c2)=>{const x0=Math.min(-1000,dx-2200),x1=Math.max(16000,dx+4200),p=[];for(let x=x0;x<=x1;x+=40)p.push([x,y0-206*crest*Math.exp(-(((x-dx-1220)/960)**2))+amp*Math.sin(x*.016+t*sp)]);
+    p.push([Math.max(16000,dx+4200),3400],[Math.min(-1000,dx-2200),3400]);solid(poly(p),LG(b,0,y0,0,y0+600,[[0,c1],[1,c2]]))};
   sv();VIEW(cam.x,cam.y,cam.z);
   // Distant headlands, then the water and its moving reflections.
   for(let j=0;j<2;j++){
-    const pts=[[-1600,1400]];
-    for(let x=-1600;x<=16000;x+=40)pts.push([x,1160+j*60+53*Math.sin(x*.006+j*2)+23*Math.cos(x*.014+j)]);
-    pts.push([16000,1400]);solid(poly(pts),j?'#659696':'#90afa9');
+    const pts=[[Math.min(-1600,dx-2200),1400]];
+    for(let x=Math.min(-1600,dx-2200);x<=Math.max(16000,dx+4200);x+=40)pts.push([x,1160+j*60+53*Math.sin(x*.006+j*2)+23*Math.cos(x*.014+j)]);
+    pts.push([Math.max(16000,dx+4200),1400]);solid(poly(pts),j?'#659696':'#90afa9');
   }
   wave(1260,10,1.6,'#4f9aa8','#1d4a68');
   for(let i=0;i<64;i++){const x=-1100+hash(i+400)*4200+18*Math.sin(t+i),y=1280+hash(i+800)*420;
@@ -82,9 +88,7 @@ SCN.push({a:10,z:60,draw(songTime){
   box(700,1268,1020,26,'#7a4a32');for(let x=720;x<1720;x+=115)box(x,1285,20,120,'#7a4a32',5);
   const C=stand({c:'top_hat_man',x:1500,g:dg,k,v:'34',t});C.face=t>7.3?'talk':'smile';
   C.hands[1]=ARM([135*phase(7,7.47),15]);C.armTop=1;if(t<10)man(C,k,dg,LT);
-  const hull=poly([[680,dg],[1720,dg],[1810,1345],[1650,1700],[790,1700]]);
-  solid(hull,LG(b,0,dg,0,1700,[[0,'#a8673c'],[.12,'#8a4c30'],[1,'#4a2430']]));stk(hull,INK,7);
-  b.font=FD(96);b.textAlign='center';b.fillStyle='#ffe2a0';b.fillText('DIPLOMACY',1230,1575);
+  if(t>=58)part7Cutaway(t-50,t);else{const hull=poly([[680,dg],[1720,dg],[1810,1345],[1650,1700],[790,1700]]);solid(hull,LG(b,0,dg,0,1700,[[0,'#a8673c'],[.12,'#8a4c30'],[1,'#4a2430']]));stk(hull,INK,7);b.font=FD(96);b.textAlign='center';b.fillStyle='#ffe2a0';b.fillText('DIPLOMACY',1230,1575);}
   // ===== PART 2 | Hull glint at 17.07-18.72s =====
   // Sweep a narrow diagonal reflection through the painted name.
   if(t>7.07&&t<8.72){
@@ -183,7 +187,7 @@ SCN.push({a:10,z:60,draw(songTime){
     for(let i=0;i<7;i++)splash(rockX-236+i*79,1695,((t*.84+i*.22)%1));
   }
   if(t>=44)squall(t,dx,by,phase);
-  wave(1700,24,2.4,'#3f8a9c','#12314e');
+  if(t>=58)wave(1892,14,2.4,'#3f8a9c','#12314e');else wave(1700,24,2.4,'#3f8a9c','#12314e');
   if(crest>0){
     for(let i=0;i<100;i++){
       const x=dx+400+i*18,y=1700-206*crest*Math.exp(-(((x-dx-1220)/960)**2))+24*Math.sin(x*.016+t*2.4);
@@ -298,6 +302,7 @@ function passage(t,phase,blend,dx,by){
   linePts.forEach((pt,i)=>{if(t>=11+i*.08&&(i!==1||pointOut<.04))fist(pt,1)});
   if(t>=32.5)hoist(t,phase);
   // ===== PART 6 | Captain and next chorus pickup =====
+  if(t>=50){part7Deck(t,t+10,phase,blend);rs();return}
   if(t>=40){
     littleBreeze(t,phase,blend);
     for(let i=0;i<3;i++){
@@ -748,696 +753,284 @@ function squall(t,dx,by,phase){
   b.restore();rs()
 }
 
-// ===== PART 7 | 60-70s | All hands on the pump (dream) =====
-SCN.push({a:60,z:70,draw(songTime){
-  const u=songTime-60; // 0..10 inside Part 7
-  const t=songTime-10; // 50..60 matching shared ship timeline
-  const ph=(a,z)=>io(P0(u,a,z));
-  const bl=(p,q,w)=>p.map((v,i)=>lerp(v,q[i],w));
-  const g=1400,k=1,by=23*Math.sin(t*2.1);
-  const dx=706.665+38.333*(t-10)+900+300*(t-20);
-  const wind=1.16+.08*Math.sin(u*1.8);
+// ===== PART 7 | 60-70s | All hands on the pump (shared-scene dream) =====
+const p7Jet=s=>[lerp(1502,2015,s),lerp(1135,1288,s)-545*4*s*(1-s)];
+const p7PumpY=u=>u<4.32?0:u<4.62?0:u<4.88?ei(P0(u,4.62,4.88)):u<5.38?1-io(P0(u,4.88,5.38)):u<5.68?ei(P0(u,5.38,5.68)):u<6.05?1-io(P0(u,5.68,6.05)):u<6.35?ei(P0(u,6.05,6.35)):u<7.1?1-.4*Math.sin(PI*P0(u,6.35,7.1)):u<7.6?.5+.5*Math.sin(PI*(u-7.1)/.5):.5-.5*Math.cos(2*PI*(u-8)*1.15);
 
-  // Shot 2a: below deck in the flooded hold with the jammed pump
-  if(u>=2&&u<2.98){
-    part7Hold(u,songTime,ph);
-    dreamFrame(songTime,1);
-    return;
-  }
-
-  // Camera keys in ship-local coords (starts on exact Part 6 end frame [963,822,1.26])
-  const shot=KF(u,[
-    [0,[963,822,1.26]],
-    [.55,[1095,905,1.04]],
-    [1.15,[1210,1045,1.12]],
-    [1.98,[1290,1155,1.28]],
-    [2.98,[1420,1040,1.22]],
-    [3.38,[1475,990,1.32]],
-    [3.99,[1465,1010,1.26]],
-    [4,[1285,1085,.90]],
-    [4.65,[1310,1075,.89]],
-    [5.25,[1530,1015,.85]],
-    [5.99,[1475,1035,.88]],
-    [6,[1350,1105,1.14]],
-    [6.55,[1515,995,1.02]],
-    [7.25,[1760,995,.95]],
-    [7.99,[1870,1095,.89]],
-    [8,[1500,1165,.70]],
-    [8.55,[1375,1215,.58]],
-    [10,[1385,1225,.60]]
-  ]);
-  const cam={x:dx+shot[0],y:shot[1],z:shot[2]};
-  const dream=u<.72?ph(.22,.72):1;
-
-  // Sky (matches Part 6 sunny daylight ending)
-  b.fillStyle=LG(b,0,0,0,1300,[[0,'#3f6fb0'],[.6,'#8cc4d8'],[1,'#ffd9a0']]);BIG(b);
-  SET.cloud('c1','#fff6e0','#f2d4c0','#b8a0c0',1);
-  sv();LYR(cam,.12);
-  halo(880,420,520,'255,225,160',.75);
-  b.fillStyle='#fff2c8';b.fill(ell(880,420,80,80));
-  SET.cput('c1',180+14*t,330,1.1);
-  SET.cput('c1',760+9*t,560,.75);
-  rs();
-
-  const wave=(y0,amp,sp,c1,c2)=>{
-    const x0=dx-2200,x1=dx+4200,p=[];
-    for(let x=x0;x<=x1;x+=40)p.push([x,y0+amp*Math.sin(x*.016+t*sp)]);
-    p.push([x1,3400],[x0,3400]);
-    solid(poly(p),LG(b,0,y0,0,y0+620,[[0,c1],[1,c2]]));
-  };
-
-  sv();VIEW(cam.x,cam.y,cam.z);
-  // Distant headlands anchored around dx so the horizon never ends
-  for(let j=0;j<2;j++){
-    const x0=dx-2200,x1=dx+4200,pts=[[x0,1450]];
-    for(let x=x0;x<=x1;x+=50)pts.push([x,1160+j*60+53*Math.sin(x*.006+j*2)+23*Math.cos(x*.014+j)]);
-    pts.push([x1,1450]);solid(poly(pts),j?'#659696':'#90afa9');
-  }
-  wave(1260,10,1.6,'#4f9aa8','#1d4a68');
-  for(let i=0;i<44;i++){
-    const x=dx-1400+hash(i+420)*4800+18*Math.sin(t+i),y=1280+hash(i+820)*340;
-    line(poly([[x,y],[x+20+hash(i)*80,y]]),'#a7dedb88',4);
-  }
-  for(let i=0;i<4;i++){
-    gull(dx+260+i*420+90*Math.sin(u*.7+i),520+i*65+20*Math.sin(t*3+i),.9+.18*(i%2),Math.sin(t*9+i*2));
-  }
-
-  // Pump timing: shared downstrokes for shots 3-5
-  const cutaway=u>=8;
-  const pumpPhase=u>=4?part7Pump(u):0; // 0 = up, 1 = down
-  const jetPower=u>=4.72?cl(P0(u,4.72,4.92))*(cutaway?1:(.72+.28*Math.sin((u-4.9)*6)**2)):0;
-
-  sv();TR(dx,by);
-  // Mast, sail, yard and pennant
-  box(1185,230,36,1180,'#6a4230');
-  const sail=new Path2D();
-  sail.moveTo(920,340);sail.lineTo(1500,340);
-  sail.quadraticCurveTo(1570+198*wind+25*Math.sin(t*1.7),600,1490,860);
-  sail.quadraticCurveTo(1200,900+76*wind,930,860);
-  sail.quadraticCurveTo(1000+146*wind,600,920,340);
-  solid(sail,'#f6ead4');stk(sail,INK,6);
-  box(900,320,620,28,'#6a4230');
-  solid(poly([[1220,232],[1490,265+9*Math.sin(t*6)],[1220,300]]),'#c0483a');
-
-  // Railing and barrel
-  box(700,1268,1020,26,'#7a4a32');
-  for(let x=720;x<1720;x+=115)box(x,1285,20,120,'#7a4a32',5);
-  barrel(1230,1292,108,1260/108);
-
-  // Hoist pulley & broken cracked bucket stay visible above the hatch
-  box(1185,493,171,24,'#934529',6);
+function part7Deck(t,songTime,phase,blend){
+  const u=t-50,g=1400,k=1,ph=(a,z)=>io(P0(u,a,z));
   const bx=1288+10*Math.sin(6*t),bucketY=861;
+  const propsOn=ph(.22,.68);           // pump & bell appear softly WITH Red Cap's dream cloud
+  const moveOn=ph(3.75,4.35);          // smooth transition: rope/parasol -> pump bar (zero pop!)
+  const pumpPhase=u>=4?p7PumpY(u)*moveOn:0;
+  const handleY=1142+68*pumpPhase;
+  const jetPower=u>=4.72?cl(P0(u,4.72,4.92))*(u>=8?1:.72+.28*Math.sin((u-4.9)*6)**2):0;
+
+  // Hoist pulley & broken cracked bucket stay continuously above the hatch
+  box(1185,493,171,24,'#934529',6);
   cable([[1308,518],[1308,550],[bx,bucketY-76]]);
   solid(ell(1290,548,33,33),'#995b36');stk(ell(1290,548,33,33),INK,6);
   solid(ell(1290,548,14,14),'#ebba68');
+  box(1180,1360,239,49,'#633528',8);box(1194,1365,211,28,'#211e31',6);
 
-  // Hatch rim (drawn behind pump cylinder/deckhand)
-  box(1180,1360,239,49,'#633528',8);
-  box(1194,1365,211,28,'#211e31',6);
+  // Brass bell + deck pump already mounted inside the dream (0..10s, zero pop at 64s!)
+  if(propsOn>0){
+    b.save();b.globalAlpha=propsOn;
+    const bellSwing=u>=3.44?Math.sin((u-3.44)*22)*Math.exp(-(u-3.44)*2.8)*.62:0;
+    const bellRing=u>=3.44&&u<4.1?(u-3.44)/.66:0;
+    box(1490,903,18,358,'#6a4230',5);box(1402,901,108,18,'#7c4d35',5);
+    solid(ell(1432,919,11,11),'#e6ac61');stk(ell(1432,919,11,11),INK,4);
+    sv();TR(1432,921);RO(bellSwing);
+    const bell=new Path2D();bell.moveTo(-26,0);bell.lineTo(26,0);bell.quadraticCurveTo(32,54,64,92);bell.lineTo(-64,92);bell.quadraticCurveTo(-32,54,-26,0);
+    solid(bell,LG(b,-58,0,58,0,[[0,'#a86d1f'],[.36,'#ffea8e'],[.62,'#e6b145'],[1,'#7d4a14']]));stk(bell,INK,7);
+    stk(polyOpen([[-56,82],[56,82]]),'#ffe99c',5);solid(ell(0,95,15,15),'#5a3412');stk(ell(0,95,15,15),INK,4);rs();
+    if(bellRing>0&&bellRing<1){
+      for(const off of [0,.2,.4]){const r=cl((bellRing-off)/.6);if(r<=0)continue;b.save();b.globalAlpha=(1-r)*.95*propsOn;stk(ell(1432,969,62+185*r,48+145*r),'#ffe47c',10*(1-r)+2);b.restore()}
+      halo(1432,969,185*(1-bellRing),'255,224,110',.9*(1-bellRing));
+    }
+    // Bilge pump housing & piston rod (visible right from the dream start!)
+    box(1458,handleY,14,1215-handleY,'#9aa2ac',4);
+    box(1437,1195,56,205,'#4a5360',8);box(1431,1255,68,18,'#e6ac61',4);box(1431,1360,68,22,'#e6ac61',4);box(1423,1385,84,18,'#3a2528',4);
+    const sp=new Path2D();sp.moveTo(1479,1210);sp.quadraticCurveTo(1497,1158,1509,1135);stk(sp,INK,28);stk(sp,'#6c7684',18);solid(ell(1509,1135,14,10),'#2a3644');
+    if(jetPower>0)halo(1505,1135,68,'120,240,255',.45*jetPower);
+    b.restore();
+  }
 
-  // Brass ship's bell mounted clearly to the LEFT of the captain (unobstructed!)
-  const bellSwing=u>=3.44?Math.sin((u-3.44)*22)*Math.exp(-(u-3.44)*2.8)*.62:0;
-  part7Bell(1432,945,bellSwing,u>=3.44&&u<4.1?(u-3.44)/.66:0);
+  // Hoist rope fades out cleanly as crew transfers onto the pump bar (3.75..4.25)
+  const ropeAlpha=1-ph(3.75,4.25);
+  const idleCrew=['red_cap_sailor','sailor'].map((c,i)=>{
+    const X0=i?1045:825,X1=i?1065:890,X=lerp(X0,X1,moveOn);
+    const sq=lerp(.05,.08+.28*pumpPhase,moveOn);
+    const P=stand({c,x:X,g,k,v:'side',t,sq});
+    const cheer=u>=3.12?ph(3.12,3.45):0;
+    P.hip[1]=lerp(1244-10*cheer,1235+36*pumpPhase,moveOn);
+    P.tilt=lerp(.05-.06*cheer,.12+.22*pumpPhase,moveOn);
+    P.ht=lerp(-.18+.18*cheer+(!i&&u<.5?.1*Math.sin(t*22):0),0,moveOn);
+    P.face=moveOn>.5?(pumpPhase>.55?'mad':u>7.4?'smile':'talk'):(cheer>.3?'talk':'smile');
+    const sh=handAt({...P,hands:[[0,0],[0,0]]},1,1);
+    const ropeH=[0,1].map(j=>{const x=sh[0]+64+35*j-3;return [x,sh[1]+91-.34*(x-sh[0]-64+220*i)]});
+    const gx=i?1160:985,pumpH=[[gx-8,handleY-4],[gx+8,handleY+2]];
+    P.hw=[0,1].map(j=>blend(ropeH[j],pumpH[j],moveOn));
+    return {P,ropeH};
+  });
 
-  // In shots 1 & 2b: keep Part 6 hoist rope & broken bucket
-  if(u<4){
-    const ropeEnd=[1260,548];
+  if(ropeAlpha>0){
+    const pts=idleCrew.flatMap(q=>q.ropeH),ropeEnd=[1260,548];
     const ropeHit=u>=3.10&&u<3.55?Math.sin((u-3.10)*28)*Math.exp(-(u-3.10)*7)*16:0;
-    const crew=part7DeckCrewIdle(t,u,ph);
-    const pts=crew.pts;
-    const rp=new Path2D();rp.moveTo(735,1300);
-    rp.quadraticCurveTo(798,1163,...pts[0]);
+    const rp=new Path2D();rp.moveTo(735,1300);rp.quadraticCurveTo(798,1163,...pts[0]);
     for(const pt of pts.slice(1))rp.lineTo(...pt);
     rp.quadraticCurveTo(lerp(pts[3][0],ropeEnd[0],.5)+ropeHit,lerp(pts[3][1],ropeEnd[1],.5)-ropeHit*.4,...ropeEnd);
-    cable([[1198,926],[1200,1000],[1214,1180]]);
-    stk(rp,'#3d2932',15);stk(rp,'#e9b674',8);
+    b.save();b.globalAlpha=ropeAlpha;cable([[1198,926],[1200,1000],[1214,1180]]);stk(rp,'#3d2932',15);stk(rp,'#e9b674',8);b.restore();
     if(u>=3.10&&u<3.58){
       const w=P0(u,3.10,3.58),rx=lerp(pts[3][0],ropeEnd[0],.45),ry=lerp(pts[3][1],ropeEnd[1],.45);
       b.save();b.globalAlpha=1-w;stk(ell(rx,ry,16+75*w,16+75*w),'#9ff8ff',6*(1-w)+1);b.restore();
     }
-    for(const pt of pts)fist(pt,1);
-    pail(bx,bucketY,1,1,1,0);
+  }
 
-    // Captain at Part 6 end pose, startled by the bell at u=3.44
-    const C=stand({c:'top_hat_man',x:1600,g,k,v:'34',t});
-    const bellReact=u>=3.44?ph(3.44,3.58):0;
-    C.face=u<3.44?'mad':u<3.72?'shock':'smile';
-    C.ht=-.14+.16*bellReact;
-    C.head=[0,-12*Math.sin(PI*P0(u,3.44,3.68))];
-    C.armTop=1;
-    const right=[1719,1137-28*bellReact];
-    const left=[1502+18*bellReact,1201-32*bellReact];
-    C.hw=[left,right];
-    // Folded red/cream parasol still in right hand
-    sv();TR(right[0]+486*Math.sin(.32),right[1]-488*Math.cos(.32));RO(.32);
-    cable([[0,-25],[0,488]]);
-    for(let i=0;i<6;i++){
-      const a=i/6,z=(i+1)/6,X=v=>(-278+418*v+65)*.11;
-      const p=new Path2D();p.moveTo(0,0);p.quadraticCurveTo(X(a),65,X(a),264);
-      p.quadraticCurveTo(X((a+z)/2),283,X(z),264);p.quadraticCurveTo(X(z),65,0,0);
-      solid(p,i%2?'#fce6ac':'#bb4141');stk(p,INK,5);
+  // Cracked empty bucket hangs continuously above the hatch
+  pail(bx,bucketY,1,1,1,0);
+
+  // Deckhand (fisher) rises out of the hatch at 6..7.9s, arm strictly clamped inside reach
+  let launchPos=null;
+  const rise=u>=6?ph(6,6.4)*(1-ph(7.35,7.9)):0;
+  if(rise>0){
+    const fy=lerp(1510,1305,rise);
+    sv();for(const q of ALL){q.beginPath();q.rect(1130,820,330,545);q.clip()}
+    const F=stand({c:'fisher',x:1295,g:fy+155,k:.88,v:'side',t});
+    F.hang=1;F.face='smile';F.ht=-.16;F.hands=[ARM([30,15]),ARM([135,12])];
+    const fSh=handAt({...F,hands:[[0,0],[0,0]]},1,.88);
+    const want=[fSh[0]+48,fSh[1]-68*rise+14*(1-rise)],dxw=want[0]-fSh[0],dyw=want[1]-fSh[1],d=Math.hypot(dxw,dyw);
+    const hold=d>102?[fSh[0]+dxw*102/d,fSh[1]+dyw*102/d]:want;
+    F.hw=[null,hold];F.armTop=1;man(F,.88,fy+155,LT);fist(hold,.88);rs();
+    launchPos={x:hold[0]+30,y:hold[1]-24,rise};
+  }
+
+  // Draw sailors
+  for(const q of idleCrew){man(q.P,k,g,LT);fist(q.P.hw[0],1);fist(q.P.hw[1],1)}
+
+  // Captain: transitions smoothly from Part 6 wet parasol pose -> bow rail -> pump bar!
+  const parasLerp=ph(3.75,4.20);
+  const bellReact=u>=3.44?ph(3.44,3.58)*(1-moveOn):0;
+  const pX=1690,pY=1268; // resting parasol base on bow rail
+  sv();
+  const hR=[1719,1137-28*bellReact];
+  const topHand=[hR[0]+486*Math.sin(.32),hR[1]-488*Math.cos(.32)];
+  const topRail=[pX+460*Math.sin(.28),pY-460*Math.cos(.28)];
+  TR(lerp(topHand[0],topRail[0],parasLerp),lerp(topHand[1],topRail[1],parasLerp));RO(lerp(.32,.28,parasLerp));
+  cable([[0,-25],[0,lerp(488,590,parasLerp)]]);
+  for(let i=0;i<6;i++){
+    const a=i/6,z=(i+1)/6,X=v=>(-278+418*v+65)*.11,p=new Path2D();
+    p.moveTo(0,0);p.quadraticCurveTo(X(a),65,X(a),264);p.quadraticCurveTo(X((a+z)/2),283,X(z),264);p.quadraticCurveTo(X(z),65,0,0);
+    solid(p,i%2?'#fce6ac':'#bb4141');stk(p,INK,5);
+  }
+  solid(ell(0,-4,12,13),'#e7a946');rs();
+
+  // Captain body smoothly turns from 34 (Part 6) to side fl:1 (pumping!)
+  const capV=moveOn>.45?'side':'34',capFl=moveOn>.45?1:0;
+  const C=stand({c:'top_hat_man',x:1600,g,k,v:capV,fl:capFl,t,sq:lerp(0,.08+.28*pumpPhase,moveOn)});
+  C.id='p7_cap';
+  C.hip[1]=lerp(1235,1235+36*pumpPhase,moveOn);
+  C.tilt=lerp(0,.12+.22*pumpPhase,moveOn);
+  C.ht=lerp(-.14+.16*bellReact,0,moveOn);
+  C.head=moveOn>.5?[0,0]:[0,-12*Math.sin(PI*P0(u,3.44,3.68))];
+  C.face=moveOn>.5?(pumpPhase>.55?'mad':u>7.4?'smile':'talk'):(u<3.44?'mad':u<3.72?'shock':'smile');
+  C.armTop=moveOn>.45?0:1;
+  if(moveOn<=.45){
+    C.hw=[blend([1502+18*bellReact,1201-32*bellReact],[1507,handleY-4],moveOn*2),blend(hR,[1523,handleY+2],moveOn*2)];
+    man(C,k,g,LT);fist(C.hw[1],1);
+    sv();TR(...C.hw[0]);RO(-.24);solid(ell(0,0,11,11),INK);rs();
+  }else{
+    C.hw=[[1523,handleY-4],[1507,handleY+2]];
+    man(C,k,g,LT);
+    // Crisp rolled white shirt cuffs while pumping
+    const rollIn=ph(4.0,4.35);
+    for(const j of [0,1]){
+      const sh=handAt({...C,hands:[[0,0],[0,0]]},j,1),mid=blend(sh,C.hw[j],.5);
+      sv();TR(...mid);RO(Math.atan2(C.hw[j][1]-sh[1],C.hw[j][0]-sh[0]));
+      box(-15,-16*rollIn,30,32*rollIn,'#f8f6f0',8);stk(rrect(-15,-16*rollIn,30,32*rollIn,8),INK,4);rs();
     }
-    solid(ell(0,-4,12,13),'#e7a946');rs();
-    man(C,k,g,LT);fist(right,1);
-    sv();TR(...left);RO(-.24);solid(ell(0,0,11,11),INK);rs();
-    // Lingering water drips off soaked hat until u=1.4
-    const dripFade=1-ph(.9,1.5);
-    if(dripFade>0){
-      for(let i=0;i<7;i++){
-        const v=fr((t-48.56)*2.5+i*.34);
-        drip(1508+hash(i+90)*29,915+v*v*420,dripFade*7*(1-v));
-      }
-    }
-    // Thought bubbles at u=0 expanding softly into dream border without hiding Red Cap
+    fist(C.hw[0],1);fist(C.hw[1],1);
+  }
+
+  // Pump horizontal bar (appears smoothly with propsOn)
+  if(propsOn>0){
+    b.save();b.globalAlpha=propsOn;
+    const bar=poly([[940,handleY],[1545,handleY]]);stk(bar,INK,22);stk(bar,'#d9984e',11);
+    for(const gx of [985,1160,1515])solid(ell(gx,handleY,11,11),'#f5c880');
+    b.restore();
+    if(moveOn>.45){for(const q of idleCrew){fist(q.P.hw[0],1);fist(q.P.hw[1],1)}fist(C.hw[0],1);fist(C.hw[1],1)}
+    box(1441,1180,48,22,'#e6ac61',6);
+  }
+
+  // Water droplets still dripping briefly off the captain's wet hat (u<1.4)
+  const dripFade=1-ph(.9,1.5);
+  if(dripFade>0)for(let i=0;i<7;i++){const v=fr((t-48.56)*2.5+i*.34);drip(1508+hash(i+90)*29,915+v*v*420,dripFade*7*(1-v))}
+
+  // Part 6 thought bubbles expand softly into dream border (exact match at u=0!)
+  if(u<.8){
     for(let i=0;i<3;i++){
-      const grow=i===2?ph(.10,.68):0,fade=1-ph(.42,.74);
-      if(fade<=0)continue;
+      const grow=i===2?ph(.1,.68):0,fade=1-ph(.42,.74);if(fade<=0)continue;
       const x=755+i*57,y=774-i*79,r=(14+12*i)*(i===2?1+8.5*grow:1);
       b.save();b.globalAlpha=(i===2?.72:.92)*fade;
       solid(ell(x,y,r,r),i===2?RG(b,x,y,r*.1,r,[[0,'#f4ffffdd'],[.55,'#9df2ffaa'],[1,'#c8f6ff00']]):'#c8f6ff');
-      if(i<2||grow<.35)stk(ell(x,y,r,r),'#fffefa',4);
-      b.restore();
-    }
-  }else{
-    // Shots 3-5: All hands on the deck pump!
-    // Folded parasol rests neatly leaning against the right bow rail
-    sv();TR(1690,1268);RO(.28);
-    cable([[0,-460],[0,130]]);
-    for(let i=0;i<6;i++){
-      const a=i/6,z=(i+1)/6,X=v=>(-278+418*v+65)*.11;
-      const p=new Path2D();p.moveTo(0,-460);p.quadraticCurveTo(X(a),-395,X(a),-196);
-      p.quadraticCurveTo(X((a+z)/2),-177,X(z),-196);p.quadraticCurveTo(X(z),-395,0,-460);
-      solid(p,i%2?'#fce6ac':'#bb4141');stk(p,INK,4);
-    }
-    solid(ell(0,-464,10,11),'#e7a946');rs();
-
-    // Still show the hanging broken bucket off to the left edge for continuity
-    pail(bx,bucketY,1,1,1,0);
-
-    // Pump housing & vertical piston T-handle
-    const handleY=1142+68*pumpPhase;
-    // Pump cylinder behind handle bar
-    part7PumpBody(1465,g,handleY,pumpPhase,jetPower,u);
-
-    // Deckhand (fisher) rising out of the hatch in Shot 4 to launch the rat
-    let launchPos=null;
-    const rise=u>=6?ph(6.0,6.40)*(1-ph(7.35,7.9)):0;
-    if(rise>0){
-      const fy=lerp(1510,1305,rise);
-      let ladleHold=[1340,1150];
-      sv();for(const q of ALL){q.beginPath();q.rect(1130,820,330,545);q.clip()}
-      const F=stand({c:'fisher',x:1295,g:fy+155,k:.88,v:'side',t});
-      F.hang=1;F.face='smile';F.ht=-.16;F.hands=[ARM([30,15]),ARM([135,12])];
-      // Clamp ladle grip strictly within fisher's reach (128 px * .88 = 112 px)
-      const fSh=handAt({...F,hands:[[0,0],[0,0]]},1,.88);
-      const want=[fSh[0]+48,fSh[1]-68*rise+14*(1-rise)];
-      const dxw=want[0]-fSh[0],dyw=want[1]-fSh[1],dist=Math.hypot(dxw,dyw),maxR=102;
-      ladleHold=dist>maxR?[fSh[0]+dxw*maxR/dist,fSh[1]+dyw*maxR/dist]:want;
-      F.hw=[null,ladleHold];F.armTop=1;
-      man(F,.88,fy+155,LT);
-      fist(ladleHold,.88);
-      rs();
-      // Stash ladle launch position locally so the rat renders cleanly ABOVE the crew
-      launchPos={x:ladleHold[0]+30,y:ladleHold[1]-24,rise};
-    }
-
-    // Three crew members pumping in unison!
-    const crewDefs=[
-      {c:'red_cap_sailor',x:890,hx:985,fl:0,id:'p7_red'},
-      {c:'sailor',x:1065,hx:1160,fl:0,id:'p7_sailor'},
-      {c:'top_hat_man',x:1600,hx:1515,fl:1,id:'p7_cap'}
-    ];
-    for(const cd of crewDefs){
-      const sq=.08+.28*pumpPhase;
-      const P=stand({c:cd.c,x:cd.x,g,k:1,v:'side',fl:cd.fl,t,sq});
-      P.id=cd.id;
-      P.hip[1]=1235+36*pumpPhase;
-      P.tilt=.12+.22*pumpPhase;
-      P.face=pumpPhase>.55?'mad':u>7.4?'smile':'talk';
-      const dir=cd.fl?-1:1;
-      const grip=[cd.hx,handleY];
-      // Two slightly offset grips along the handle bar
-      P.hw=[[grip[0]-dir*8,grip[1]-4],[grip[0]+dir*8,grip[1]+2]];
-      // Rolled-up white shirt cuffs on the captain during pumping
-      if(cd.c==='top_hat_man'){
-        man(P,k,g,LT);
-        const rollIn=ph(4,4.35);
-        for(const j of [0,1]){
-          const sh=handAt({...P,hands:[[0,0],[0,0]]},j,1);
-          const mid=bl(sh,P.hw[j],.50);
-          sv();TR(...mid);RO(Math.atan2(P.hw[j][1]-sh[1],P.hw[j][0]-sh[0]));
-          box(-15,-16*rollIn,30,32*rollIn,'#f8f6f0',8);
-          stk(rrect(-15,-16*rollIn,30,32*rollIn,8),INK,4);rs();
-        }
-      }else{
-        man(P,k,g,LT);
-      }
-      fist(P.hw[0],1);fist(P.hw[1],1);
-    }
-
-    // Horizontal pump bar + handles drawn right through the fists
-    const bar=poly([[940,handleY],[1545,handleY]]);
-    stk(bar,INK,22);stk(bar,'#d9984e',11);
-    for(const gx of [985,1160,1515])solid(ell(gx,handleY,11,11),'#f5c880');
-    for(const cd of crewDefs){
-      const dir=cd.fl?-1:1;
-      fist([cd.hx-dir*8,handleY-4],1);
-      fist([cd.hx+dir*8,handleY+2],1);
-    }
-    // Redraw brass pump cylinder collar in front of the center piston rod
-    box(1441,1180,48,22,'#e6ac61',6);
-
-    // Water jet arching cleanly over the captain's top hat and bow rail!
-    if(jetPower>0){
-      part7WaterJet(jetPower,t,u);
-    }
-
-    // Rat rising/launching on ladle (u=6.08..6.45), drawn cleanly in front of crew!
-    if(u>=6.08&&u<6.45&&launchPos){
-      const tip=ph(6.24,6.45);
-      const startP=[launchPos.x,launchPos.y],endP=part7JetPoint(.18);
-      sv();TR(lerp(startP[0],endP[0],tip),lerp(startP[1],endP[1]-22,tip)-195*Math.sin(PI*tip));
-      SC(lerp(.70,1,tip),lerp(.70,1,tip));RO(-.28*tip);
-      part7SurfRat(t,u>6.26?1:0,0);
-      rs();
-    }
-    // Rat surfing the water jet (u=6.45..7.9) and bobbing/saluting on the sea (u>=7.9)
-    if(u>=6.45&&u<7.92){
-      const s=P0(u,6.45,7.90);
-      const pt=part7JetPoint(lerp(.18,1,s));
-      sv();TR(pt[0],pt[1]-22);RO(-.28+.55*s+.08*Math.sin(u*18));
-      part7SurfRat(t,1,0);
-      rs();
-      // Spray trail behind surfing ladle
-      for(let i=0;i<6;i++){
-        const v=fr(u*4+i*.17),sp=part7JetPoint(Math.max(0,lerp(.18,1,s)-v*.12));
-        drip(sp[0]-10-hash(i+3)*18,sp[1]-hash(i+11)*24,8*(1-v));
-      }
-      if(s>.92)splash(2015,1285,P0(u,7.80,8.25));
-    }else if(u>=7.92){
-      splash(2015,1285,P0(u,7.82,8.42));
-      const rx=1985+12*Math.sin(u*1.7),ry=1248+14*Math.sin(rx*.016+t*1.6);
-      const sal=ph(8.35,8.75);
-      sv();TR(rx,ry-by);RO(-.04+.08*Math.sin(u*3.5));
-      part7SurfRat(t,0,sal);
-      rs();
+      if(i<2||grow<.35)stk(ell(x,y,r,r),'#fffefa',4);b.restore();
     }
   }
 
-  // Hull exterior (or cutaway showing flooded hold below deck in Shot 5!)
-  if(!cutaway){
-    const hull=poly([[680,g],[1720,g],[1810,1345],[1650,1700],[790,1700]]);
-    solid(hull,LG(b,0,g,0,1700,[[0,'#a8673c'],[.12,'#8a4c30'],[1,'#4a2430']]));stk(hull,INK,7);
-    b.font=FD(96);b.textAlign='center';b.fillStyle='#ffe2a0';b.fillText('DIPLOMACY',1230,1575);
-  }else{
-    part7CutawayHull(u,t,pumpPhase,ph);
+  // Water jet arching cleanly over the captain's top hat and bow rail
+  if(jetPower>0){
+    const top=[],bot=[];for(let i=0;i<=26;i++){const s=i/26*jetPower,[x,y]=p7Jet(s),w=18+24*s+5*Math.sin(i*1.7-t*22);top.push([x,y-w]);bot.unshift([x,y+w])}
+    const jet=poly(top.concat(bot));solid(jet,LG(b,1500,820,2015,1290,[[0,'#b8fbff'],[.45,'#3ea8cf'],[1,'#a7f6f8']]));stk(jet,'#245d80',4);
+    for(let i=0;i<14;i++){const s=fr(i/14+t*2.4)*jetPower,[x,y]=p7Jet(s),[x2,y2]=p7Jet(Math.min(1,s+.06));stk(polyOpen([[x,y-6+hash(i+30)*12],[x2,y2-6+hash(i+30)*12]]),'#f0ffff',4)}
+    if(jetPower>.85){splash(2015,1285,fr(t*2.1));splash(2030,1290,fr(t*2.1+.45))}
   }
 
-  // Three blue synapses!
-  part7Synapses(u,t,ph);
-
-  rs(); // exit TR(dx,by)
-
-  // Foreground wave (lower in cutaway so the full hull hold stays clearly visible!)
-  if(!cutaway){
-    wave(1700,24,2.4,'#3f8a9c','#12314e');
-  }else{
-    // Waves stay below the keel nameplate so DIPLOMACY stays fully readable
-    const wy=1892+12*Math.sin(t*2.4);
-    const p=[];
-    for(let x=dx-2200;x<=dx+4200;x+=45)p.push([x,wy+14*Math.sin(x*.016+t*2.4)]);
-    p.push([dx+4200,3400],[dx-2200,3400]);
-    solid(poly(p),LG(b,0,wy,0,wy+420,[[0,'#3f8a9c'],[1,'#12314e']]));
-    // Subtle foam rim where the water meets the keel edges
-    for(let i=0;i<18;i++){
-      const fx=dx+560+i*72+10*Math.sin(t*3+i);
-      solid(ell(fx,wy+6,22,7),'#c6f5f399');
-    }
+  // Rat launch + jet surf + sea salute (always drawn ABOVE crew!)
+  if(u>=6.08&&u<6.45&&launchPos){
+    const tip=ph(6.24,6.45),ep=p7Jet(.18);
+    sv();TR(lerp(launchPos.x,ep[0],tip),lerp(launchPos.y,ep[1]-22,tip)-195*Math.sin(PI*tip));SC(lerp(.7,1,tip),lerp(.7,1,tip));RO(-.28*tip);
+    part7Rat(u>6.26?1:0,0);rs();
+  }else if(u>=6.45&&u<7.92){
+    const s=P0(u,6.45,7.9),pt=p7Jet(lerp(.18,1,s));
+    sv();TR(pt[0],pt[1]-22);RO(-.28+.55*s+.08*Math.sin(u*18));part7Rat(1,0);rs();
+    for(let i=0;i<6;i++){const v=fr(u*4+i*.17),sp=p7Jet(Math.max(0,lerp(.18,1,s)-v*.12));drip(sp[0]-10-hash(i+3)*18,sp[1]-hash(i+11)*24,8*(1-v))}
+    if(s>.92)splash(2015,1285,P0(u,7.8,8.25));
+  }else if(u>=7.92){
+    splash(2015,1285,P0(u,7.82,8.42));
+    const rx=1985+12*Math.sin(u*1.7),ry=1248+14*Math.sin(rx*.016+t*1.6),by=23*Math.sin(t*2.1);
+    sv();TR(rx,ry-by);RO(-.04+.08*Math.sin(u*3.5));part7Rat(0,ph(8.35,8.75));rs();
   }
-  rs(); // exit VIEW
-  vg(.28,'#1a1c40');
-  dreamFrame(songTime,dream);
-}});
 
-// Smooth pumping rhythm for Part 7 Shots 3-5 (0=up, 1=down)
-function part7Pump(u){
-  if(u<4.32)return 0;
-  if(u<4.62)return 0;                         // stay cocked high (anticipation)
-  if(u<4.88)return ei(P0(u,4.62,4.88));       // first big slam down!
-  if(u<5.38)return 1-io(P0(u,4.88,5.38));     // lift up
-  if(u<5.68)return ei(P0(u,5.38,5.68));       // second stroke down
-  if(u<6.05)return 1-io(P0(u,5.68,6.05));     // lift
-  if(u<6.35)return ei(P0(u,6.05,6.35));       // match rising ladle!
-  if(u<7.10)return 1-.4*Math.sin(PI*P0(u,6.35,7.10));
-  if(u<7.60)return .5+.5*Math.sin(PI*(u-7.10)/.5);
-  // Rhythmic steady strokes in Shot 5 cutaway (u=8..10)
-  return .5-.5*Math.cos(2*PI*(u-8)*1.15);
-}
-
-// Parabolic arc of the water jet from the pump spout cleanly ABOVE captain's top hat
-function part7JetPoint(s){
-  const x=lerp(1502,2015,s);
-  const y=lerp(1135,1288,s)-545*4*s*(1-s);
-  return [x,y];
-}
-
-function part7WaterJet(power,t,u){
-  const steps=26,top=[],bot=[];
-  for(let i=0;i<=steps;i++){
-    const s=i/steps*power;
-    const [x,y]=part7JetPoint(s);
-    const w=18+24*s+5*Math.sin(i*1.7-t*22);
-    top.push([x,y-w]);bot.unshift([x,y+w]);
-  }
-  const jet=poly(top.concat(bot));
-  solid(jet,LG(b,1500,820,2050,1290,[[0,'#b8fbff'],[.45,'#3ea8cf'],[1,'#a7f6f8']]));
-  stk(jet,'#245d80',4);
-  for(let i=0;i<16;i++){
-    const s=fr(i/16+t*2.4)*power;
-    const [x,y]=part7JetPoint(s);
-    const [x2,y2]=part7JetPoint(Math.min(1,s+.06));
-    stk(polyOpen([[x,y-6+hash(i+30)*12],[x2,y2-6+hash(i+30)*12]]),'#f0ffff',4);
-  }
-  if(power>.85){
-    splash(2015,1285,fr(t*2.1));
-    splash(2030,1290,fr(t*2.1+.45));
-  }
-}
-
-function part7PumpBody(x,g,handleY,pumpPhase,jetPower,u){
-  // Vertical piston rod inside the pump head
-  box(x-7,handleY,14,1215-handleY,'#9aa2ac',4);
-  // Heavy iron/wood bilge pump cylinder anchored to the deck
-  box(x-28,1195,56,205,'#4a5360',8);
-  box(x-34,1255,68,18,'#e6ac61',4);
-  box(x-34,1360,68,22,'#e6ac61',4);
-  box(x-42,1385,84,18,'#3a2528',4);
-  // Curved discharge spout angled up & right over the bow rail
-  const sp=new Path2D();sp.moveTo(x+14,1210);sp.quadraticCurveTo(x+32,1158,x+44,1135);
-  stk(sp,INK,28);stk(sp,'#6c7684',18);
-  solid(ell(x+44,1135,14,10),'#2a3644');
-  // Subtle pressure glow when pumping hard
-  if(jetPower>0)halo(x+40,1135,68,'120,240,255',.45*jetPower);
-}
-
-function part7Bell(x,y,angle,ring){
-  // Sturdy deck post & bracket rising up beside the rail, clearly unobstructed
-  box(x+58,y-42,18,358,'#6a4230',5);
-  box(x-30,y-44,108,18,'#7c4d35',5);
-  solid(ell(x,y-26,11,11),'#e6ac61');stk(ell(x,y-26,11,11),INK,4);
-  sv();TR(x,y-24);RO(angle);
-  const bell=new Path2D();
-  bell.moveTo(-26,0);bell.lineTo(26,0);
-  bell.quadraticCurveTo(32,54,64,92);bell.lineTo(-64,92);bell.quadraticCurveTo(-32,54,-26,0);
-  solid(bell,LG(b,-58,0,58,0,[[0,'#a86d1f'],[.36,'#ffea8e'],[.62,'#e6b145'],[1,'#7d4a14']]));
-  stk(bell,INK,7);
-  // Highlight stripe along bell lip
-  stk(polyOpen([[-56,82],[56,82]]),'#ffe99c',5);
-  solid(ell(0,95,15,15),'#5a3412');stk(ell(0,95,15,15),INK,4);
-  rs();
-  // Golden concentric sound rings on impact!
-  if(ring>0&&ring<1){
-    for(const off of [0,.20,.40]){
-      const r=cl((ring-off)/.60);if(r<=0)continue;
-      b.save();b.globalAlpha=(1-r)*.95;
-      stk(ell(x,y+24,62+185*r,48+145*r),'#ffe47c',10*(1-r)+2);
-      b.restore();
-    }
-    halo(x,y+24,185*(1-ring),'255,224,110',.9*(1-ring));
-  }
-}
-
-function part7DeckCrewIdle(t,u,ph){
-  const cheer=u>=3.12?ph(3.12,3.45):0;
-  const crew=['red_cap_sailor','sailor'].map((c,i)=>{
-    const X=i?1045:825;
-    const P=stand({c,x:X,g:1400,k:1,v:'side',t,sq:.05});
-    P.hip[1]=1244-10*cheer;
-    P.tilt=.05-.06*cheer;
-    P.ht=-.18+.18*cheer;
-    if(!i&&u<.5)P.ht+=.1*Math.sin(t*22);
-    P.face=cheer>.3?'talk':'smile';
-    const shoulder=handAt({...P,hands:[[0,0],[0,0]]},1,1);
-    const hands=[0,1].map(j=>{
-      const x=shoulder[0]+64+35*j-3;
-      const y=shoulder[1]+91-.34*(x-shoulder[0]-64+220*i);
-      return [x,y];
+  // Three blue synapses
+  if(u<2){
+    [{b:.45,e:1.15,r:36},{b:.62,e:1.35,r:32},{b:.80,e:1.98,r:28}].forEach((d,i)=>{
+      if(u<d.b)return;let p,rot=0,blink=1,smile=1,pinch=0;
+      if(i<2){const v=cl((u-d.b)/(d.e-d.b));if(v>.96)return;p=[lerp(869,1295,v),lerp(616,1380,v)-260*Math.sin(PI*v)];rot=v*PI*2}
+      else if(u<1.26){const v=P0(u,d.b,1.26);p=[lerp(869,1295,v),lerp(616,1095,v)-160*Math.sin(PI*v)];rot=v*PI*1.5}
+      else if(u<1.64){p=[1295,1095+6*Math.sin((u-1.26)*14)];blink=u>1.34&&u<1.43?.1:1;smile=0;pinch=u>1.42?1:0}
+      else{const v=ei(P0(u,1.64,1.98));p=[1295,lerp(1095,1385,v)-40*Math.sin(PI*v)];blink=.1;smile=0;pinch=1}
+      p7Orb(p[0],p[1],d.r*eo(cl((u-d.b)/.16)),1,blink,smile,0,rot,pinch);
     });
-    P.hw=hands.slice();
-    man(P,1,1400,LT);
-    return hands;
-  });
-  return {pts:crew.flat()};
+  }else if(u>=2.95&&u<4){
+    const s0=KF(u,[[2.95,[1350,1200]],[3.38,[1210,835]],[4,[1205,820]]]);p7Orb(s0[0],s0[1],32,1,1,1,0,0,0);
+    const s1=KF(u,[[2.95,[1240,1160]],[3.10,[1165,1035]],[3.38,[1095,885]],[4,[1090,880]]]);p7Orb(s1[0],s1[1],29,1,1,1,u>3.08&&u<3.28?1:0,0,0);
+    const s2=KF(u,[[2.95,[1360,1160]],[3.18,[1275,980]],[3.34,[1230,995]],[3.44,[1380,990]],[3.66,[1275,955]],[4,[1290,965]]]);
+    p7Orb(s2[0],s2[1],27,1,u>3.44&&u<3.62?.1:1,u<3.44?1:0,u>3.42&&u<3.66?1:0,u>3.48?Math.sin(u*20)*.25:0,0);
+  }else{
+    const beat=Math.floor((u-4)*3)%3;
+    [[985,805,34],[1275,755,30],[1510,720,27]].forEach(([sx,sy,sr],i)=>{
+      const bob=14*Math.sin(u*5+i*2.1),fl=i===beat?1:0;
+      if(fl){b.save();b.globalAlpha=.45;stk(ell(sx,sy+bob,sr*1.8,sr*1.8),'#b5fbff',5);b.restore()}
+      p7Orb(sx,sy+bob,sr*(1+.16*fl),1,1,1,fl,0,0);
+    });
+  }
 }
 
-// Flooded hold scene for Shot 2a (u=2.0..2.98)
-function part7Hold(u,songTime,ph){
-  const k=1.72,g=1500,t=songTime-10;
+function part7Hold(u,songTime,phase){
+  const k=1.72,g=1500,t=songTime-10,pipeX=745;
   b.fillStyle=LG(b,0,0,0,1920,[[0,'#241932'],[.6,'#663838'],[1,'#1f2336']]);BIG(b);
-  for(let j=0;j<18;j++){
-    const y=j*103;
-    box(-15,y,1110,101,j%2?'#623a3a':'#744637');
-    for(let n=0;n<4;n++){const v=hash(n*70+j)*870;stk(polyOpen([[v,y+20+n*18],[v+124,y+21+n*18]]),'#492e36',4)}
-  }
+  for(let j=0;j<18;j++){const y=j*103;box(-15,y,1110,101,j%2?'#623a3a':'#744637');for(let n=0;n<4;n++){const v=hash(n*70+j)*870;stk(polyOpen([[v,y+20+n*18],[v+124,y+21+n*18]]),'#492e36',4)}}
   for(const X of [20,860]){box(X,0,119,1560,'#402739');for(let j=0;j<8;j++)solid(ell(X+60,125+j*170,10,10),'#b98558')}
-  box(-25,110,1130,123,'#322032');
-  for(let j=0;j<3;j++)box(698+j*52,140,44,108,'#ad8157',5);
-  const pool=poly([[475,224],[814,224],[1090,1460],[116,1460]]);
-  b.save();b.globalAlpha=.16;solid(pool,'#ffc783');b.restore();
-
-  // Hanging lantern
-  sv();TR(190,205);RO(.12*Math.sin(t*5));cable([[0,0],[0,212]]);
-  box(-51,198,102,126,'#ffc665');box(-62,183,124,24,'#3c2838');box(-62,317,124,24,'#3c2838');
-  for(const X of [-29,29])stk(polyOpen([[X,206],[X,316]]),DK,6);
-  halo(0,250,430,'255,157,39',.9);rs();
-
-  // Jammed vertical bilge pump pipe & valve on the right side
-  const pipeX=745,jamShake=u>2.25&&u<2.75?Math.sin(u*50)*4:0;
-  box(pipeX-34,110,68,1420,'#4b5663',6);
-  for(const py of [310,620,930]){box(pipeX-44,py,88,24,'#d99c52',4)}
-  // Jammed brass handwheel & tangled seaweed clog
-  sv();TR(pipeX-52+jamShake,865);
-  stk(ell(0,0,46,46),INK,14);stk(ell(0,0,46,46),'#e4a84f',7);
-  for(let a=0;a<3;a++){RO(PI/3);stk(polyOpen([[-44,0],[44,0]]),'#e4a84f',6)}
-  rs();
-  // Green seaweed jam wrap + red warning X
+  box(-25,110,1130,123,'#322032');for(let j=0;j<3;j++)box(698+j*52,140,44,108,'#ad8157',5);
+  sv();TR(190,205);RO(.12*Math.sin(t*5));cable([[0,0],[0,212]]);box(-51,198,102,126,'#ffc665');box(-62,183,124,24,'#3c2838');box(-62,317,124,24,'#3c2838');halo(0,250,430,'255,157,39',.9);rs();
+  // Jammed vertical pipe + handwheel
+  box(pipeX-34,110,68,1420,'#4b5663',6);for(const py of [310,620,930])box(pipeX-44,py,88,24,'#d99c52',4);
+  const sh=u>.25&&u<.75?Math.sin(u*50)*4:0;
+  sv();TR(pipeX-52+sh,865);stk(ell(0,0,46,46),INK,14);stk(ell(0,0,46,46),'#e4a84f',7);for(let a=0;a<3;a++){RO(PI/3);stk(polyOpen([[-44,0],[44,0]]),'#e4a84f',6)}rs();
   stk(polyOpen([[pipeX-46,845],[pipeX+12,895],[pipeX-22,920],[pipeX+44,878]]),'#2f6b4f',14);
-  if(u>2.22){
-    const w=Math.sin(PI*cl((u-2.22)/.45));
-    halo(pipeX-32,865,95,'255,95,70',.5*w);
-  }
-  // Glowing cyan pulse racing UP the pipe when synapse 0 ascends (u=2.45..2.98)
-  if(u>=2.45){
-    const up=P0(u,2.45,2.98),py=lerp(900,100,up);
-    halo(pipeX,py,115,'120,240,255',.95);
-    solid(ell(pipeX,py,24,38),'#eaffff');
-    stk(ell(pipeX,py,24,38),'#2aa8c8',4);
-  }
-
+  if(u>.45){const py=lerp(900,100,P0(u,.45,.95));halo(pipeX,py,115,'120,240,255',.95);solid(ell(pipeX,py,24,38),'#eaffff');stk(ell(pipeX,py,24,38),'#2aa8c8',4)}
   crate(8,1420,245);barrel(927,1200,183,.4);
-
-  // Deckhand pointing at the jammed pump
-  const F=stand({c:'fisher',x:385,g,k,v:'side',t,sq:.14});
-  F.face=u<2.55?'mad':'shock';
-  F.ht=-.08-.18*ph(2.45,2.85);
-  F.tilt=.12;
-  F.hands=[ARM([28,16]),ARM([95,8])];
-  const pointT=[615,875];
-  F.hw=[null,pointT];
-  man(F,k,g,{...LT,L:[-.65,-.7],warm:'255,181,66',amb:'#482a56'});
-  fist(pointT,k);
-
-  // Three synapses splashing down out of the hatch overhead and splitting up
-  const s0=KF(u,[[2,[610,180]],[2.32,[555,540]],[2.48,[745,840]],[2.98,[745,100]]]);
-  const s1=KF(u,[[2,[585,120]],[2.36,[465,640]],[2.65,[490,610]],[2.98,[620,200]]]);
-  const s2=KF(u,[[2,[560,60]],[2.42,[430,770]],[2.72,[460,745]],[2.98,[695,240]]]);
-  synapseOrb(s0[0],s0[1],38,1,1,1,u>2.45?1:0,1,0,0);
-  synapseOrb(s1[0],s1[1],33,1,1,1,0,1,0,0);
-  synapseOrb(s2[0],s2[1],28,-1,1,1,0,1,0,0);
-
-  // Knee-deep layered teal floodwater + rat on ladle
-  for(let layer=0;layer<3;layer++){
-    const base=1200+layer*135,pts=[];
-    for(let X=-30;X<1140;X+=18)pts.push([X,base+27*Math.sin(.013*X+t*5+layer)]);
-    const edge=polyOpen(pts);pts.push([1140,2000],[-30,2000]);
-    solid(poly(pts),['#387382','#28596f','#173749'][layer]);stk(edge,'#8ed3cb',8);
-    if(layer===1){
-      const rx=230+180*Math.sin(u*1.1);
-      castaway(rx,1417+23*Math.sin(t*5+rx*.013),t,1);
-    }
-  }
+  const F=stand({c:'fisher',x:385,g,k,v:'side',t,sq:.14});F.face=u<.55?'mad':'shock';F.ht=-.08-.18*phase(52.45,52.85);F.tilt=.12;F.hw=[null,[615,875]];
+  man(F,k,g,{...LT,L:[-.65,-.7],warm:'255,181,66',amb:'#482a56'});fist([615,875],k);
+  const s0=KF(u,[[0,[610,180]],[.32,[555,540]],[.48,[745,840]],[.95,[745,100]]]);
+  const s1=KF(u,[[0,[585,120]],[.36,[465,640]],[.65,[490,610]],[.95,[620,200]]]);
+  const s2=KF(u,[[0,[560,60]],[.42,[430,770]],[.72,[460,745]],[.95,[695,240]]]);
+  p7Orb(s0[0],s0[1],38,1,1,1,u>.45?1:0,0,0);p7Orb(s1[0],s1[1],33,1,1,1,0,0,0);p7Orb(s2[0],s2[1],28,-1,1,1,0,0,0);
+  for(let layer=0;layer<3;layer++){const base=1200+layer*135,pts=[];for(let X=-30;X<1140;X+=18)pts.push([X,base+27*Math.sin(.013*X+t*5+layer)]);const edge=polyOpen(pts);pts.push([1140,2000],[-30,2000]);solid(poly(pts),['#387382','#28596f','#173749'][layer]);stk(edge,'#8ed3cb',8);if(layer===1){const rx=230+180*Math.sin(u*1.1);castaway(rx,1417+23*Math.sin(t*5+rx*.013),t,1)}}
   vg(.52,'#21132a');
 }
 
-// Ship cutaway hull for Shot 5 (u=8..10)
-function part7CutawayHull(u,t,pumpPhase,ph){
-  // Outer thick hull shell silhouette extending down into the sea (room for keel banner!)
+function part7Cutaway(u,t){
   const outer=poly([[680,1400],[1720,1400],[1820,1345],[1705,1905],[765,1905]]);
   solid(outer,LG(b,0,1400,0,1905,[[0,'#7e4330'],[1,'#3a1e2a']]));stk(outer,INK,8);
-
-  // Cutaway interior cavity
-  const drop=io(P0(u,8,9.95));
-  const waterY=lerp(1585,1765,drop);
+  const waterY=lerp(1585,1765,io(P0(u,8,9.95)));
   sv();for(const q of ALL){q.beginPath();q.roundRect(790,1425,890,388,24);q.clip()}
   b.fillStyle=LG(b,0,1425,0,1813,[[0,'#2e1e36'],[.55,'#6b3d3a'],[1,'#241d34']]);BIG(b);
-  for(let j=0;j<8;j++){
-    const y=1425+j*54;
-    box(780,y,910,52,j%2?'#623a3a':'#744637');
-  }
+  for(let j=0;j<8;j++)box(780,1425+j*54,910,52,j%2?'#623a3a':'#744637');
   for(const X of [810,1605])box(X,1420,52,410,'#402739');
-  // Warm swinging lantern inside the hold
-  sv();TR(940,1438);RO(.08*Math.sin(t*5));cable([[0,0],[0,56]]);
-  box(-18,52,36,46,'#ffc665',4);halo(0,75,180,'255,165,50',.85);rs();
-  // Cargo inside the hold
-  crate(880,1810,98);
-  barrel(1560,1748,64,.4);
-
-  // Smiling deckhand inside the cutaway hold!
-  const F=stand({c:'fisher',x:1140,g:1805,k:.78,v:'34',t});
-  F.face='smile';F.armTop=1;
-  F.hands=[ARM([35,18]),ARM([138+16*Math.sin(u*9),18])];
-  man(F,.78,1805,LT);
-
-  // Falling floodwater inside the cutaway hold!
-  const wp=[];
-  for(let X=780;X<=1700;X+=20)wp.push([X,waterY+12*Math.sin(X*.02+t*6)]);
-  const edge=polyOpen(wp);wp.push([1700,1850],[780,1850]);
-  solid(poly(wp),LG(b,0,waterY,0,1830,[[0,'#4ba0b0'],[1,'#183f54']]));
-  stk(edge,'#9cf0ec',6);
-
-  // Vertical intake pipe running straight from deck pump to hold floor + suction pulses!
-  box(1447,1418,36,385,'#4b5663',4);
-  for(const py of [1510,1640,1750])box(1440,py,50,14,'#d99c52',3);
-  for(let i=0;i<3;i++){
-    const v=fr(u*1.7+i/3),py=lerp(1795,1430,v);
-    halo(1465,py,46,'120,240,255',.75);
-    solid(ell(1465,py,9,16),'#eaffff');
-  }
+  sv();TR(940,1438);RO(.08*Math.sin(t*5));cable([[0,0],[0,56]]);box(-18,52,36,46,'#ffc665',4);halo(0,75,180,'255,165,50',.85);rs();
+  crate(880,1810,98);barrel(1560,1748,64,.4);
+  const F=stand({c:'fisher',x:1140,g:1805,k:.78,v:'34',t});F.face='smile';F.armTop=1;F.hands=[ARM([35,18]),ARM([138+16*Math.sin(u*9),18])];man(F,.78,1805,LT);
+  const wp=[];for(let X=780;X<=1700;X+=20)wp.push([X,waterY+12*Math.sin(X*.02+t*6)]);const edge=polyOpen(wp);wp.push([1700,1850],[780,1850]);
+  solid(poly(wp),LG(b,0,waterY,0,1830,[[0,'#4ba0b0'],[1,'#183f54']]));stk(edge,'#9cf0ec',6);
+  box(1447,1418,36,385,'#4b5663',4);for(const py of [1510,1640,1750])box(1440,py,50,14,'#d99c52',3);
+  for(let i=0;i<3;i++){const py=lerp(1795,1430,fr(u*1.7+i/3));halo(1465,py,46,'120,240,255',.75);solid(ell(1465,py,9,16),'#eaffff')}
   rs();
-
-  // Crisp plank cutaway rim
-  stk(rrect(790,1425,890,388,24),'#e0ad6e',8);
-  stk(rrect(790,1425,890,388,24),INK,4);
-
-  // DIPLOMACY banner strip cleanly mounted on the lower keel hull below the cutaway!
-  box(980,1818,490,62,'#5a2b22',10);
-  stk(rrect(980,1818,490,62,10),'#e0ad6e',4);
+  stk(rrect(790,1425,890,388,24),'#e0ad6e',8);stk(rrect(790,1425,890,388,24),INK,4);
+  box(980,1818,490,62,'#5a2b22',10);stk(rrect(980,1818,490,62,10),'#e0ad6e',4);
   b.font=FD(52);b.textAlign='center';b.fillStyle='#ffe2a0';b.fillText('DIPLOMACY',1225,1867);
 }
 
-// Reusable glowing blue synapse matching Part 4's style
-function synapseOrb(x,y,r,lookX,blink,smile,flash,alpha,rot,pinch){
-  if(r<1||alpha<=0)return;
-  b.save();b.globalAlpha=alpha;
-  halo(x,y,r*4.2*(1+.35*flash),'120,240,255',.72+.28*flash);
-  sv();TR(x,y);RO(rot||0);
-  const orb=ell(0,0,r,r);
-  solid(orb,RG(b,-r*.28,-r*.4,0,r*1.48,[[0,'#ffffff'],[.62,'#eaffff'],[1,flash>.45?'#fff49f':'#69ddeb']]));
-  stk(orb,'#2aa8c8',4);
+function p7Orb(x,y,r,lookX,blink,smile,flash,rot,pinch){
+  if(r<1)return;halo(x,y,r*4.2*(1+.35*flash),'120,240,255',.72+.28*flash);
+  sv();TR(x,y);RO(rot||0);const orb=ell(0,0,r,r);
+  solid(orb,RG(b,-r*.28,-r*.4,0,r*1.48,[[0,'#ffffff'],[.62,'#eaffff'],[1,flash>.45?'#fff49f':'#69ddeb']]));stk(orb,'#2aa8c8',4);
   for(const a of [-1,1])solid(ell(r*(lookX*.18+a*.24),-r*.05,r*.082,r*.16*Math.max(.09,blink)),'#244364');
-  if(smile){
-    const sm=new Path2D();sm.moveTo(-.15*r,.23*r);sm.quadraticCurveTo(0,.44*r,.17*r,.23*r);
-    stk(sm,'#244364',2.6);
-  }
-  if(pinch){
-    // Cute little "pinching its nose" curved arms before diving!
-    for(const a of [-1,1])stk(polyOpen([[a*r*.85,r*.1],[a*r*.26,r*.06]]),'#2aa8c8',3.5);
-    solid(ell(r*.68,-r*.72,4,6),'#d6faff');
-  }
-  rs();b.restore();
+  if(smile){const sm=new Path2D();sm.moveTo(-.15*r,.23*r);sm.quadraticCurveTo(0,.44*r,.17*r,.23*r);stk(sm,'#244364',2.6)}
+  if(pinch){for(const a of [-1,1]){stk(polyOpen([[a*r*.95,r*.12],[a*r*.24,r*.05]]),INK,7);stk(polyOpen([[a*r*.95,r*.12],[a*r*.24,r*.05]]),'#a8f4ff',3.5)}solid(ell(r*.72,-r*.78,6,9),'#d6faff');stk(ell(r*.72,-r*.78,6,9),'#244364',2)}
+  rs();
 }
 
-function part7Synapses(u,t,ph){
-  // Shot 1 (0..2): tumble out of expanded bubble and dive down the hatch single file!
-  if(u<2){
-    const dive=[
-      {born:.48,end:1.18,r:36},
-      {born:.66,end:1.38,r:32},
-      {born:.84,end:1.98,r:28}
-    ];
-    dive.forEach((d,i)=>{
-      if(u<d.born)return;
-      let p,rot=0,blink=1,smile=1,pinch=0;
-      if(i<2){
-        const v=cl((u-d.born)/(d.end-d.born));
-        p=[lerp(869,1295,v),lerp(616,1380,v)-260*Math.sin(PI*v)];
-        rot=v*PI*2;
-        if(v>.96)return;
-      }else{
-        if(u<1.28){
-          const v=P0(u,d.born,1.28);
-          p=[lerp(869,1300,v),lerp(616,1135,v)-160*Math.sin(PI*v)];
-          rot=v*PI*1.5;
-        }else if(u<1.62){
-          // Hesitates clearly above the hatch, blinks nervously, pinches its nose!
-          p=[1300,1135+6*Math.sin((u-1.28)*14)];
-          blink=u>1.36&&u<1.45?.1:1;
-          smile=0;pinch=u>1.44?1:0;
-        }else{
-          const v=ei(P0(u,1.62,1.98));
-          p=[1300,lerp(1135,1385,v)-40*Math.sin(PI*v)];
-          blink=.1;smile=0;pinch=1;
-        }
-      }
-      const scale=eo(cl((u-d.born)/.16));
-      synapseOrb(p[0],p[1],d.r*scale,1,blink,smile,0,1,rot,pinch);
-    });
-    return;
-  }
-
-  // Shot 2b (2.98..4): pipe exit -> rope tap -> brass bell bonk & dizzy rebound!
-  if(u>=2.98&&u<4){
-    // Synapse 0: zips along upper deck to oversee
-    const s0=KF(u,[[2.98,[1350,1200]],[3.38,[1210,835]],[4,[1205,820]]]);
-    synapseOrb(s0[0],s0[1],32,1,1,1,0,1,0,0);
-    // Synapse 1: taps the crew's hoist rope at u=3.10
-    const s1=KF(u,[[2.98,[1240,1160]],[3.10,[1165,1035]],[3.38,[1095,885]],[4,[1090,880]]]);
-    synapseOrb(s1[0],s1[1],29,1,1,1,u>3.08&&u<3.28?1:0,1,0,0);
-    // Synapse 2: winds up, rings the brass bell (at 1432,945) with its whole body, rebounds dizzy!
-    const s2=KF(u,[[2.98,[1360,1160]],[3.18,[1275,980]],[3.34,[1230,995]],[3.44,[1380,990]],[3.66,[1275,955]],[4,[1290,965]]]);
-    const dizzy=u>3.48?Math.sin(u*20)*.25:0;
-    synapseOrb(s2[0],s2[1],27,1,u>3.44&&u<3.62?.1:1,u<3.44?1:0,u>3.42&&u<3.66?1:0,1,dizzy,0);
-    return;
-  }
-
-  // Shots 3-5 (4..10): Cheer and flash in rhythm CLEANLY ABOVE all hats & faces!
-  const beat=Math.floor((u-4)*3)%3;
-  const spots=[
-    [985,805,34],
-    [1275,755,30],
-    [1510,720,27]
-  ];
-  spots.forEach(([sx,sy,sr],i)=>{
-    const bob=14*Math.sin(u*5+i*2.1);
-    const fl=i===beat?1:0;
-    if(fl){
-      b.save();b.globalAlpha=.45;
-      stk(ell(sx,sy+bob,sr*1.8,sr*1.8),'#b5fbff',5);
-      b.restore();
-    }
-    synapseOrb(sx,sy+bob,sr*(1+.16*fl),1,1,1,fl,1,0,0);
-  });
-}
-
-// Rat riding wooden ladle (with optional salute paw in Shot 5)
-function part7SurfRat(t,wideEyed,salute){
+function part7Rat(wide,salute){
   const tail=new Path2D();tail.moveTo(-26,-31);tail.bezierCurveTo(-119,-86,-94,11,-144,-25);stk(tail,'#f49e98',6);
   solid(ell(-9,-36,44,31),'#827786');stk(ell(-9,-36,44,31),INK,5);
   const head=poly([[5,-27],[10,-80],[69,-46],[55,-31]]);solid(head,'#a59aa4');stk(head,INK,4);
-  const eyeR=wideEyed?11:7;
-  for(const [X,Y,R,c] of [[9,-70,17,'#ae8792'],[10,-70,10,'#f5afb0'],[39,-54,eyeR,wideEyed?'#ffffff':INK],[68,-45,6,INK]]){
-    solid(ell(X,Y,R,R),c);stk(ell(X,Y,R,R),INK,2);
-  }
-  if(wideEyed)solid(ell(41,-54,4,4),INK);
+  for(const [X,Y,R,c] of [[9,-70,17,'#ae8792'],[10,-70,10,'#f5afb0'],[39,-54,wide?11:7,wide?'#fff':INK],[68,-45,6,INK]]){solid(ell(X,Y,R,R),c);stk(ell(X,Y,R,R),INK,2)}
+  if(wide)solid(ell(41,-54,4,4),INK);
   for(const a of [-1,1])stk(polyOpen([[54,-40],[82,-40+a*8]]),INK,2);
-  if(salute>0){
-    // Tiny raised saluting paw!
-    const arm=polyOpen([[22,-36],[32,-68*salute-20*(1-salute)],[40,-66*salute-20*(1-salute)]]);
-    stk(arm,INK,7);stk(arm,'#f4b0ad',3);
-  }
+  if(salute>0){const arm=polyOpen([[22,-36],[32,-68*salute-20*(1-salute)],[40,-66*salute-20*(1-salute)]]);stk(arm,INK,7);stk(arm,'#f4b0ad',3)}
   stk(polyOpen([[-65,-4],[-198,-90]]),INK,19);stk(polyOpen([[-65,-4],[-198,-90]]),'#da9653',10);
-  const scoop=new Path2D();scoop.moveTo(-84,-16);scoop.quadraticCurveTo(0,78,84,-16);scoop.closePath();
-  solid(scoop,'#cb8040');stk(scoop,INK,6);
+  const scoop=new Path2D();scoop.moveTo(-84,-16);scoop.quadraticCurveTo(0,78,84,-16);scoop.closePath();solid(scoop,'#cb8040');stk(scoop,INK,6);
 }
 
 
