@@ -74,49 +74,116 @@ console.log('Animation and audio use the same timestamps.');
 for(let i=0;i<count;i++)console.log('  Part '+(i+1)+'   '+(10*i)+'s - '+Number((10*i+lengthAt(i)).toFixed(3))+'s'+(available(i)?'':' (no animation)'));
 let part;
 while(!available((part=await pick('Choose part',count))-1))console.log('No animation here yet. Choose another part.');
+const W=Number(cfg.w??1920),H=Number(cfg.h??1080);
+const dims=n=>[W,H].map(x=>2*Math.round(x*n/Math.min(W,H)/2));
+console.log('  1   720p   Quick render  '+dims(720).join(' x '));
+console.log('  2   1080p  Final export  '+dims(1080).join(' x '));
+const quality=(await pick('Choose resolution',2))===1?720:1080;
+const [rw,rh]=dims(quality);
 rl.close();
 const offset=(part-1)*10,from=offset,total=Math.round(lengthAt(part-1)*fps),to=from+total/fps;
 if(total<1)throw Error('Selected audio is shorter than a frame.');
 console.log('Part '+part+' | audio '+offset+'s to '+(offset+total/fps)+'s | animation '+from+'s to '+to+'s');
 if(fs.existsSync(file('.frames')))throw Error('A .frames folder already exists. If no render is running, rename it to keep the old frames, then retry.');
-const start=Date.now(),out=file('Part-'+String(part).padStart(2,'0')+'-'+new Date().toISOString().replace(/[:.]/g,'-')+'.mp4');
+const start=Date.now(),out=file('Part-'+String(part).padStart(2,'0')+'-'+quality+'p-'+new Date().toISOString().replace(/[:.]/g,'-')+'.mp4');
 const log=m=>console.log('['+Math.floor((Date.now()-start)/1000)+'s] '+m);
-log((cfg.w??1920)+' x '+(cfg.h??1080)+' | '+fps+' fps | '+total+' frames');
+log(rw+' x '+rh+' | '+fps+' fps | '+total+' frames');
 log('Output: '+out);
 log('Starting renderer. First frame requires browser startup and asset loading.');
 const source=fs.readFileSync(studio,'utf8'),marker="'-c:v','libx264'",seek="String(a/f.fps)";
 if(!source.includes(marker)||!source.includes(seek))throw Error('Studio encoder changed. Cannot set the audio range.');
-const adapted=source.replaceAll('import.meta.url',JSON.stringify(require('url').pathToFileURL(studio).href))
- .replace(seek,seek+",'-t',"+JSON.stringify(String(total/fps)))
+// Keep the artwork's coordinate system. Resize the browser drawing layers,
+// WebGL buffer and viewport before drawing, without editing Studio on disk.
+function resized(u,p,rw,rh){
+ const name=u.slice('/skill/engine/'.length);
+ if(!u.startsWith('/skill/engine/')||!['gl.js','move.js','extra.js','text.js'].includes(name))return;
+ let src=fs.readFileSync(p,'utf8');
+ const base='setTransform(OUT_W/W,0,0,OUT_H/H,0,0)';
+ if(name==='gl.js'){
+  src='const OUT_W='+rw+',OUT_H='+rh+';Object.assign(document.getElementById("c"),{width:OUT_W,height:OUT_H});\n'+src
+    .replace('RGBA16F,W,H','RGBA16F,OUT_W,OUT_H')
+    .replace('c.width=W;c.height=H','c.width=OUT_W;c.height=OUT_H')
+    .replace('viewport(0,0,W,H)','viewport(0,0,OUT_W,OUT_H)')
+    .replace('clean(x);x.save()','clean(x);x.'+base+';x.save()')
+    .replace('clearRect(0,0,W,H)','clearRect(0,0,OUT_W,OUT_H)');
+ }else{
+  src=src.split('\n').map(line=>{
+   if(name==='move.js'&&!line.includes('const vg=')&&!line.includes('const G0=LG'))return line;
+   if(name==='extra.js'&&line.includes('const grab='))return line;
+   return line.replaceAll('setTransform(1,0,0,1,0,0)',base)
+  }).join('\n');
+ }
+ return src;
+}
+const pipe='fs.createReadStream(p).pipe(o)';
+if(!source.includes(pipe))throw Error('Studio changed. Cannot select render size.');
+const serveLayer='const layer=('+resized.toString()+')(u,p,'+rw+','+rh+');if(layer!==undefined)return o.end(layer);'+pipe;
+const adapted=source.replace(pipe,()=>rw===W&&rh===H?pipe:serveLayer).replaceAll('import.meta.url',JSON.stringify(require('url').pathToFileURL(studio).href)) .replace(seek,seek+",'-t',"+JSON.stringify(String(total/fps)))
  .replace(marker,(fps===15?"'-vf','fps=30',":"")+marker);
 if(fps===15)log('15 fps animation -> 30 fps MP4 | '+(2*total)+' output frames | each frame held twice');
-const entry=['--input-type=module','-e',adapted,studio];
+const monitored=adapted.replace('done++}',"done++;console.log('DRAWN='+done)}")
+ .replace(marker,"'-progress','pipe:1','-nostats',"+marker);
+if(!monitored.includes('DRAWN='))throw Error('Studio frame counter changed.');
+const entry=['--input-type=module','-e',monitored,studio];
 const p=spawn(process.execPath,[...entry,'render',film,out,'--from',String(from),'--to',String(to),'--audio',audio],{stdio:['ignore','pipe','inherit']});
-let last=0,changed=start,encoding=false,size=0,first=0;
+const clock=ms=>{
+ const s=Math.max(0,Math.round(ms/1000)),pad=x=>String(x).padStart(2,'0');
+ return (s>=3600?Math.floor(s/3600)+':':'')+pad(Math.floor(s/60)%60)+':'+pad(s%60)
+};
+const screen=process.stdout,interactive=!!screen.isTTY;
+let stage='Drawing',n=0,encoded=0,changed=start,first=0,firstCount=0,encodeStart=0,previous='',lastLine='';
+const outputFrames=fps===15?total*2:total;
+function clear(){if(interactive&&lastLine){screen.cursorTo(0);screen.moveCursor(0,-3);screen.clearScreenDown()}lastLine=''}
+function note(msg){clear();console.log(msg)}
+function show(finished=false){
+ const now=Date.now(),elapsed=now-start;
+ const ratio=finished?1:stage==='Checking'?.99:stage==='Encoding'?.9+.08*encoded/outputFrames:.9*n/total;
+ const pct=Math.min(finished?100:99,Math.floor(100*ratio));
+ const width=Math.max(8,Math.min(26,(screen.columns||90)-63)),fill=Math.floor(width*pct/100);
+ const bar='['+'#'.repeat(fill)+'-'.repeat(width-fill)+']';
+ const label=finished?'Done':stage==='Drawing'?n+'/'+total+' frames':stage;
+ let left=null,status='estimating';
+ const overhead=1500+rw*rh*outputFrames/22000;
+ if(finished)left=0;
+ else if(now-changed>=30000)status='idle '+clock(now-changed);
+ else if(stage==='Drawing'&&n>firstCount&&n>=3){
+  left=(total-n)*(changed-first)/(n-firstCount)+overhead;
+ }else if(stage==='Encoding'){
+  left=(encoded?(outputFrames-encoded)*(changed-encodeStart)/encoded:overhead*.8)+overhead*.2;
+ }else if(stage==='Checking')status='finishing';
+ const rows=[bar+' '+String(pct).padStart(3)+'%  '+label,
+  ' Time taken   '+clock(elapsed),
+  '~Time left    '+(left===null?status:clock(left)),
+  (finished?' Total        ':'~Total        ')+(left===null?status:clock(elapsed+left))];
+ const row=rows.map(r=>r.slice(0,Math.max(1,(screen.columns||100)-1))).join('\n');
+ if(interactive){clear();lastLine=row;screen.write(row);if(finished)screen.write('\n')}
+ else{const key=stage+Math.floor(pct/10);if(key!==previous||finished){console.log(row);previous=key}}
+}
 require('readline').createInterface({input:p.stdout}).on('line',line=>{
- if(line.includes('all frames drawn')){encoding=true;changed=Date.now()}
- log(line)
+ if(line.startsWith('DRAWN=')){
+  n=Math.min(total,Number(line.slice(6)));changed=Date.now();
+  if(!first){first=changed;firstCount=n}
+ }else if(line.includes('all frames drawn')){
+  n=total;stage='Encoding';encodeStart=changed=Date.now();show()
+ }else if(line.startsWith('frame=')){
+  const value=Math.min(outputFrames,Number(line.slice(6)));
+  if(value>encoded){encoded=value;changed=Date.now()}
+ }else if(line==='progress=end'){
+  stage='Checking';changed=Date.now();show()
+ }else if(!/^(?:\w+=|\d+\/\d+ frames,|Cartoon Cast Studio,|no black frames|.*\.mp4  \()/.test(line))note(line);
 });
-const timer=setInterval(()=>{
- const now=Date.now();
- try{
- const n=encoding?total:fs.existsSync(file('.frames'))?fs.readdirSync(file('.frames')).filter(x=>/^\d+\.jpg$/i.test(x)).length:0;
- const bytes=fs.existsSync(out)?fs.statSync(out).size:0;
- if(n!==last||bytes!==size){changed=now;last=n;size=bytes}
- if(n&&!first)first=now;
- const idle=Math.floor((now-changed)/1000);
- const eta=n>1&&now>first&&n<total?' | about '+Math.ceil((total-n)*(now-first)/(n-1)/1000)+'s of drawing left':'';
- log((encoding?'Encoding / checking MP4 | '+(bytes/1048576).toFixed(1)+' MB':n+' / '+total+' frames ('+Math.floor(n*100/total)+'%)'+eta)+(idle>=30?' | No visible progress for '+idle+'s':idle>=5?' | unchanged for '+idle+'s':''));
- }catch(e){if(e.code!=='ENOENT')log(e.message)}
-},3000);
-p.on('error',e=>console.error(e.message));
+show();
+const timer=setInterval(()=>show(),1000);
+p.on('error',e=>note(e.message));
 p.on('close',code=>{
  clearInterval(timer);
- if(code!==0||!fs.existsSync(out)||!fs.statSync(out).size){log('Render stopped. Exit code '+code);process.exitCode=1;return}
- log('Saved '+out);
+ const elapsed=Date.now()-start;
+ if(code!==0||!fs.existsSync(out)||!fs.statSync(out).size){note('Render stopped after '+clock(elapsed)+'. Exit code '+code);process.exitCode=1;return}
+ show(true);
+ console.log('Total render time: '+clock(elapsed)+' ('+(elapsed/1000).toFixed(1)+' seconds)');
+ console.log('Saved '+out);
  if(process.env.FILM_TEST!=='1')spawn('explorer.exe',[out],{detached:true,stdio:'ignore'}).unref()
 });
-
 }
 main().catch(e=>{console.error(e.message);process.exitCode=1});
 
