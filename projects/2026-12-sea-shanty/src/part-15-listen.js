@@ -119,11 +119,11 @@ function emotion15(c,i,s){
 }
 
 // Already in place when the camera pulls back. Each pair of palms feeds the same aura.
-function energise15(s,ph){
+function energise15(s,ph,lift=0,aura=0){
   const u=ph(144.15,144.56);
   if(!u)return;
   sv();b.globalAlpha*=u;
-  [[-95,778,847],[140,891,966],[403,840,914]].forEach(([x,y,target],i)=>{
+  [[-95,778-lift,847-lift],[140+lift*.4,891-lift*.95,966-lift*.95],[403,840-aura,914-aura]].forEach(([x,y,target],i)=>{
     const beat=.5+.5*Math.sin(3*s-i*1.4);
     y+=5*beat;
     sv();TR(x,y);SC(.94,.94);
@@ -143,7 +143,7 @@ function energise15(s,ph){
 }
 
 // A single luminous surface wraps the group, with a current crossing their laps.
-function plasma15(s,ph,front){
+function plasma15(s,ph,front,lift=0,aura=0){
   const u=ph(143.68,144.68);
   if(!u)return;
   sv();b.globalAlpha*=u;
@@ -153,10 +153,10 @@ function plasma15(s,ph,front){
   }
   const p=new Path2D();
   p.moveTo(-160,1180);
-  p.bezierCurveTo(-163,1055,-207,837,-73,846+wave);
-  p.bezierCurveTo(52,849,28,964,123,968+wave);
-  p.bezierCurveTo(221,978,211,902-wave,305,911);
-  p.bezierCurveTo(440,921,551,871,527,1102);
+  p.bezierCurveTo(-163,1055,-207,837-lift,-73,846+wave-lift);
+  p.bezierCurveTo(52+lift*.6,849-lift,28+lift*.4,964-lift*.5,123+lift*.4,968+wave-lift*.95);
+  p.bezierCurveTo(221,978-lift*.95,211,902-wave-lift*.55-aura*.5,305,911-aura);
+  p.bezierCurveTo(440,921-aura,551,871-aura,527,1102);
   p.bezierCurveTo(521,1190,603,1320,438,1334);
   p.bezierCurveTo(233,1346+wave,163,1312,-28,1338);
   p.bezierCurveTo(-174,1351,-189,1288,-160,1180);p.closePath();

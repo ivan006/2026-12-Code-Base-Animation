@@ -36,7 +36,7 @@ function part11(s,next){
   const sw=30*Math.sin(s*2.4)+185*(arc+.45*bounce)*Math.sin((s-104)*7);
   const bucketY=318+Math.sqrt(331**2-(80+sw)**2);
   cable([[600,318],[680+sw,bucketY-80]]);pail(680+sw,bucketY,.75,1,1,0);
-  box(-98,g-150,36,150,DK);sv();TR(-80,g-170);RO(s*4);
+  box(-98,g-150,36,150,DK);sv();TR(-80,g-170);RO(Math.min(s,150)*4);
   for(let i=0;i<8;i++){RO(PI/4);box(-6,-125,12,125,WOOD)}
   stk(ell(0,0,94,94),WOOD,20);solid(ell(0,0,22,22),'#ffcc78');rs();
   const hull=poly([[-160,g],[760,g],[690,1650],[-80,1650]]);
