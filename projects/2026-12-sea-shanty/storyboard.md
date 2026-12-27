@@ -145,14 +145,25 @@ The crew spends days hauling water out of the hold. Every bucketful ends up back
 | 141–142 s | His mate gives a second pat as his own eyes fill with tears. | Move left toward the captain. | Keep the reaction on the next lyric. |
 | 142–144 s | On “The head now heard”, the captain goes still in quiet awe. His brows soften, his jaw slowly drops and blue light gathers in his eyes. | Sweep left, fill the frame with his face, then push closer to his eyes. | No gasp, recoil or tears. |
 | 144–146 s | On “We now have”, the reflected light reveals what the synapses have done. One field of glowing blue plasma surrounds all three. | Pull back continuously from the eyes to the group. | Reveal the three synapses already in place, pouring light from their palms into the aura. |
-| 146–150 s | On “integration”, the synapses sustain the glow. A blue current with warm points of light flows across the three seated figures. | Hold the group with a slow drift inward. | Keep faces clear and the captain still. |
+| 146–148 s | The synapses sustain the blue glow around the seated crew. | Hold the group. | Keep the embrace intact. |
+| 148–150 s | The captain leans forward and stands as the aura rises with him. | Follow his rise while keeping the sailors in view. | Finish upright before Part 16. |
 
 ## Part 16 — The repaired bucket (150–160 s)
 
 | Time | Action | Camera and transition | Continuity check |
 |---|---|---|---|
-| 150–152 s | The captain rises while Red Cap leans on his mate. | Follow the captain from the previous wide shot. | Keep the wheel still and both knees angled toward the sailors as he crouches. |
+| 150–152 s | Already upright, the captain steps closer and bends toward Red Cap. | Continue from the same framing. | Keep the wheel still and both knees pointing toward the sailors. |
 | 152–154 s | He bends down and pats Red Cap’s shoulder twice with an open palm. | Move close enough to see his hand settle. | Dim the foreground current during the pats. |
 | 154–156 s | Red Cap looks up. The captain smiles and brings a repaired bucket out from behind his back. | Follow his hand to the new handle and brass patch. | Keep the captain on the left. |
 | 156–158 s | Light catches the repair. Both sailors grin, Red Cap wipes away tears and his mate leans in. | Move from the glint to their faces. | Keep the bucket in view. |
 | 158–160 s | Red Cap springs up first and his mate follows. The captain lifts the bucket for inspection. | Widen and rise with the group. | All three finish standing inside the blue glow. |
+
+## Part 17 - All hands back to work (160-170 s, proposed)
+
+| Time | Action | Camera and transition | Continuity check |
+|---|---|---|---|
+| 160-162 s | The captain hands Red Cap the repaired bucket. A blue tendril of plasma curls over the rail. | Continue from Part 16, then follow the bucket into the tendril. | All three start standing inside the blue glow. |
+| 162-164 s | Synapses leap off the tendril. Red Cap scoops water and his mate grabs the pump handle. | Track from one job to the next. | The action starts on the last "integration". |
+| 164-167 s | The captain takes the other pump handle. "The hands were heard": their rhythm sends pulses up to him. "The head could see": his eyes light up and he points past the rock. | Push in on the hands, ride a pulse to his face. | Head and hands share one rhythm. |
+| 167-169 s | The captain swings the wheel while the sailors haul the sail. The plasma spreads across deck, mast and sail. | Pull back as the glow climbs. | The wheel is finally attended. |
+| 169-170 s | The whole boat is wrapped in blue and surges forward, clearing the rock. | Wide shot on "sailed on". | Carry the glow and heading into Part 18. |
