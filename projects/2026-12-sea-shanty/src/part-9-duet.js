@@ -5,7 +5,8 @@ function part9(s){
     [82.9,[350,1000,1.28]],[84.85,[350,953,1.48]],[86.6,[350,850,1.32]],
     [88.5,[350,740,1.12]],[89.95,[350,565,1.36]]]);
   part8(s,{camera,crew:()=>duet9(s,ph)});
-  dreamFrame(s,ph(89.35,90));if(s>90.5){b.save();b.globalAlpha=ph(90.5,90.78);b.fillStyle="#dbffff";BIG(b);b.restore()}
+  if(s>89.5)relayWorld(s);
+  dreamFrame(s,ph(89.35,90));
 }
 function duet9(s,ph){
   const g=1300,drop=ph(80.35,80.88);
@@ -52,12 +53,12 @@ function duet9(s,ph){
   if(s<80.45){fist(grip,1,angle);fist(along(56),1,angle)}
   // Their identical daydreams rise separately and meet on the chorus.
   for(let i=0;i<2;i++){
-    const a=86.65+i*.48,u=ph(a,a+.57),x=lerp(i?557:143,350,ph(90.08,90.7));
+    const a=86.65+i*.48,u=ph(a,a+.57),x=i?557:143;
     for(let j=0;j<3;j++){
       const r=(10+6*j)*ph(a-.38+j*.12,a-.13+j*.12);
       if(r>0)solid(ell(lerp(i?500:200,x,j/2),745-59*j,r,r),'#cffaff')}
     if(!u)continue;
-    sv();TR(x,419+10*Math.sin(s*3+i));SC(u+ph(90.42,90.78)*3,u+ph(90.42,90.78)*3);
+    sv();TR(x,419+10*Math.sin(s*3+i));SC(u,u);
     halo(0,0,260,'102,237,255',.6);
     const o=ell(0,0,183,192);solid(o,'#284565');stk(o,'#baffff',10);
     sv();for(const q of ALL){q.beginPath();q.ellipse(0,0,179,187,0,0,2*PI);q.clip()}
