@@ -34,24 +34,46 @@ function part8(s){
     const x=cx,gy=at(x),back=s>=76;
     const C=s<75.4?goer({c:'top_hat_man',x,g:gy,k:1,d:x-640,S:80,am:s>71.8?1:0}):stand({c:'top_hat_man',x,g:gy,k:1,v:'side',t:s});
     C.face=s<73.5?'mad':s<76?'panic':s<78?'mad':'shock';
-    if(s>73.5&&!back){C.hands=[ARM([95+75*Math.sin(s*13),8]),ARM([95+75*Math.cos(s*13),8])];C.armTop=1;C.tilt=.1*Math.sin(s*7)}
+    if(s>73.5&&!back){C.hands=[ARM([12+ph(73.5,73.93)*(82+13*Math.sin(s*5)),0]),ARM([-8-ph(73.5,74.08)*(77+12*Math.cos(s*5)),0])];C.armTop=1;C.tilt=.1*Math.sin(s*7)}
     if(back){const sh=handAt({...C,hands:[[0,0],[0,0]]},1,1),j=s<78?12*Math.abs(Math.sin((s-76)*7)):0;C.hw=[null,[sh[0]+135+j,sh[1]+20]]}
     sv();if(back){TR(x,0);SC(-1,1);TR(-x,0)}man(C,1,gy,LT);rs();
     for(let i=0;i<5;i++){const v=fr(s*1.3+i*.21);drip(x-40+i*20,gy-260+v*v*250,6*(1-v))}
   }
   // crew: Red Cap watches, his mate prods with the mop
-  const R=stand({c:'red_cap_sailor',x:250,g,k:1,v:'34',t:s});R.face=s<71?'smile':s<78.6?'mad':'shock';
+  const R=stand({c:'red_cap_sailor',x:s<71.2?250:111,g,k:1,v:'34',t:s});R.face=s<71?'smile':s<78.6?'mad':'shock';
   if(s>=71.2&&s<71.7){R.hands[1]=ARM([150-110*land,15]);R.armTop=1}
   man(R,1,g,LT);
   if(s<71.2){const h=headAt(R,1),u=P0(s,70.55,70.95);if(u>0&&u<1)drip(h[0]+16,h[1]+15-305*(1-u*u),16);splash(h[0]+16,h[1],P0(s,70.95,71.2))}
   if(s>=71.2){
-    const px=Math.min(590,cx-185),M=stand({c:'sailor',x:px,g,k:1,v:'side',t:s});M.face=s<78.6?'mad':'shock';
-    const sh=handAt({...M,hands:[[0,0],[0,0]]},1,1),jab=s>71.9&&s<75.4?28*Math.max(0,Math.sin(s*7)):0,h=[sh[0]+70+jab,sh[1]+85];
-    M.hw=[[h[0]-35,h[1]+8],[h[0]+8,h[1]-4]];man(M,1,g,LT);
-    const tip=[h[0]+175,h[1]-30];cable([[h[0]-60,h[1]+12],tip]);
-    for(let i=-3;i<=3;i++)stk(polyOpen([tip,[tip[0]+34,tip[1]+i*11+8*Math.sin(s*9+i)]]),'#d8d2c4',7);
-    fist(h,1);
+    // Two short pushes, then lower the wet mop as the captain steps out of reach.
+    const push=ph(71.67,71.98)-ph(72.12,72.48)+ph(72.55,72.92)-ph(73.14,73.66);
+    const rest=ph(73.72,75.55),px=Math.min(590,cx-316);
+    const M=goer({c:'sailor',x:px,g,k:1,d:px-324,S:88,am:ph(71.8,72.28)*(1-ph(73.69,74.04))});
+    M.face=s<78.6?'mad':'shock';M.tilt=.11*push;
+    const shoulder=handAt({...M,hands:[[0,0],[0,0]]},1,1);
+    const angle=-.17+.56*rest,cs=Math.cos(angle),sn=Math.sin(angle);
+    const grip=[shoulder[0]+28+27*push,shoulder[1]+85-26*rest];
+    const along=d=>[grip[0]+d*cs,grip[1]+d*sn];
+    M.hw=[grip,along(56)];man(M,1,g,LT);
+    const [X,Y]=along(139);
+    sv();TR(...grip);RO(angle);
+    box(-95,-9,233,18,'#b37640',8);
+    stk(polyOpen([[-86,-4],[125,-4]]),'#f1c281',3);
+    box(120,-17,33,34,'#36798a',6);box(142,-21,13,42,'#80d6d3',4);rs();
+    // Cotton loops hang under gravity. Keep the bundle together and still between pushes.
+    const squash=cl((X+86-(cx-66))/32),lag=3*push;
+    for(let j=0;j<7;j++){
+      const f=j/6,dx=10+f*(60-12*squash),dy=68+24*Math.sin(PI*f)+3*Math.sin(j*7);
+      const loop=new Path2D();loop.moveTo(X+10,Y-12+j*4);
+      loop.bezierCurveTo(X+dx+9,Y-42+8*f,X+dx+lag,Y+dy*.58,X+dx+lag-7,Y+dy);
+      loop.quadraticCurveTo(X+dx+lag-18,Y+dy+8,X+dx+lag-18,Y+dy-16);
+      stk(loop,'#47394a',17);stk(loop,['#c5beb3','#fff0ce','#eee0c9'][j%3],10)
+    }
+    const v=fr((s-71.2)*1.62);
+    if(v<.86)drip(X+35+lag,Y+91+142*v*v,8*(1-v));
+    fist(grip,1,angle);fist(M.hw[1],1,angle);
   }
+
   // hull, rail
   box(-300,g-135,950,20,'#7a4a32');
   const hull=poly([[-400,g],[760,g],[690,1650],[-300,1650]]);solid(hull,LG(b,0,g,0,1650,[[0,'#a8673c'],[.12,'#8a4c30'],[1,'#4a2430']]));stk(hull,INK,7);
