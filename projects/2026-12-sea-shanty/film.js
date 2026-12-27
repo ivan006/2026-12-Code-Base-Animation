@@ -940,6 +940,7 @@ SCN.push({a:60,z:70,draw(songTime){
     part7PumpBody(1465,g,handleY,pumpPhase,jetPower,u);
 
     // Deckhand (fisher) rising out of the hatch in Shot 4 to launch the rat
+    let launchPos=null;
     const rise=u>=6?ph(6.0,6.40)*(1-ph(7.35,7.9)):0;
     if(rise>0){
       const fy=lerp(1510,1305,rise);
@@ -956,14 +957,8 @@ SCN.push({a:60,z:70,draw(songTime){
       man(F,.88,fy+155,LT);
       fist(ladleHold,.88);
       rs();
-      // Draw rising/launching rat outside the hatch clip so it never pops during launch!
-      if(u>=6.08&&u<6.48){
-        const tip=ph(6.30,6.48);
-        sv();TR(lerp(ladleHold[0]+30,1575,tip),lerp(ladleHold[1]-24,845,tip));
-        SC(lerp(.68,.95,rise),lerp(.68,.95,rise));RO(-.24*tip);
-        part7SurfRat(t,u>6.28?1:0,0);
-        rs();
-      }
+      // Stash ladle launch position locally so the rat renders cleanly ABOVE the crew
+      launchPos={x:ladleHold[0]+30,y:ladleHold[1]-24,rise};
     }
 
     // Three crew members pumping in unison!
@@ -1017,6 +1012,15 @@ SCN.push({a:60,z:70,draw(songTime){
       part7WaterJet(jetPower,t,u);
     }
 
+    // Rat rising/launching on ladle (u=6.08..6.45), drawn cleanly in front of crew!
+    if(u>=6.08&&u<6.45&&launchPos){
+      const tip=ph(6.24,6.45);
+      const startP=[launchPos.x,launchPos.y],endP=part7JetPoint(.18);
+      sv();TR(lerp(startP[0],endP[0],tip),lerp(startP[1],endP[1]-22,tip)-195*Math.sin(PI*tip));
+      SC(lerp(.70,1,tip),lerp(.70,1,tip));RO(-.28*tip);
+      part7SurfRat(t,u>6.26?1:0,0);
+      rs();
+    }
     // Rat surfing the water jet (u=6.45..7.9) and bobbing/saluting on the sea (u>=7.9)
     if(u>=6.45&&u<7.92){
       const s=P0(u,6.45,7.90);
