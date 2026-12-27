@@ -46,7 +46,7 @@ The crew spends days hauling water out of the hold. Every bucketful ends up back
 | 46.6–49.4 s | The sailors glare at the dangling bucket, then sing their complaint to the captain. One last drop lands on Red Cap’s nose. | Push in on the singers, keeping the bucket at the edge of frame. | Preserve the existing mouth cues and the sustained final vowel. Keep hands on the line and faces clear. |
 | 49.4–50 s | Widen to reveal the captain perfectly dry beneath a parasol. He raises his free hand to dismiss them. | Carry the raised palm and the final sung note into Part 6. | Keep the corrected hand shape. The parasol is already open when the captain comes into view. |
 
-## Part 6 — A little breeze (50–60 s, proposed)
+## Part 6 — A little breeze (50–60 s)
 
 | Time | Action | Camera and transition | Continuity check |
 |---|---|---|---|
