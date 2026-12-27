@@ -54,23 +54,12 @@ function part16(s){
 
     for(const P of [cap,mate,red]){
       man(P,1,P===mate?1287:1300,LT);
-      if(P!==cap){
-        const u=up[P===red?0:1],X=P.hip[0];
-        for(const d of [-1,1]){
-          const fx=X+d*(89-48*u),fy=(fx>=195?1287:1300)-6;
-          const foot=limb(b,[X+d*22,P.hip[1]-8],[fx,fy],82.6,{s:-d},12,9);
-          solid(ell(foot[0]+d*5,foot[1],15,6),INK)
-        }
-      }
-      else for(const d of [-1,1]){
+      if(P!==cap)seatedLegs14(P.hip[0],up[P===red?0:1],P.hip[1]);
+      else seatedLegs14(x,rise,hip,d=>{
         const stride=d===1?ph(151.65,152.1):ph(152.05,152.5);
         const back=d<0?ph(153.95,154.56):ph(154.53,155.13);
-        const fx=-67+d*(89-47*rise)+55*stride-94*back;
-        const fy=1294-19*Math.sin(PI*stride)-15*Math.sin(PI*back);
-        const knee=d===1?-1:1-2*ph(150.65,151.5);
-        const foot=limb(b,[x+d*22,hip-8],[fx,fy],82.6,{s:knee},12,9);
-        solid(ell(foot[0]+d*5,foot[1],15,6),INK)
-      }
+        return [55*(stride-step)-94*(back-turn),-19*Math.sin(PI*stride)-15*Math.sin(PI*back)]
+      })
     }
     function palm([X,Y],k,a){
       if(k<.01)return;

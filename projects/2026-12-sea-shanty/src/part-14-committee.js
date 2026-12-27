@@ -125,13 +125,18 @@ function committee14(s,ph,jaw,round,action={}){
   }
 }
 // Seated knees are in front of the coat. The plank is 13 units above deck.
-function seatedLegs14(x){
-  const y=x>=195?1284:1297;
-  for(const d of [-1,1]){
-    const fx=x+d*89,fy=(fx>=195?1287:1300)-6;
-    const hip=[x+d*22,y-8];
-    b.save();b.shadowColor='#ffe2ac';b.shadowBlur=3;
-    const foot=limb(b,hip,[fx,fy],82.6,{s:-d},12,9);
-    b.restore();solid(ell(foot[0]+d*5,foot[1],15,6),INK)
+// Both knees fold to screen right. The feet tuck under the hips as the crew rises.
+function seatedLegs14(x,rise=0,y=x>=195?1284:1297,step=null){
+  // Draw the distant right leg first. Ease out the depth offset as feet plant.
+  const seated=1-rise;
+  for(const d of [1,-1]){
+    const far=d===1?seated:0,scale=1-.075*far;
+    const [dx,dy]=step?step(d):[0,0];
+    const fx=x+lerp(d===1?119:89,d*41,rise)+dx;
+    const fy=1294-13*io(P0(fx,190,200))+dy-10*far;
+    const hip=[x+d*(22-6*seated),y-8-8*far];
+    sv();b.shadowColor='#ffe2ac';b.shadowBlur=3;
+    const foot=limb(b,hip,[fx,fy],82.6*scale,{s:-1},12*scale,9*scale);
+    rs();solid(ell(foot[0]+7*scale,foot[1],15*scale,6*scale),INK)
   }
 }
