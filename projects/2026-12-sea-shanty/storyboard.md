@@ -105,7 +105,7 @@ The crew spends days hauling water out of the hold. Every bucketful ends up back
 | 106–108 s | The captain wobbles. The sailors haul the plank back in two pulls. | Follow the rope back to the crew. | The gull hops clear. |
 | 108–110 s | Red Cap lands face-first, his mate kicks upside down and the captain lands across them. Blue light appears under the pile. | Hold all three faces in frame. | Begin Part 12 on the glow, without a dream border. |
 
-## Part 12 — A synapse speaks (110–120 s, revised storyboard, animation pending)
+## Part 12 — A synapse speaks (110–120 s, revised animation, awaiting review)
 
 | Time | Action | Camera and transition | Continuity check |
 |---|---|---|---|
@@ -115,15 +115,23 @@ The crew spends days hauling water out of the hold. Every bucketful ends up back
 | 116–118 s | The synapse produces a tiny soapbox, climbs onto it and raises a finger. | Move closer as he steps up. | Plant the box on the deck beside the pile. The crew stays down. |
 | 118–120 s | The gull leans in to listen. | Push in as a spark rises from the raised finger and opens a tiny window onto a battlefield. | Carry the same window into the chorus. |
 
-## Part 13 — The battle that never was (120–130 s, revised storyboard, animation pending)
-
-The synapses help each side hear the other. The leaders take time to consider what they heard and decide together how to share the grain.
+## Part 13 — The awkward ceasefire (120–130 s, revised animation, awaiting review)
 
 | Time | Action | Camera and transition | Continuity check |
 |---|---|---|---|
-| 120–122 s | The synapse starts singing. Its vision expands above the soapbox. | Enter the battlefield through the glowing circle. | Match the fingertip and gull at 120 s. |
-| 122–124 s | Both sides charge, shouting and pointing. Three synapses dart between them, arms raised. The ranks skid to a stop. | Frame the gap between the leaders as it closes. | Keep the king on the left, the villagers on the right and the chicken tucked under the village leader’s arm. |
-| 124–125.5 s | The village leader explains that the cupboards are empty. The king folds his arms and looks away, then turns back to listen. | Follow the orange cupboard picture to the king. Hold on his reaction. | The synapses carry the message. The villagers keep their weapons raised. |
-| 125.5–127 s | The king explains how little grain is left for winter. The village leader studies the almost empty granary and lowers his fist. | Follow the blue granary and snowflake picture back to the villagers. | Let the king finish before the village leader responds. Neither smiles yet. |
-| 127–128.5 s | Both fall quiet, scratch their chins, glance back at their people and meet each other’s eyes again. | Hold both faces in one steady shot. Let the pictures fade and the synapses hover quietly. | Keep the chorus playing. Give the full pause to reflection before either leader nods or smiles. |
-| 128.5–130 s | One leader nods and the other nods back. The ranks lower their weapons. The leaders smile, unroll a plan and begin marking out grain shares together. | Ease in on the plan as both contribute. | Keep the dream border and leave the vision open at 130 s. |
+| 120–122 s | The speaker’s vision fills the frame. Both armies charge through clouds of dust. | Enter the glowing circle and rush toward the village leader. | Give the troops and leaders the same adult scale. |
+| 122–123.5 s | The village leader shouts and shakes a fist. The chicken glares. | Hold close, then whip left. | Keep the villagers on the right. |
+| 123.5–125 s | The king shouts back, his crown bobbing. | Frame his fist and face together. | Keep the castle behind him. |
+| 125–126.5 s | The king gasps at the empty cupboard. The village leader gasps at the dwindling grain and coming winter. | Follow the orange message to the king, then the blue one to the villagers. | Hold each reaction long enough to read. |
+| 126.5–128 s | The leaders raise their eyebrows, lean in and rub their chins. | Settle into a two-shot. | Leave their decision open. |
+| 128–130 s | A guard rubs his arm, another shrugs and a third inspects his spear. A villager leans on a pitchfork and another sits down. | Pull back and let the dust settle. | End with the armies waiting for the leaders to negotiate. The chicken is still furious. |
+
+## Part 14 — Once more, please (130–140 s, built, awaiting review)
+
+| Time | Action | Camera and transition | Continuity check |
+|---|---|---|---|
+| 130–132 s | The battlefield shrinks into the speaker’s fingertip. The deck rattles. | Follow his gaze straight down to the floorboards. | Save the crew reveal for the question. |
+| 132–134 s | Two synapses help the stuck secretary pop free. | Stay with the floor committee. | The secretary is in the middle. |
+| 134–135.7 s | The secretary sharpens his pencil and looks up at the sailors. | Move in on his face. | The soapbox speaker listens. |
+| 135.7–139.53 s | The secretary asks the sailors to repeat their pleas once more. | Pull back during the question to include the seated captain and both sailors. Keep the secretary visible through the last word. | The crew watches the secretary. |
+| 139.53–140 s | The dark-hatted sailor looks over first. Red Cap returns the glance. | Cut to the two seated sailors and hold their eye contact. | Start Part 15 on the shared look. |

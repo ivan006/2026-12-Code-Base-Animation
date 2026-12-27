@@ -1,7 +1,7 @@
 // Reusable blue synapse. Draw the studio skeleton first, then its round face.
 // Local coordinates are relative to the face centre. Standing soles are at y=50.
 CAST.blue_synapse={'34':{w:[124,124],sh:[0,-80],chin:0}};
-function blueSynapse({id='speaker',face='smile',jaw=0,look=0,blink=false,
+function blueSynapse({id='speaker',face='smile',jaw=0,round=0,look=0,blink=false,
   hands=[[-45,19],[45,19]],feet=[[-14,49],[14,49]],point=0,squash=0}={}){
   const pose={id:'blue-'+id,c:'blue_synapse',v:'34',hip:[0,17],hw:hands,feet,gy:50};
   rig(b,pose,.2);
@@ -23,8 +23,8 @@ function blueSynapse({id='speaker',face='smile',jaw=0,look=0,blink=false,
   }
   const open=jaw||(face==='shock'?.64:face==='panic'?.84:0);
   if(open){
-    solid(ell(0,11,face==='shock'?4:5+4*open,1+7*open),dark);
-    if(open>.5&&face!=='shock')solid(ell(0,12+4*open,4,2),'#e98285')
+    solid(ell(0,11,face==='shock'?4:(5+4*open)*(1-.42*round),1+7*open),dark);
+    if(open>.5&&face!=='shock')solid(ell(0,12+4*open,4-1.6*round,2),'#e98285')
   }else{
     const m=new Path2D();m.moveTo(-6,10);m.quadraticCurveTo(0,face==='smile'?17:face==='mad'?6:10,6,10);stk(m,dark,2.7)}
   b.restore();

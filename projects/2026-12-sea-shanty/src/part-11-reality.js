@@ -44,7 +44,7 @@ function part11(s,next){
   b.font=FD(96);b.textAlign='center';b.fillStyle='#ffe2a0';b.fillText('DIPLOMACY',270,1500);
   const plank=poly([[end-510,g-13],[end,g+sag-13],[end,g+sag+20],[end-510,g+20]]);
   solid(plank,'#c99358');stk(plank,INK,6);
-  if(next&&s>=112)next.crew();else{
+  {
   const grab=ph(106.65,107.1),hit=ph(108.06,108.84);
   const hands=[];
   for(let i=0;i<2;i++){
@@ -62,10 +62,11 @@ function part11(s,next){
     // Fold Red Cap over his knees. His mate flips onto his hat and pedals.
     const hip=P.hip[1],spin=(i?PI:-2.09)*fall;
     if(fall>0)for(let j=0;j<2;j++){
-      const k=j?1:-1,kick=Math.sin((s-108.5)*10)*k;
+      const k=j?1:-1,kick=Math.sin((s-108.5)*10)*k*(next?.kick??1);
       P.feet[j]=[lerp(P.feet[j][0],x+(i?k*68+38*kick:-116+23*k),fall),
         lerp(y,hip+(i?119-39*kick:102+16*k),fall)]}
-    sv();TR(x,hip+fall*(i?-191:-93));RO(spin);TR(-x,-hip);man(P,1,y,LT);rs();
+    next?.react(P,i);
+    sv();const turn=next?.pose?.(P,i,x,y,spin)??spin;TR(x,hip+fall*(i?-191:-93));RO(turn);TR(-x,-hip);man(P,1,y,LT);rs();
     if(hat>.75)for(let j=-1;j<=1;j++)line(polyOpen([[x+j*49,y-534],[x+j*75,y-568]]),'#ffe597',7);
   }
   if(hands.length){
@@ -76,7 +77,8 @@ function part11(s,next){
   const C=stand({c:'top_hat_man',x,g:y,k:1,v:'side',fl:1,t:s,sq:.9*squeeze});
   C.face=s<106?'shock':s<108.5?'panic':'shock';
   C.hands=[ARM([-63-55*pull,8]),ARM([62+56*pull,8])];
-  sv();TR(x,y-150);RO(.08*Math.sin(s*10)*(1-hit)-1.52*hit-.46*Math.sin(PI*hit));
+  next?.react(C,2);
+  sv();const angle=(next?.prop||0)+.08*Math.sin(s*10)*(1-hit)-1.52*hit-.46*Math.sin(PI*hit);const rotation=next?.pose?.(C,2,x,y,angle)??angle;TR(x,y-150);RO(rotation);
   TR(-x,150-y);man(C,1,y,LT);rs()}rs();
   if(!next?.hideGull){const fly=ph(107.28,108.64);
   sv();TR(end-25+fly*65,g+sag-59-350*Math.sin(PI*fly)-95*arc);SC(1-.38*squeeze,1);
