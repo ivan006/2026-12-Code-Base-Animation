@@ -105,14 +105,14 @@ The crew spends days hauling water out of the hold. Every bucketful ends up back
 | 106–108 s | The captain wobbles. The sailors haul the plank back in two pulls. | Follow the rope back to the crew. | The gull hops clear. |
 | 108–110 s | Red Cap lands face-first, his mate kicks upside down and the captain lands across them. Blue light appears under the pile. | Hold all three faces in frame. | Begin Part 12 on the glow, without a dream border. |
 
-## Part 12 — A synapse speaks (110–120 s, built, awaiting review)
+## Part 12 — A synapse speaks (110–120 s, revised storyboard, animation pending)
 
 | Time | Action | Camera and transition | Continuity check |
 |---|---|---|---|
-| 110–112 s | A little blue face emerges from the glowing heap. | Push in as the pile shakes. | Stay on the real deck, without a dream border. |
-| 112–114 s | The synapse pops free and the crew tumbles apart. | Follow the arc to the top hat. | The captain lands before the speaker. |
-| 114–116 s | The sailors lean in. The speaker clears its throat twice. | Move closer to the hat. | Keep the speaker tiny against the crew. |
-| 116–118 s | A soapbox appears. The synapse hops up and raises a finger. | Centre the box and speaker. | The box rests on the hat. |
+| 110–112 s | The tangled heap wobbles. A tiny blue face squeezes out of the glow. | Start on Part 11’s final pose and ease closer. | Keep the captain lying across both sailors. Stay on the real deck. |
+| 112–114 s | The synapse pops free and lands on the deck beside the pile. All three follow him with their eyes. | Follow his short arc down, keeping the crew’s faces in view. | Only the synapse goes airborne. The crew stays tangled. |
+| 114–116 s | The captain slowly props himself on one elbow. Red Cap lifts his head. The upside-down sailor stops kicking and peers at the synapse as he clears his throat. | Hold low at deck level so each reaction reads in turn. | Keep their weight on the deck and their eyes on the speaker. |
+| 116–118 s | The synapse produces a tiny soapbox, climbs onto it and raises a finger. | Move closer as he steps up. | Plant the box on the deck beside the pile. The crew stays down. |
 | 118–120 s | The gull leans in to listen. | Push in as a spark rises from the raised finger and opens a tiny window onto a battlefield. | Carry the same window into the chorus. |
 
 ## Part 13 — The battle that never was (120–130 s, revised storyboard, animation pending)
