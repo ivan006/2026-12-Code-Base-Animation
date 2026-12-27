@@ -56,12 +56,12 @@ The crew spends days hauling water out of the hold. Every bucketful ends up back
 | 57–59 s | On the long sung note, the ship crests a swell. The captain hangs weightless for a beat. The parasol folds and he drops into a sheet of spray. | Hold the wide silhouette at the crest. Follow him down into the splash. | Let the soaked hat settle a beat after he lands. Keep the ship moving right. |
 | 59–60 s | A stream of water pours off the captain’s hat. Red Cap stifles a grin. Thought bubbles rise above him just before the chorus. | Cut to the reaction and follow the bubbles upward into Part 7. | Keep the synapses out of reality. The dream starts at 60 s. |
 
-## Part 7 — All hands on the pump (60–70 s, proposed)
+## Part 7 — All hands on the pump (60–70 s, built, awaiting review)
 
 | Time | Action | Camera and transition | Continuity check |
 |---|---|---|---|
 | 60–62 s | Red Cap’s last thought bubble expands into the glowing dream border. The three blue synapses tumble out and dive down the hatch in single file. | Start on the exact Part 6 framing. Follow the last little one as it hesitates, pinches its nose and dives. | Keep the broken bucket hanging above the hatch. Only show the synapses inside the dream. |
 | 62–64 s | Below deck, the stranded deckhand points at a jammed pump. One synapse follows the pipe up, one taps the crew’s rope and the smallest rings the captain’s brass bell with its whole body. | Follow the signal up the pipe to the bell. Hold for the tiny rebound. | Use the same flooded hold, lantern and rat on the ladle. Give each synapse one job. |
-| 64–66 s | The captain rolls up his sleeves and joins the sailors on the pump handle. Their first downstroke fires a jet over the rail. | Cut on the bell strike to the crew leaning together. Follow the jet into the air. | The captain joining in is Red Cap’s wish. Keep the glowing border visible. |
+| 64–66 s | The captain tosses his parasol aside and joins the sailors on the pump handle. Their first downstroke fires a jet over the rail. | Cut on the bell strike to the crew leaning together. Follow the jet into the air. | The captain joining in is Red Cap’s wish. Keep the glowing border visible. |
 | 66–68 s | The deckhand lifts the rat on its ladle through the hatch. The rat tips onto the water jet and surfs over the rail, wide-eyed. | Match the falling handle to the rising ladle. Track the rat in a clean arc. | Keep the rat outside the pipe. Show the ladle landing on the water. |
-| 68–70 s | Pull back to a cutaway of the ship. The crew pumps above, the water level falls below and the three synapses flash in rhythm. The rat salutes from its ladle. | Hold the whole mechanism in view through the last beat. | The chorus runs to 71 s. Keep the dream intact at 70 s and return to reality in Part 8. |
+| 68–70 s | Pull back to a cutaway of the ship. The crew pumps above, the water level falls below and the three synapses flash in rhythm. The rat salutes from its ladle out on the sea. | Hold the whole mechanism in view through the last beat. | The chorus runs to 71 s. Keep the dream intact at 70 s and return to reality in Part 8. |

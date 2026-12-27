@@ -770,7 +770,7 @@ function synapse(x,y,r,look){
 function part7Open(s){
   dreamFrame(s,io(P0(s,60,60.55)));
   [0,1,2].forEach(i=>{
-    const u=P0(s,60.2+i*.2,61+i*.2+(i===2?.2:0));
+    const u=P0(s,60.1+i*.15,60.85+i*.15+(i===2?.2:0));
     if(u<=0||u>=1)return;
     const w=i===2?KF(u,[[0,0],[.45,.42],[.68,.42],[1,1]]):u;
     const x=lerp(300+i*60,975,w),y=lerp(880-i*110,1660,w)-520*Math.sin(PI*w);
@@ -780,8 +780,8 @@ function part7Open(s){
 // 61.4-70: one cutaway of the ship, deck above and flooded hold below.
 function part7(s){
   const ph=(a,z)=>io(P0(s,a,z));
-  const K=[[61.4,[540,1280,1.35]],[62.5,[540,1280,1.35]],[63.5,[800,780,1.45]],[63.95,[800,780,1.45]],[64,[540,720,1.05]],
-    [65.95,[540,720,1.09]],[66,[540,1100,1.08]],[66.7,[600,850,1.15]],[68,[640,800,1.02]],[68.6,[580,930,.9]],[70,[580,930,.93]]];
+  const K=[[61.4,[540,1280,1.35]],[62.2,[540,1280,1.35]],[62.5,[540,760,1.05]],[63.1,[540,760,1.05]],[63.45,[700,750,1.2]],[63.95,[700,750,1.2]],[64,[540,720,1.05]],
+    [65.95,[540,720,1.09]],[66,[540,1100,1.08]],[66.7,[600,850,1.15]],[68,[640,800,1.02]],[68.35,[860,960,1.15]],[68.95,[1075,1090,1.9]],[70,[1080,1090,2]]];
   const c=KF(s,K);
   const work=ph(64.5,64.8),beat=Math.sin(2*PI*(s-64.6)/.9)*work,shake=s<64.5?3*Math.sin(s*31)*pul(s,62.2):0;
   const level=1330+270*ph(65.2,70);
@@ -809,13 +809,13 @@ function part7(s){
   sv();for(const q of ALL){q.beginPath();q.moveTo(70,940);q.lineTo(1010,940);q.lineTo(925,1650);q.lineTo(155,1650);q.closePath();q.clip()}
   b.globalAlpha=.88;solid(poly(w),'#2d6a80');b.globalAlpha=1;stk(polyOpen(w.slice(0,-2)),'#8ed3cb',8);rs();
   // deck, rail, bell
-  box(0,890,1080,55,'#a8673c');box(20,790,330,18,'#7a4a32');
+  box(0,890,1080,55,'#a8673c');box(590,892,150,50,'#24142a');box(20,790,330,18,'#7a4a32');
   const hit=63.6,ring=s>=hit?Math.sin((s-hit)*16)*Math.exp(-(s-hit)*2):0;
   box(900,640,16,255,'#5a3426');box(900,640,110,16,'#5a3426');
   sv();TR(985,656);RO(.5*ring);solid(poly([[-12,0],[12,0],[36,66],[-36,66]]),'#e7b14a');stk(poly([[-12,0],[12,0],[36,66],[-36,66]]),INK,5);solid(ell(0,74,10,10),DK);rs();
   if(s>=hit&&s<hit+.6)for(const r of [60,95])stk(ell(985,695,r+80*(s-hit),r+80*(s-hit)),'rgba(255,240,170,.7)',6);
   // crew and pump handle: the handle ends are placed from each shoulder, so the hands reach
-  const crew=[['sailor',165],['red_cap_sailor',300]].map(([id,x],i)=>{
+  const crew=[['sailor',165],['red_cap_sailor',345]].map(([id,x],i)=>{
     const P=stand({c:id,x,g:895,k:1,v:'side',t:s+i,sq:.1*Math.max(0,beat)});
     P.tilt=.12+.08*beat;P.face=s>64.6?sing(i):'mad';return P});
   const sh=P=>handAt({...P,hands:[[0,0],[0,0]]},1,1);
@@ -829,9 +829,12 @@ function part7(s){
     const cq=sh(C);R[0]=2*cx-cq[0]-72;R[1]=cq[1]+92-32*beat;const m=2*cx;if(join>.8)C.hw=[[m-R[0]-8,R[1]-6],[m-R[0]+14,R[1]+4]];
     sv();TR(cx,0);SC(-1,1);TR(-cx,0);man(C,1,895,LT);rs();
   }
+  if(s>=64&&s<65){const u=P0(s,64,65);sv();TR(lerp(930,1250,u),700-260*Math.sin(PI*u)+500*u*u);RO(u*7);cable([[0,0],[0,130]]);const p=new Path2D();p.moveTo(-90,0);p.quadraticCurveTo(0,-110,90,0);p.closePath();solid(p,'#bb4141');stk(p,INK,5);rs()}
   box(525+shake,725,30,170,'#5a6472');
   cable([L,[540+shake,730],R]);solid(ell(540+shake,730,24,24),'#e7b14a');stk(ell(540+shake,730,24,24),INK,5);
   fist(L,1);if(s>64.55)fist(R,1);
+  const tap=s>62.5&&s<63.4?26*Math.abs(Math.sin((s-62.5)*9)):0;
+  cable([[533,200],[630+tap,505],[740,890]]);
   // jet from the spout over the right rail
   box(555,800,75,34,'#7d8794');
   if(s>64.9){
@@ -845,23 +848,28 @@ function part7(s){
   let rat;
   if(s<66)rat=[760+40*Math.sin(s*1.7),level-5];
   else if(s<66.8){const u=ph(66,66.8);rat=[lerp(760,660,u),lerp(level,790,u)]}
-  else if(s<68.3)rat=KF(s,[[66.8,[660,790]],[67.25,[800,520]],[67.75,[990,600]],[68.3,[950,612]]]);
-  else rat=[950,612+4*Math.sin(s*3)];
-  if(s>=66&&s<66.8)cable([[360,1420],[rat[0]-80,rat[1]]]);
+  else if(s<68.3)rat=KF(s,[[66.8,[660,790]],[67.2,[720,330]],[67.7,[960,320]],[68.3,[1110,1140]]]);
+  else rat=[1110,1140+10*Math.sin(s*3)];
+  if(s>=66&&s<66.8)cable([handAt(H,1,1.05),[rat[0]-270,rat[1]-124]]);
+  if(s>=68.3)splash(1110,1160,P0(s,68.3,68.9));
   
-  castaway(rat[0],rat[1],s,1);
-  if(s>68.9)stk(polyOpen([[rat[0]+20,rat[1]-45],[rat[0]+66,rat[1]-78],[rat[0]+52,rat[1]-108]]),'#f49e98',9);
+  const ha=s>=68.75?-9*Math.abs(Math.sin(s*14)):0;castaway(rat[0],rat[1]+ha,s,1);
+  // laughing: happy closed eye, wide mouth, head-back shakes
+  if(s>=68.75){sv();TR(rat[0],rat[1]+ha);SC(1.38,1.38);RO(.07*Math.sin(s*7));
+    solid(ell(39,-54,10,10),'#a59aa4');stk(polyOpen([[30,-51],[39,-61],[48,-51]]),INK,4);
+    const gape=12+8*Math.abs(Math.sin(s*14)),m=poly([[30,-38],[64,-40],[46,-40+gape*1.6]]);solid(m,'#4a1c2c');stk(m,INK,4);
+    solid(ell(46,-40+gape,8,5),'#f5868c');rs()}
   // synapses: one rides the pipe, one taps the line, the smallest rings the bell
   let a,d,e;
   if(s<64){
     a=KF(s,[[61.4,[640,1000]],[62,[640,1380]],[62.6,[540,1400]],[63.2,[540,960]],[64,[540,690]]]);
-    d=KF(s,[[61.4,[860,1020]],[62.2,[420,1180]],[63,[330,760]],[64,[300,660]]]);
+    d=KF(s,[[61.4,[860,1020]],[62.2,[420,1180]],[62.5,[660,505]],[63.4,[660,505]],[64,[360,360]]]);
     e=KF(s,[[61.4,[760,900]],[62.4,[720,1150]],[63,[760,700]],[63.35,[860,610]],[hit,[962,695]],[64,[920,590]]]);
   }else{
     const hop=i=>60*Math.abs(Math.sin(PI*(s-64.6)/.9+i));
-    a=[540,500-hop(0)];d=[370,455-hop(1)];e=[700,455-hop(2)];
+    a=[540,280-hop(0)];d=[420,360-hop(1)];e=[665,360-hop(2)];
   }
-  synapse(a[0],a[1],34,1);synapse(d[0],d[1],28,-1);synapse(e[0],e[1],22,1);
+  synapse(a[0],a[1],34,1);synapse(d[0]+(s<64&&tap?tap-13:0),d[1],28,-1);synapse(e[0],e[1],22,1);
   rs();
   vg(.28,'#1a1c40');
   dreamFrame(s,1);

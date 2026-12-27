@@ -70,6 +70,8 @@ if(!(seconds>0&&Number.isFinite(seconds)))throw Error('Cannot read audio duratio
 const limit=Math.min(seconds,duration);
 const count=Math.max(1,Math.ceil((limit-0.5/fps)/10));
 const lengthAt=i=>Math.min(10,limit-i*10);
+const build=()=>{if(!fs.existsSync(file('build.js')))return;const run=a=>require('child_process').execFileSync(process.execPath,a,{stdio:'inherit'});run([file('build.js')]);run(['--check',file('film.js')]);console.log('Built film.js from src')};
+build();
 const js=fs.readFileSync(file('film.js'),'utf8');
 const ranges=[...js.matchAll(/SCN\.push\(\s*\{\s*a\s*:\s*([\d.]+)\s*,\s*z\s*:\s*([\d.]+)\s*,/g)];
 const known=ranges.length>0&&ranges.length===(js.match(/SCN\.push\(/g)||[]).length;
@@ -83,6 +85,7 @@ const dims=n=>[W,H].map(x=>2*Math.round(x*n/Math.min(W,H)/2));
 const quality=720;
 const [rw,rh]=dims(quality);
 rl.close();
+build();
 const offset=(part-1)*10,from=offset,total=Math.round(lengthAt(part-1)*fps),to=from+total/fps;
 if(total<1)throw Error('Selected audio is shorter than a frame.');
 console.log('Part '+part+' | audio '+offset+'s to '+(offset+total/fps)+'s | animation '+from+'s to '+to+'s');
