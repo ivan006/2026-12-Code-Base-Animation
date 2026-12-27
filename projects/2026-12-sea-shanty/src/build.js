@@ -4,9 +4,9 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { Script } = require('node:vm');
-const root = __dirname;
-const src = path.join(root, 'src');
-const duration = JSON.parse(fs.readFileSync(path.join(root, 'film.json'), 'utf8')).duration;
+const root = path.dirname(__dirname);
+const src = __dirname;
+const duration = JSON.parse(fs.readFileSync(path.join(src, 'film.json'), 'utf8')).duration;
 const base = ['shared.js', 'part-2-6-timeline.js', 'part-3-6-crew.js',
   'part-4-dream.js', 'part-5-6-trouble.js'];
 const parts = new Map();
@@ -51,6 +51,9 @@ const loader = [
   '  return drawEarlyVoyage(s);',
   '}});', ''
 ].join('\n');
-const target = path.join(root, 'film.js');
+const out = path.join(root, 'build');
+fs.mkdirSync(out, {recursive:true});
+const target = path.join(out, 'film.js');
+new Script(loader, {filename: target});
 if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== loader)
   fs.writeFileSync(target, loader);

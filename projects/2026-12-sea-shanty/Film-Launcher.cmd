@@ -3,10 +3,6 @@ setlocal DisableDelayedExpansion
 title Cartoon Cast Studio
 for %%D in ("%~dp0.") do set "film=%%~fD"
 where node >nul 2>&1 || goto fail
-for %%F in ("%film%\film.js" "%film%\film.json") do if not exist "%%~F" (
- echo Place this launcher alongside film.js and film.json. Missing "%%~F"
- goto fail
-)
 set "root=%film%"
 :search
 set "studio=%root%\tools\cartoon-cast-studio\tools\studio.mjs"
@@ -43,7 +39,10 @@ exit /b 1
 const fs=require('fs'),path=require('path'),{spawn}=require('child_process');
 async function main(){
 const {film,studio}=process.env, file=n=>path.join(film,n);
-const cfg=JSON.parse(fs.readFileSync(file('film.json'),'utf8').replace(/^\uFEFF/,''));
+const modular=!fs.existsSync(file('film.json'))&&fs.existsSync(file('src/film.json'));
+const sourceFile=name=>file(modular?'src/'+name:name);
+const index=file(modular?'build/film.js':'film.js');
+const cfg=JSON.parse(fs.readFileSync(sourceFile('film.json'),'utf8').replace(/^\uFEFF/,''));
 const fps=Number(cfg.fps??60),duration=Number(cfg.duration);
 if(!(duration>0&&fps>0))throw Error('Check duration and fps in film.json');
 const folder=film,tracks=fs.readdirSync(folder,{withFileTypes:true})
@@ -70,9 +69,9 @@ if(!(seconds>0&&Number.isFinite(seconds)))throw Error('Cannot read audio duratio
 const limit=Math.min(seconds,duration);
 const count=Math.max(1,Math.ceil((limit-0.5/fps)/10));
 const lengthAt=i=>Math.min(10,limit-i*10);
-const build=()=>{if(!fs.existsSync(file('build.js')))return;const run=a=>require('child_process').execFileSync(process.execPath,a,{stdio:'inherit'});run([file('build.js')]);run(['--check',file('film.js')]);console.log('Built film.js from src')};
+const build=()=>{if(!fs.existsSync(sourceFile('build.js')))return;const run=a=>require('child_process').execFileSync(process.execPath,a,{stdio:'inherit'});run([sourceFile('build.js')]);run(['--check',index]);console.log('Animation ready')};
 build();
-const js=fs.readFileSync(file('film.js'),'utf8');
+const js=fs.readFileSync(index,'utf8');
 const ranges=[...js.matchAll(/SCN\.push\(\s*\{\s*a\s*:\s*([\d.]+)\s*,\s*z\s*:\s*([\d.]+)\s*,/g)];
 const known=ranges.length>0&&ranges.length===(js.match(/SCN\.push\(/g)||[]).length;
 const available=i=>!known||ranges.some(m=>+m[1]<10*i+lengthAt(i)&&+m[2]>10*i);
