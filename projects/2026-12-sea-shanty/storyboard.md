@@ -101,6 +101,26 @@ The crew spends days hauling water out of the hold. Every bucketful ends up back
 |---|---|---|---|
 | 100–101 s | The relay celebration ends in a burst of gold. | Let the flash fill the frame. | Lose the dream border on the return to deck. |
 | 101–103 s | The sailors reach up and discover their ordinary hats. | Hold on their disappointed faces. | No captain hats on the sailors. |
-| 103–106 s | The ship squeezes between two rocks. Even the gull sucks in its belly. | Widen for the channel, then push toward the plank. | Keep the bucket on the rigging. |
+| 103–106 s | The crew crouches, the bow pops up and the ship ollies over both reefs. Everyone bounces on splashdown. | Follow the jump, then push toward the plank. | Leave the gull behind in midair and swing the bucket. |
 | 106–108 s | The captain wobbles. The sailors haul the plank back in two pulls. | Follow the rope back to the crew. | The gull hops clear. |
-| 108–110 s | The captain tumbles into both sailors. A tiny blue light appears between them. | Hold all three faces in frame. | Begin Part 12 on the glow, without a dream border. |
+| 108–110 s | Red Cap lands face-first, his mate kicks upside down and the captain lands across them. Blue light appears under the pile. | Hold all three faces in frame. | Begin Part 12 on the glow, without a dream border. |
+
+## Part 12 — A synapse speaks (110–120 s, built, awaiting review)
+
+| Time | Action | Camera and transition | Continuity check |
+|---|---|---|---|
+| 110–112 s | A little blue face emerges from the glowing heap. | Push in as the pile shakes. | Stay on the real deck, without a dream border. |
+| 112–114 s | The synapse pops free and the crew tumbles apart. | Follow the arc to the top hat. | The captain lands before the speaker. |
+| 114–116 s | The sailors lean in. The speaker clears its throat twice. | Move closer to the hat. | Keep the speaker tiny against the crew. |
+| 116–118 s | A soapbox appears. The synapse hops up and raises a finger. | Centre the box and speaker. | The box rests on the hat. |
+| 118–120 s | The gull leans in to listen. | Push in as a spark rises from the raised finger and opens a tiny window onto a battlefield. | Carry the same window into the chorus. |
+
+## Part 13 — The battle that never was (120–130 s, built, awaiting review)
+
+| Time | Action | Camera and transition | Continuity check |
+|---|---|---|---|
+| 120–122 s | The synapse starts singing. Its vision expands above the soapbox. | Enter the battlefield through the glowing circle. | Match the fingertip and gull at 120 s. |
+| 122–124 s | The king and his guards face villagers armed with kitchen tools and pitchforks. | Frame the castle and village on opposite hills. | Keep the king on the left and the chicken with the village leader. |
+| 124–126 s | The ranks charge. Three synapses rush in and both sides stop. | Hold on the gap between the leaders. | Keep the dream border visible. |
+| 126–128 s | The king sees the empty cupboard. The villagers see the last grain and approaching winter. | Follow the two pictures as they trade places. | Blue stays with the royal message and orange with the villagers. |
+| 128–130 s | Weapons lower. The leaders unroll an equal sharing plan and the middle synapse raises a white flag. | Hold on the agreement. | The vision remains open at the end. |
