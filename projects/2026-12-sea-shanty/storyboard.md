@@ -115,12 +115,15 @@ The crew spends days hauling water out of the hold. Every bucketful ends up back
 | 116–118 s | A soapbox appears. The synapse hops up and raises a finger. | Centre the box and speaker. | The box rests on the hat. |
 | 118–120 s | The gull leans in to listen. | Push in as a spark rises from the raised finger and opens a tiny window onto a battlefield. | Carry the same window into the chorus. |
 
-## Part 13 — The battle that never was (120–130 s, built, awaiting review)
+## Part 13 — The battle that never was (120–130 s, revised storyboard, animation pending)
+
+The synapses help each side hear the other. The leaders take time to consider what they heard and decide together how to share the grain.
 
 | Time | Action | Camera and transition | Continuity check |
 |---|---|---|---|
 | 120–122 s | The synapse starts singing. Its vision expands above the soapbox. | Enter the battlefield through the glowing circle. | Match the fingertip and gull at 120 s. |
-| 122–124 s | The king and his guards face villagers armed with kitchen tools and pitchforks. | Frame the castle and village on opposite hills. | Keep the king on the left and the chicken with the village leader. |
-| 124–126 s | The ranks charge. Three synapses rush in and both sides stop. | Hold on the gap between the leaders. | Keep the dream border visible. |
-| 126–128 s | The king sees the empty cupboard. The villagers see the last grain and approaching winter. | Follow the two pictures as they trade places. | Blue stays with the royal message and orange with the villagers. |
-| 128–130 s | Weapons lower. The leaders unroll an equal sharing plan and the middle synapse raises a white flag. | Hold on the agreement. | The vision remains open at the end. |
+| 122–124 s | Both sides charge, shouting and pointing. Three synapses dart between them, arms raised. The ranks skid to a stop. | Frame the gap between the leaders as it closes. | Keep the king on the left, the villagers on the right and the chicken tucked under the village leader’s arm. |
+| 124–125.5 s | The village leader explains that the cupboards are empty. The king folds his arms and looks away, then turns back to listen. | Follow the orange cupboard picture to the king. Hold on his reaction. | The synapses carry the message. The villagers keep their weapons raised. |
+| 125.5–127 s | The king explains how little grain is left for winter. The village leader studies the almost empty granary and lowers his fist. | Follow the blue granary and snowflake picture back to the villagers. | Let the king finish before the village leader responds. Neither smiles yet. |
+| 127–128.5 s | Both fall quiet, scratch their chins, glance back at their people and meet each other’s eyes again. | Hold both faces in one steady shot. Let the pictures fade and the synapses hover quietly. | Keep the chorus playing. Give the full pause to reflection before either leader nods or smiles. |
+| 128.5–130 s | One leader nods and the other nods back. The ranks lower their weapons. The leaders smile, unroll a plan and begin marking out grain shares together. | Ease in on the plan as both contribute. | Keep the dream border and leave the vision open at 130 s. |
