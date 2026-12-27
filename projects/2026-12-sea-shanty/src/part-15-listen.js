@@ -1,20 +1,24 @@
 // PART 15 | 140–150 s | Finally heard
 function part15(s){
-  const ph=(a,z)=>io(P0(s,a,z)),pulse=(a,z)=>Math.sin(PI*ph(a,z));
-  const cam=KF(s,[[140,[258,1060,2.03]],[140.14,[245,1052,2.09]],
+  const ph=(a,z)=>io(P0(s,a,z));
+  const cam=KF(s,[[140,[304,1090,2.02]],
     [141.08,[308,1090,2.17]],[141.62,[318,1082,2.26]],
     [142,[106,1050,1.55]],[142.62,[-40,1042,5.25]],[143.55,[-31,1053,11.7]],
     [144.14,[-31,1053,11.85]],[144.78,[-38,1040,4.7]],
     [145.94,[161,1085,1.31]],[150,[165,1080,1.37]]]);
-  const fall=ph(140.05,140.94),shiver=sob15(s,ph);
-  const comfort=ph(140.73,141.04);
-  const pat=pulse(141.06,141.43)+pulse(141.47,141.91);
-  part12(s,{cam,crew:people,perform(){},after(){
+  part12(s,{cam,crew:()=>embrace15(s,ph),perform(){},after(){
     committee14(s,ph,0,0,{leave:ph(140.05,140.53)});
     plasma15(s,ph,true);
     energise15(s,ph)
   }});
-  function people(){
+}
+
+// Both parts sample the same continuous pose. The catch finishes before 140.
+function embrace15(s,ph){
+    const pulse=(a,z)=>Math.sin(PI*ph(a,z));
+    const fall=ph(139.14,139.86),shiver=sob15(s,ph);
+    const comfort=ph(139.59,139.91);
+    const pat=pulse(140.12,140.78)+pulse(140.96,141.66);
     plasma15(s,ph,false);
     const cast=['red_cap_sailor','sailor','top_hat_man'];
     const people=cast.map((c,i)=>{
@@ -31,7 +35,7 @@ function part15(s){
         P.els=[-1,1];const palm=handAt(P,1,1);
         P.hw=[null,[lerp(palm[0],373,fall),lerp(palm[1],1280,fall)]];
       }else if(i===1){
-        P.tilt=-.06+.18*pulse(140.04,140.94)+.205*comfort;
+        P.tilt=-.06+.18*pulse(139.14,139.86)+.205*comfort;
         P.ht=-.07-.15*comfort-.05*pat;
         const h=handAt(P,0,1);
         P.hw=[[lerp(h[0],251+5*pat,comfort),lerp(h[1],1209-12*pat,comfort)],null];
@@ -52,7 +56,6 @@ function part15(s){
       const palm=ell(0,0,17,12);solid(palm,'#ffe0be');stk(palm,INK,4);
       for(const v of [-4,2])stk(polyOpen([[7,v],[15,v]]),'#995e51',2);rs()
     }
-  }
 }
 
 // The same sob continues across the 140-second boundary.
@@ -70,10 +73,10 @@ function emotion15(c,i,s){
   const q=IM[key].getContext('2d');q.setTransform(4,0,0,4,0,0);q.clearRect(0,0,140,120);
   const cap=i===2,friend=i===1,cry=i===0,dir=friend?-1:1;
   const awe=cap?ph(141.95,142.8):0,light=cap?ph(143.1,144.16):0;
-  const sad=cry?ph(138.03,138.74):friend?.45*ph(139.31,139.67)+.55*ph(140.69,141.31):0;
-  const wet=cry?ph(138.35,138.72):friend?ph(141.22,141.81):0;
+  const sad=cry?ph(138.03,138.74):friend?.45*ph(139.1,139.55)+.55*ph(139.68,140.48):0;
+  const wet=cry?ph(138.35,138.72):friend?ph(140.48,141.54):0;
   const wail=cry?ph(138.92,139.2):0;
-  const shock=friend?ph(139.31,139.83)-ph(140.99,141.24):0;
+  const shock=friend?ph(139.1,139.43)-ph(139.65,140.16):0;
   const blink=cap?0:friend?ph(141.55,141.59)-ph(141.61,141.65):0;
   const ink='#281e2e';
   q.translate(70+dir*(12-6*sad),47);q.lineCap='round';q.lineJoin='round';
@@ -96,7 +99,7 @@ function emotion15(c,i,s){
       oval(x,7,11*wet,4*wet,'#50b9df');oval(x-2,6,6*wet,1.5*wet,'#f4ffff');
       const v=cry?ph(138.62,138.98)*(.78+.22*Math.sin(s*14+d)):0;
       if(v){
-        const X=x+(cry?13*ph(140.05,140.94):4)*v,Y=8+46*v;
+        const X=x+(cry?13*ph(139.14,139.86):4)*v,Y=8+46*v;
         curve(x,7,x-2,10+20*v,X,Y,'#49badd',6);
         curve(x-1,7,x-3,10+20*v,X-1,Y,'#d1ffff',2);
         oval(X,Y,4.8,6,'#63d9fa');oval(X-1,Y-2,1.6,2,'white')

@@ -4,7 +4,7 @@ function part14(s){
   const cam=KF(s,[[130,[615,1177,4.1]],[131.24,[615,1177,4.1]],
     [132.14,[531,1320,3.24]],[133.75,[531,1327,3.31]],
     [134.54,[531,1318,3.68]],[135.68,[526,1330,6.65]],
-    [138.58,[261,1153,1.1]],[139.54,[301,1165,1.43]],[140,[258,1060,2.03]]]);
+    [138.58,[261,1153,1.1]],[139.54,[301,1165,1.43]],[140,[304,1090,2.02]]]);
   // Pull back around the speaker, keeping him on screen as the crew comes into view.
   if(s>=135.68&&s<138.58){
     const u=ph(135.68,138.58);
@@ -20,8 +20,9 @@ function part14(s){
     [139.42,.34],[139.53,0]]);
   const round=ph(136.72,136.9)-ph(137.02,137.14)+ph(138.16,138.32)-ph(139.39,139.54);
   const point=1-ph(131.15,131.65);
-  part12(s,{cam,pose:seat,perform(){
-    for(const x of [151,407,-67])seatedLegs14(x);
+  const embracing=s>=139.13;
+  part12(s,{cam,crew:embracing?()=>embrace15(s,ph):undefined,pose:seat,perform(){
+    if(!embracing)for(const x of [151,407,-67])seatedLegs14(x);
     sv();TR(610,1189);RO(.17*Math.sin(PI*ph(131.12,132.4)));
     halo(0,0,109,'105,245,255',.64);
     blueSynapse({point,look:-ph(131.2,131.65),face:s<133.6?'shock':'smile',
@@ -34,7 +35,7 @@ function part14(s){
   // The crew sat down during the vision. Match the deck and stay seated throughout.
   function seat(P,i,x,y){
     const captain=i===2;
-    const turn=i===1?ph(139.05,139.54):ph(138.21,139.06);
+    const turn=i===1?ph(138.72,139.12):ph(138.21,139.06);
     const dest=[151,407,-67][i],floor=dest>=195?1287:1300;
     const hip=floor-3;
     const pivot=captain?P.hip[1]:P.hip[1]-(i?191:93);
@@ -53,7 +54,7 @@ function part14(s){
       P.tilt+=.023*shake;P.ht+=.044*shake;P.head=[0,5*shake];
       P.els=[-1,1]
     }
-    if(i===1&&s>=139.31)P.face=emotion15(P.c,i,s);
+    if(i===1&&s>=139.1)P.face=emotion15(P.c,i,s);
     for(let j=0;j<2;j++){
       const d=j?1:-1;
       P.hands[j]=ARM([d*26,20])
