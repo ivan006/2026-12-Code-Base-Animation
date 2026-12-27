@@ -1,15 +1,14 @@
 // PART 15 | 140–150 s | Finally heard
 function part15(s){
   const ph=(a,z)=>io(P0(s,a,z)),pulse=(a,z)=>Math.sin(PI*ph(a,z));
-  const cam=KF(s,[[140,[284,1060,1.94]],[140.45,[186,1040,2.8]],
+  const cam=KF(s,[[140,[258,1060,2.03]],[140.14,[245,1052,2.09]],
     [141.08,[308,1090,2.17]],[141.62,[318,1082,2.26]],
     [142,[106,1050,1.55]],[142.62,[-40,1042,5.25]],[143.55,[-31,1053,11.7]],
     [144.14,[-31,1053,11.85]],[144.78,[-38,1040,4.7]],
     [145.94,[161,1085,1.31]],[150,[165,1080,1.37]]]);
-  const fall=ph(140.55,141.01),sob=ph(140.41,140.57)*(1-.66*ph(141.09,142.01));
-  const shiver=sob*(.7*Math.sin(19*s)+.3*Math.sin(31*s));
-  const comfort=ph(140.93,141.14);
-  const pat=pulse(141.15,141.32)+pulse(141.38,141.56)+pulse(141.64,141.86);
+  const fall=ph(140.05,140.94),shiver=sob15(s,ph);
+  const comfort=ph(140.73,141.04);
+  const pat=pulse(141.06,141.43)+pulse(141.47,141.91);
   part12(s,{cam,crew:people,perform(){},after(){
     committee14(s,ph,0,0,{leave:ph(140.05,140.53)});
     plasma15(s,ph,true);
@@ -23,17 +22,16 @@ function part15(s){
       const P=stand({c,v:'34',x,g,k:1,t:s});
       P.hip=[x,g-3];P.noL0=P.noL1=true;
       P.hands=[ARM([-26,20]),ARM([26,20])];
-      P.face=s<140.13?(i===2?'mad':listeningFace14(c,i,1)):emotion15(c,i,s);
+      P.face=i===2&&s<140.13?'mad':emotion15(c,i,s);
       if(i===0){
         P.tilt=.073+.56*fall+.023*shiver;
         P.ht=-.05-.55*fall+.044*shiver;
         P.head=[9*fall,5*shiver+25*fall];
-        const explain=pulse(140.13,140.45);
-        P.hands=[ARM([-26-36*explain+18*fall,20]),ARM([26+60*explain+12*fall,20])];
+        P.hands=[ARM([-26+18*fall,20]),ARM([26+12*fall,20])];
         P.els=[-1,1];const palm=handAt(P,1,1);
         P.hw=[null,[lerp(palm[0],373,fall),lerp(palm[1],1280,fall)]];
       }else if(i===1){
-        P.tilt=-.06+.18*pulse(140.49,141.07)+.205*comfort;
+        P.tilt=-.06+.18*pulse(140.04,140.94)+.205*comfort;
         P.ht=-.07-.15*comfort-.05*pat;
         const h=handAt(P,0,1);
         P.hw=[[lerp(h[0],251+5*pat,comfort),lerp(h[1],1209-12*pat,comfort)],null];
@@ -57,6 +55,11 @@ function part15(s){
   }
 }
 
+// The same sob continues across the 140-second boundary.
+function sob15(s,ph){
+  return ph(138.97,139.33)*(1-.66*ph(141.09,142.01))*(.7*Math.sin(19*s)+.3*Math.sin(31*s))
+}
+
 // Paint at the head's own coordinates so eyes and tears move with every tremor.
 function emotion15(c,i,s){
   const key=c+'_34_heard15',ph=(a,z)=>io(P0(s,a,z));
@@ -67,10 +70,10 @@ function emotion15(c,i,s){
   const q=IM[key].getContext('2d');q.setTransform(4,0,0,4,0,0);q.clearRect(0,0,140,120);
   const cap=i===2,friend=i===1,cry=i===0,dir=friend?-1:1;
   const awe=cap?ph(141.95,142.8):0,light=cap?ph(143.1,144.16):0;
-  const sad=cry?ph(140.17,140.43):friend?ph(140.69,141.31):0;
-  const wet=cry?ph(140.26,140.42):friend?ph(141.22,141.81):0;
-  const wail=cry?ph(140.42,140.51):0;
-  const shock=friend?ph(140.43,140.54)-ph(140.99,141.24):0;
+  const sad=cry?ph(138.03,138.74):friend?.45*ph(139.31,139.67)+.55*ph(140.69,141.31):0;
+  const wet=cry?ph(138.35,138.72):friend?ph(141.22,141.81):0;
+  const wail=cry?ph(138.92,139.2):0;
+  const shock=friend?ph(139.31,139.83)-ph(140.99,141.24):0;
   const blink=cap?0:friend?ph(141.55,141.59)-ph(141.61,141.65):0;
   const ink='#281e2e';
   q.translate(70+dir*(12-6*sad),47);q.lineCap='round';q.lineJoin='round';
@@ -91,9 +94,9 @@ function emotion15(c,i,s){
     }
     if(wet){
       oval(x,7,11*wet,4*wet,'#50b9df');oval(x-2,6,6*wet,1.5*wet,'#f4ffff');
-      const v=cry?ph(140.42,140.50)*(.78+.22*Math.sin(s*14+d)):0;
+      const v=cry?ph(138.62,138.98)*(.78+.22*Math.sin(s*14+d)):0;
       if(v){
-        const X=x+(cry?13*ph(140.55,141.03):4)*v,Y=8+46*v;
+        const X=x+(cry?13*ph(140.05,140.94):4)*v,Y=8+46*v;
         curve(x,7,x-2,10+20*v,X,Y,'#49badd',6);
         curve(x-1,7,x-3,10+20*v,X-1,Y,'#d1ffff',2);
         oval(X,Y,4.8,6,'#63d9fa');oval(X-1,Y-2,1.6,2,'white')
@@ -101,7 +104,7 @@ function emotion15(c,i,s){
     }
   }
   const tremble=cry?Math.sin(s*30)*2.4:friend?Math.sin(s*17)*sad:0;
-  const attempt=cry?(ph(140.15,140.19)-ph(140.31,140.37))*(.55+.4*Math.sin(s*17)):0;
+  const attempt=cry?(ph(138.35,138.5)-ph(138.68,138.89))*(.55+.4*Math.sin(s*17)):0;
   const jaw=shock*12+wail*(12+3*Math.sin(s*16))+attempt*9;
   if(cap){
     // Let the lower lip fall while the upper lip and the gaze stay still.

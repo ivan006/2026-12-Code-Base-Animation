@@ -4,7 +4,7 @@ function part14(s){
   const cam=KF(s,[[130,[615,1177,4.1]],[131.24,[615,1177,4.1]],
     [132.14,[531,1320,3.24]],[133.75,[531,1327,3.31]],
     [134.54,[531,1318,3.68]],[135.68,[526,1330,6.65]],
-    [138.58,[261,1153,1.1]],[138.98,[261,1153,1.1]],[140,[284,1060,1.94]]]);
+    [138.58,[261,1153,1.1]],[139.54,[301,1165,1.43]],[140,[258,1060,2.03]]]);
   // Pull back around the speaker, keeping him on screen as the crew comes into view.
   if(s>=135.68&&s<138.58){
     const u=ph(135.68,138.58);
@@ -34,7 +34,7 @@ function part14(s){
   // The crew sat down during the vision. Match the deck and stay seated throughout.
   function seat(P,i,x,y){
     const captain=i===2;
-    const turn=i===1?ph(139.54,139.78):ph(139.68,139.92);
+    const turn=i===1?ph(139.05,139.54):ph(138.21,139.06);
     const dest=[151,407,-67][i],floor=dest>=195?1287:1300;
     const hip=floor-3;
     const pivot=captain?P.hip[1]:P.hip[1]-(i?191:93);
@@ -47,6 +47,13 @@ function part14(s){
     P.tilt=captain?.08:i?.09-.15*turn:.05+.023*turn;
     P.ht=captain?.09:i?.19-.26*turn:.15-.20*turn;
     P.face=captain?'mad':listeningFace14(P.c,i,turn);
+    if(i===0&&s>=138){
+      const shake=sob15(s,ph);
+      P.face=emotion15(P.c,i,s);
+      P.tilt+=.023*shake;P.ht+=.044*shake;P.head=[0,5*shake];
+      P.els=[-1,1]
+    }
+    if(i===1&&s>=139.31)P.face=emotion15(P.c,i,s);
     for(let j=0;j<2;j++){
       const d=j?1:-1;
       P.hands[j]=ARM([d*26,20])

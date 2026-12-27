@@ -133,14 +133,16 @@ The crew spends days hauling water out of the hold. Every bucketful ends up back
 | 130–132 s | The battlefield shrinks into the speaker’s fingertip. The deck rattles. | Follow his gaze straight down to the floorboards. | Save the crew reveal for the question. |
 | 132–134 s | Two synapses help the stuck secretary pop free. | Stay with the floor committee. | The secretary is in the middle. |
 | 134–135.7 s | The secretary sharpens his pencil and looks up at the sailors. | Move in on his face. | The soapbox speaker listens. |
-| 135.7–139.53 s | The secretary asks the sailors to repeat their pleas once more. | Pull back during the question to include the seated captain and both sailors. Keep the secretary visible through the last word and begin a gentle zoom toward the sailors. | The crew watches the secretary. |
-| 139.53–140 s | The dark-hatted sailor looks over first. Red Cap returns the glance. | Continue the same zoom as the seated sailors exchange a look. | Start Part 15 on the shared look. |
+| 135.7–138 s | The secretary asks the sailors to repeat their pleas. | Ease back from the speaker to reveal the seated crew. | Preserve the syllable timing. |
+| 138–139 s | Red Cap’s face crumples and tears stream down both cheeks. | Start moving toward the sailors. | Keep the secretary in view through the last word at 139.53 s. |
+| 139–140 s | Red Cap sobs openly. His mate turns toward him in concern. | Settle on the pair. | Carry the tears and trembling straight into Part 15. |
 
 ## Part 15 — Finally heard (140–150 s)
 
 | Time | Action | Camera and transition | Continuity check |
 |---|---|---|---|
-| 140–142 s | On “The hands obliged”, Red Cap bursts into tears and falls onto his mate, who pats his back through tears of his own. | Push in on Red Cap and widen for the embrace. | Both stay seated. |
+| 140–141 s | Already sobbing, Red Cap folds onto his friend’s shoulder. | Follow his lean in the same shot. | Keep both sailors seated. |
+| 141–142 s | His mate holds him, pats his back twice and tears up too. | Hold the embrace before moving left toward the captain. | Start the captain’s reaction on the next lyric. |
 | 142–144 s | On “The head now heard”, the captain goes still in quiet awe. His brows soften, his jaw slowly drops and blue light gathers in his eyes. | Sweep left, fill the frame with his face, then push closer to his eyes. | No gasp, recoil or tears. |
 | 144–146 s | On “We now have”, the reflected light reveals what the synapses have done. One field of glowing blue plasma surrounds all three. | Pull back continuously from the eyes to the group. | Reveal the three synapses already in place, pouring light from their palms into the aura. |
 | 146–150 s | On “integration”, the synapses sustain the glow. A blue current with warm points of light flows across the three seated figures. | Hold the group with a slow drift inward. | Keep faces clear and the captain still. |
