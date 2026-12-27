@@ -67,6 +67,7 @@ function part16(s){
       const p=ell(0,0,16,11);solid(p,'#ffe0be');stk(p,INK,3.5);
       for(const v of [-3,2])stk(polyOpen([[6,v],[14,v]]),'#995e51',2);rs()
     }
+    if(release<1)comfortArm15(mate,1-release);
     palm(mate.hw[0],1-release,3.5);
     if(touch>.01){
       // Keep the patting forearm in front of the sailor's sleeve.

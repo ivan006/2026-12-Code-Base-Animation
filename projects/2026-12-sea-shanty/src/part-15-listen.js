@@ -42,16 +42,17 @@ function embrace15(s,ph){
       }else{
         P.tilt=.08;
         P.ht=.09-.09*ph(141.9,142.55);
+        P.hands[1]=ARM([26-31*(ph(139.14,139.72)-ph(141.62,142.15)),20]);
       }
       solid(ell(x,g,83,6),'#40223488');return P
     });
     for(const i of [2,1,0]){
       const P=people[i];man(P,1,P.hip[1]+3,LT);seatedLegs14(P.hip[0]);
     }
-    // His forearm wraps behind his friend. The hand reappears on the back.
+    // Keep the reaching arm visible over Red Cap’s coat.
     if(comfort>.02){
       const [x,y]=people[1].hw[0];
-      stk(polyOpen([[x+40*comfort,y-12*comfort],[x,y]]),INK,9*comfort);
+      comfortArm15(people[1],comfort);
       sv();TR(x,y);RO(.36);SC(-comfort,comfort);
       const palm=ell(0,0,17,12);solid(palm,'#ffe0be');stk(palm,INK,4);
       for(const v of [-4,2])stk(polyOpen([[7,v],[15,v]]),'#995e51',2);rs()
@@ -182,5 +183,14 @@ function plasma15(s,ph,front,lift=0,aura=0){
       halo(x,y,53,'255,221,154',.88);solid(ell(x,y,5,5),'#fff5cf')
     }
   }
+  rs()
+}
+
+// Repeat the rig's shoulder-to-hand curve in front of the nearer actor.
+function comfortArm15(P,amount){
+  const [a,h]=KIT(P.c,P.v).sh[0],co=Math.cos(P.tilt),sn=Math.sin(P.tilt);
+  const shoulder=[P.hip[0]+a*co-h*sn,P.hip[1]+a*sn+h*co];
+  sv();b.globalAlpha*=amount;
+  limb(b,shoulder,P.hw[0].slice(),73,{soft:[-1,1]},10,8.5);
   rs()
 }
