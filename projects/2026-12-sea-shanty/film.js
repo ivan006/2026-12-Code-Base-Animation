@@ -1,4 +1,4 @@
-// Dock version, song 0:10-0:20. Animation and audio share the song timeline.
+// Dock version, song 0:10-0:30. Animation and audio share the song timeline.
 const LT={L:[.7,-.55],warm:'255,214,150',amb:'#3a4a7a',am:.65,wm:.5,rim:5,sh:[-1.1,.3,.45,7],shc:'#2a1c4a'};
 const hx=(p,q,u)=>'#'+[1,3,5].map(i=>Math.round(lerp(parseInt(p.substr(i,2),16),parseInt(q.substr(i,2),16),u)).toString(16).padStart(2,'0')).join('');
 const WOOD='#8a5232',DK='#4a2a30';
@@ -9,12 +9,12 @@ const barrel=(x,y,r,a)=>{const p=ell(x,y,r,r);solid(p,'#a8673c');stk(p,INK,7);st
 const gull=(x,y,s,f)=>{const p=new Path2D();p.moveTo(x-40*s,y-18*s*f);p.quadraticCurveTo(x-18*s,y-26*s,x,y);p.quadraticCurveTo(x+18*s,y-26*s,x+40*s,y-18*s*f);stk(p,'#f8f4ec',9*s)};
 const splash=(x,y,u)=>{if(u<=0||u>=1)return;for(let i=0;i<9;i++){const a=-PI*(.12+.095*i),d=60+180*u;
   b.fillStyle='#e8f8ff';b.fill(ell(x+Math.cos(a)*d,y+Math.sin(a)*d+240*u*u,18*(1-u),18*(1-u)))}};
-SCN.push({a:10,z:20,draw(songTime){
+SCN.push({a:10,z:30,draw(songTime){
   const t=songTime-10; // elapsed time for the existing dock choreography
-  const g=1400,dg=g,k=1,by=8*Math.sin(t*2.1);
+  const g=1400,dg=g,k=1,by=(8+15*io(P0(t,15,17)))*Math.sin(t*2.1);
   const phase=(a,z)=>io(P0(t,a,z)), blend=(a,b,u)=>a.map((v,i)=>lerp(v,b[i],u));
   // The hull, cargo, crew and handhold share one moving coordinate system.
-  const dx= t<3.8?0:t<5?95*((t-3.8)/1.2)**2:190/2+158.333*(Math.min(t,7)-5)+
+  const dx= t>=10?706.665+38.333*(t-10)+25*Math.max(0,t-14)**2:t<3.8?0:t<5?95*((t-3.8)/1.2)**2:190/2+158.333*(Math.min(t,7)-5)+
     (t>7?158.333*(t-7)-20*(t-7)**2:0);
   const runner=-395+775*(t-4.85), take=6.12, catchAt=6.95;
   const rail=[758+dx,1280+by], jump=P0(t,take,catchAt);
@@ -26,20 +26,28 @@ SCN.push({a:10,z:20,draw(songTime){
     {x:lerp(follow,1225+dx,widen),y:lerp(1110-110*Math.sin(PI*jump),975,widen),
      z:lerp(1.19,.825,widen)};
 
+  const wind=phase(14.55,15.8);
+  if(t>=10){
+    const shot=KF(t,[[10,[1225,975,.825]],[11.32,[986,1113,1.56]],[11.59,[986,1113,1.56]],
+      [12.35,[1490,1065,1.91]],[13.53,[1490,1080,2.17]],[14.11,[1480,1035,1.76]],
+      [14.78,[1010,1084,1.52]],[15.98,[1190,741,1.14]],[16.75,[1310,941,.79]],
+      [17.82,[1380,1060,.74]],[18.9,[1310,960,.8]],[19.27,[1260,982,1.03]],[20,[1260,910,1.31]]]);
+    Object.assign(cam,{x:dx+shot[0],y:shot[1],z:shot[2]});
+  }
   const dark=P0(t,6.5,10);
   b.fillStyle=LG(b,0,0,0,1300,[[0,hx('#3f6fb0','#2a3050',dark)],[.6,hx('#8cc4d8','#66708c',dark)],[1,'#ffd9a0']]);BIG(b);
   SET.cloud('c1','#fff6e0','#f2d4c0','#b8a0c0',1);SET.cloud('c2','#8a8aa0','#666684','#44446a',1);
   sv();LYR(cam,.12);halo(880,420,520,'255,225,160',.75*(1-.6*dark));b.fillStyle='#fff2c8';b.fill(ell(880,420,80,80));
   SET.cput('c1',180+14*t,330,1.1);
   if(dark>0){SET.cput('c2',1950-970*dark,300,2);SET.cput('c2',-350+450*dark,480,1.6)}rs();
-  const wave=(y0,amp,sp,c1,c2)=>{const p=[];for(let x=-1000;x<=3000;x+=40)p.push([x,y0+amp*Math.sin(x*.016+t*sp)]);
-    p.push([3000,3200],[-1000,3200]);solid(poly(p),LG(b,0,y0,0,y0+600,[[0,c1],[1,c2]]))};
+  const wave=(y0,amp,sp,c1,c2)=>{const p=[];for(let x=-1000;x<=6000;x+=40)p.push([x,y0+amp*Math.sin(x*.016+t*sp)]);
+    p.push([6000,3200],[-1000,3200]);solid(poly(p),LG(b,0,y0,0,y0+600,[[0,c1],[1,c2]]))};
   sv();VIEW(cam.x,cam.y,cam.z);
   // Distant headlands, then the water and its moving reflections.
   for(let j=0;j<2;j++){
     const pts=[[-1600,1400]];
-    for(let x=-1600;x<=3600;x+=40)pts.push([x,1160+j*60+53*Math.sin(x*.006+j*2)+23*Math.cos(x*.014+j)]);
-    pts.push([3600,1400]);solid(poly(pts),j?'#659696':'#90afa9');
+    for(let x=-1600;x<=6000;x+=40)pts.push([x,1160+j*60+53*Math.sin(x*.006+j*2)+23*Math.cos(x*.014+j)]);
+    pts.push([6000,1400]);solid(poly(pts),j?'#659696':'#90afa9');
   }
   wave(1260,10,1.6,'#4f9aa8','#1d4a68');
   for(let i=0;i<64;i++){const x=-1100+hash(i+400)*4200+18*Math.sin(t+i),y=1280+hash(i+800)*420;
@@ -49,17 +57,31 @@ SCN.push({a:10,z:20,draw(songTime){
   // ship
   sv();TR(dx,by);
   box(1185,230,36,1180,'#6a4230');
-  const sail=new Path2D();sail.moveTo(920,340);sail.lineTo(1500,340);sail.quadraticCurveTo(1570+25*Math.sin(t*1.7),600,1490,860);
-  sail.quadraticCurveTo(1200,900,930,860);sail.quadraticCurveTo(1000,600,920,340);solid(sail,'#f6ead4');stk(sail,INK,6);
+  const sail=new Path2D();sail.moveTo(920,340);sail.lineTo(1500,340);sail.quadraticCurveTo(1570+198*wind+25*Math.sin(t*1.7),600,1490,860);
+  sail.quadraticCurveTo(1200,900+76*wind,930,860);sail.quadraticCurveTo(1000+146*wind,600,920,340);solid(sail,'#f6ead4');stk(sail,INK,6);
   box(900,320,620,28,'#6a4230');solid(poly([[1220,232],[1380,265+12*Math.sin(t*6)],[1220,300]]),'#c0483a');
-  const drop=P0(t,7.4,8.1);
-  if(drop>0){const h=230*eo(drop);box(960,348,500,h,'#b83a3a',4);if(drop>.32){b.font=FD(82);b.textAlign='center';b.fillStyle='#ffe2a0';b.fillText('DIPLOMACY',1210,348+h*.62)}}
   box(700,1268,1020,26,'#7a4a32');for(let x=720;x<1720;x+=115)box(x,1285,20,120,'#7a4a32',5);
   const C=stand({c:'top_hat_man',x:1500,g:dg,k,v:'34',t});C.face=t>7.3?'talk':'smile';
-  C.hands[1]=ARM([135*phase(7,7.47),15]);C.armTop=1;man(C,k,dg,LT);
+  C.hands[1]=ARM([135*phase(7,7.47),15]);C.armTop=1;if(t<10)man(C,k,dg,LT);
   const hull=poly([[680,dg],[1720,dg],[1810,1345],[1650,1700],[790,1700]]);
   solid(hull,LG(b,0,dg,0,1700,[[0,'#a8673c'],[.12,'#8a4c30'],[1,'#4a2430']]));stk(hull,INK,7);
   b.font=FD(96);b.textAlign='center';b.fillStyle='#ffe2a0';b.fillText('DIPLOMACY',1230,1575);
+  // Sweep a narrow diagonal reflection through the painted name.
+  if(t>7.07&&t<8.72){
+    const u=P0(t,7.07,8.72),w=b.measureText('DIPLOMACY').width;
+    const x=1230+(w+142)*(u-.5),power=Math.sin(PI*u)**.55;
+    b.save();b.globalAlpha=power;
+    b.fillStyle=LG(b,x-65,1529,x+65,1571,[[0,'#fff7b000'],[.29,'#ffcf4c'],[.49,'#ffffff'],[.63,'#ffffff'],[1,'#fff7b000']]);
+    b.shadowColor='#ffe687';b.shadowBlur=19;b.fillText('DIPLOMACY',1230,1575);b.restore();
+    halo(x,1540,105,'255,204,92',.74*power);
+    for(const a of [.19,.53,.81]){
+      const r=48*Math.max(0,1-Math.abs(u-a)/.095)**2;
+      if(r<.1)continue;
+      const X=1230+(w+142)*(a-.5),Y=a===.53?1570:1513;
+      const star=poly(Array.from({length:8},(_,i)=>[X+Math.cos(i*PI/4)*(i%2?r*.13:r*.67),Y+Math.sin(i*PI/4)*(i%2?r*.13:r)]));
+      solid(star,'#fffdeb');halo(X,Y,r*2,'255,227,139',.85);
+    }
+  }
   rs();
   // Dock, spectators and the fixed bollard.
   for(let x=-950;x<620;x+=190)box(x,g,40,420,DK);
@@ -89,6 +111,7 @@ SCN.push({a:10,z:20,draw(songTime){
   // Loading plank slides back onto the ship before cast-off.
   const plank=phase(2.83,3.57);
   if(plank<1)box(551+dx+157*plank,g-8+by,190*(1-plank),17,'#ca8d55',4);
+  if(t<10){
   const d=1260*(1-(1-Math.min(t/2.93,1))**1.32);
   const x=-215+d+dx,deck=g+by*phase(1.58,1.97),stop=phase(2.63,3.03);
   const A=goer({c:'sailor',x,g:deck,k,d,S:90,am:1-stop});
@@ -131,10 +154,109 @@ SCN.push({a:10,z:20,draw(songTime){
     splash(829,1680,P0(t,6.89,7.46));
   }
 
+  }else{
+    passage(t,phase,blend,dx,by);
+    // Near reef crosses the foreground while the ship keeps sailing right.
+    const rockX=3670-1850*phase(16.18,19.1);
+    reef(rockX,1830,336,'#39374c','#847786');
+    for(let i=0;i<7;i++)splash(rockX-236+i*79,1695,((t*.84+i*.22)%1));
+  }
   wave(1700,24,2.4,'#3f8a9c','#12314e');
+  if(wind>0){
+    for(let i=0;i<32;i++){
+      const u=(t*1.3+hash(i))%1,x=dx+832-u*wind*780,y=1712+hash(i+70)*65+16*Math.sin(u*9+i);
+      b.save();b.globalAlpha=wind*(1-u);line(poly([[x,y],[x-88*wind,y+7]]),'#b4e2e5',4+6*hash(i));b.restore()
+    }
+  }
   rs();
   vg(.28+.15*dark,'#1a1c40');
 }});
 
 
+
+// Shared silhouette for the chart symbol and the reef that passes the bow.
+function reef(x,y,size,ink,lit){
+  const pts=[[-1,0],[-.66,-.52],[-.4,-.39],[-.08,-1],[.31,-.59],[.5,-.72],[1,0]];
+  const at=([u,v])=>[x+u*size,y+v*size];
+  const p=poly(pts.map(at));solid(p,ink);
+  solid(poly([pts[3],pts[4],[.52,-.08],[.08,-.25],[-.2,-.09]].map(at)),lit);
+  stk(p,DK,Math.max(3,size*.024));
+}
+function passage(t,phase,blend,dx,by){
+  const haul=phase(14.16,14.92)-.36*phase(15.14,15.8)+.36*phase(15.82,16.32);
+  const hold=phase(10.2,11.28), strain=phase(11,11.8)+haul;
+  const shipLight=LT;
+  sv();TR(dx,by);
+  const crew=['red_cap_sailor','sailor'].map((c,i)=>{
+    const X=i?1045:825,grip=phase(10.04+i*.28,11.03+i*.28);
+    const P=stand({c,x:X,g:1400,k:1,v:'side',t,sq:.12*strain});
+    P.hip[1]=1235+7*strain;
+    P.tilt=.17*grip-.21*strain;
+    const start=i?[[30,20],[32,18]]:[[3,14],[123+15*Math.sin(t*9),21]];
+    P.hands=start.map(([a,f],j)=>ARM([lerp(a,44+j*11-6*strain,grip),lerp(f,33+6*strain,grip)]));
+    P.face=haul>.43?'mad':'smile';P.armTop=!i&&grip<.45;
+    // Four grips on one taut line, rising toward the sail.
+    const shoulder=handAt({...P,hands:[[0,0],[0,0]]},1,1);
+    const hands=[0,1].map(j=>{
+      const x=shoulder[0]+64+35*j-7*strain;
+      const y=shoulder[1]+91-.34*(x-shoulder[0]-64+220*i);
+      return blend(handAt(P,j,1),[x,y],grip);
+    });
+    P.hw=hands;man(P,1,1400,shipLight);
+    return hands;
+  });
+  barrel(1230,1292,108,1260/108);
+  const linePts=crew.flat().map((h,i)=>blend([h[0],1245-i*12],h,phase(10+i*.08,11+i*.08)));
+  const windFill=phase(14.55,15.8);const rope=new Path2D();rope.moveTo(735,1300);
+  rope.quadraticCurveTo(798,1315-152*hold,...linePts[0]);
+  for(const pt of linePts.slice(1))rope.lineTo(...pt);
+  const end=[1220,877+37*windFill];
+    rope.quadraticCurveTo(...blend([1260,1085],blend(linePts[3],end,.5),hold),...end);
+  const rig=(p)=>{stk(p,'#3d2932',15);stk(p,'#e9b674',8)};
+  if(t>10){b.save();b.globalAlpha=phase(10,10.48);rig(rope);b.restore()}
+  linePts.forEach((pt,i)=>{if(t>=11+i*.08)fist(pt,1)});
+  // A folded chart comes out of the captain's coat.
+  const C=stand({c:'top_hat_man',x:1500,g:1400,k:1,v:'34',t});
+  const open=phase(11.86,12.38)-phase(13.61,14.04);
+  const trace=phase(12.38,13.54), point=phase(13.7,14.2);
+  C.face=t<10.35||t>13.85&&t<14.6?'talk':'smile';
+  C.ht=.16*open;C.armTop=1;
+  C.hands[1]=ARM([135-125*phase(10,11.5)+93*point,15]);
+  const chartX=1500,chartY=1180,route=[[1476,1172],[1473,1148],[1504,1146],[1551,1153],[1590,1194]];
+  const pen=KF(trace,route.map((v,i)=>[i/4,v,lin]));
+  const left=blend(handAt(C,0,1),[1383,1190],open);
+  const right=blend(handAt(C,1,1),pen,open);
+  C.hw=[left,right];man(C,1,1400,LT);
+  if(open>.001){
+    sv();TR(chartX,chartY);SC(open,Math.sqrt(open));TR(-chartX,-chartY);
+    box(1372,1110,256,145,'#ffe1a4',10);
+    for(let x=1436;x<1628;x+=64)line(poly([[x,1118],[x,1247]]),'#d6ac72',3);
+    reef(1500,1224,47,'#514355','#948078');
+    const trail=new Path2D();trail.moveTo(...route[0]);
+    for(let i=1;i<=trace*4;i++)trail.lineTo(...route[i]);trail.lineTo(...pen);
+    b.save();b.setLineDash([8,6]);stk(trail,'#b33b2c',6);b.restore();
+    for(const a of [-1,1])line(poly([[1581,1194-9*a],[1599,1194+9*a]]),'#a83325',5);
+    rs();fist(left,1);fist(right,1);
+  }
+  // The old chorus motif: separate blue sparks leap across the gap.
+  for(let i=0;i<3;i++){
+    const born=19.03+i*.32,age=t-born;
+    if(age<0)continue;
+    const start=i===1?right:linePts[3],dir=i===1?-1:1;
+    const at=u=>[start[0]+dir*(i===1?418:235)*u,
+      lerp(start[1],870+i*48,u)-(i===1?357:226)*Math.sin(PI*u)];
+    const u=age/1.14;
+    if(u>=1){const q=at(1);POOF(...q,55,t,born+1.14);continue}
+    for(let j=4;j>=0;j--){
+      const q=at(cl(u-j*.055));halo(...q,141-j*22,'120,240,255',.72-j*.14);
+    }
+    const [X,Y]=at(u),r=[32,28,24][i]*eo(cl(age/.14));
+    if(r<1)continue;
+    const orb=ell(X,Y,r,r);
+    solid(orb,RG(b,X-r*.28,Y-r*.4,0,r*1.48,[[0,'#ffffff'],[.62,'#eaffff'],[1,'#69ddeb']]));
+    stk(orb,'#2aa8c8',4);
+    for(const a of [-1,1])solid(ell(X+r*(dir*.18+a*.24),Y-r*.05,r*.082,r*.16),'#244364');
+  }
+  rs();
+}
 
