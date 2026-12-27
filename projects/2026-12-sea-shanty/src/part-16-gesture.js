@@ -2,7 +2,7 @@
 function part16(s){
   const ph=(a,z)=>io(P0(s,a,z)),beat=(a,z)=>Math.sin(PI*ph(a,z));
   const rise=ph(150.32,151.77),step=ph(151.78,152.37),bend=ph(152.18,152.92);
-  const tap=beat(152.87,153.33)+beat(153.43,153.91);
+  const tap=ph(152.87,153.06)-ph(153.19,153.39)+ph(153.43,153.62)-ph(153.76,153.94);
   const turn=ph(153.95,155.13),release=ph(153.96,154.61);
   const show=ph(155.1,156.05),glint=beat(155.93,156.6);
   const up=[ph(158.02,159.04),ph(158.31,159.38)],wipe=beat(156.73,157.55);
@@ -47,7 +47,7 @@ function part16(s){
     const shoulder=[151+sx*Math.cos(red.tilt)-sy*Math.sin(red.tilt),1297+sx*Math.sin(red.tilt)+sy*Math.cos(red.tilt)];
     const touch=ph(152.24,152.97)-ph(153.8,154.38);
     // Set the whole palm down from above, with only a small lift between pats.
-    const target=mix(handAt(cap,1,1),[shoulder[0]-17-17*(1-tap),shoulder[1]+59-13*(1-tap)],touch);
+    const target=mix(handAt(cap,1,1),[shoulder[0]-39-16*(1-tap),shoulder[1]+63-23*(1-tap)],touch);
     const grip=[-82+111*show,1133-61*show-47*up[0]-14*beat(155.3,156.04)];
     cap.hw=[null,mix(target,grip,ph(154.48,155.08))];
     if(s>=155.06&&show<.69)bucket16(grip,show,glint);
@@ -80,11 +80,22 @@ function part16(s){
     }
     palm(mate.hw[0],1-release,3.5);
     if(touch>.01){
-      sv();TR(...cap.hw[1]);RO(.42);SC(touch,touch);
-      const hand=new Path2D();hand.moveTo(-11,6);hand.quadraticCurveTo(-19,-12,-6,-19);
-      hand.quadraticCurveTo(0,-22,0,-10);hand.bezierCurveTo(32,-14,34,4,22,10);
-      hand.quadraticCurveTo(0,18,-11,6);solid(hand,'#ffe0be');stk(hand,INK,3);
-      for(const v of [-3,3])stk(polyOpen([[10,v],[25,v+1]]),'#b67455',1.8);rs()
+      // Keep the patting forearm in front of the sailor's sleeve.
+      const [a,h]=KIT(cap.c,cap.v).sh[1],co=Math.cos(cap.tilt),sn=Math.sin(cap.tilt);
+      sv();b.globalAlpha*=touch;
+      limb(b,[x+a*co-h*sn,hip+a*sn+h*co],cap.hw[1].slice(),73,{s:1},10,8.5);
+      rs();
+      // Wrist at the arm endpoint, palm parallel to the shoulder on contact.
+      sv();TR(...cap.hw[1]);RO(-.54-.07*(1-tap));SC(touch,touch);
+      const hand=new Path2D();hand.moveTo(-3,-6);
+      hand.bezierCurveTo(3,-9,9,-17,16,-15);
+      hand.quadraticCurveTo(20,-13,15,-8);
+      hand.bezierCurveTo(27,-8,41,-6,41,0);
+      hand.quadraticCurveTo(41,6,34,7);
+      hand.bezierCurveTo(24,9,11,12,-3,5);
+      hand.closePath();solid(hand,'#ffe0be');stk(hand,INK,3);
+      for(const h of [-2,3])stk(polyOpen([[26,h],[38,h]]),'#b67455',1.5);
+      rs()
     }
     palm(red.hw[1],wipe,3.4);
     if(show>=.69)bucket16(grip,show,glint);
