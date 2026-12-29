@@ -27,7 +27,7 @@ function part11(s,next){
     const p=[];for(let x=-900;x<2200;x+=37)p.push([x,y+17*Math.sin(x*.013+s*3)]);
     solid(poly([...p,[2200,3200],[-900,3200]]),c)
   }
-  sea(1430,'#447f94');
+  sea(1430,'#447f94');next?.farReefs?.();
   sv();TR(310,1400+lift);RO(pitch);SC(1+.045*squeeze,1-.11*squeeze);TR(-310,-1400);
   box(330,180,36,1130,'#6a4230');box(80,290,540,28,'#6a4230');
   const sail=new Path2D();sail.moveTo(100,310);sail.lineTo(600,310);
@@ -35,8 +35,8 @@ function part11(s,next){
   sail.quadraticCurveTo(190,560,100,310);solid(sail,'#f6ead4');stk(sail,INK,6);
   const sw=30*Math.sin(s*2.4)+185*(arc+.45*bounce)*Math.sin((s-104)*7);
   const bucketY=318+Math.sqrt(331**2-(80+sw)**2);
-  cable([[600,318],[680+sw,bucketY-80]]);pail(680+sw,bucketY,.75,1,1,0);
-  box(-98,g-150,36,150,DK);sv();TR(-80,g-170);RO(Math.min(s,150)*4);
+  if(s<150){cable([[600,318],[680+sw,bucketY-80]]);pail(680+sw,bucketY,.75,1,1,0)}
+  box(-98,g-150,36,150,DK);sv();TR(-80,g-170);RO(Math.min(s,150)*4+(next?.wheel??0));
   for(let i=0;i<8;i++){RO(PI/4);box(-6,-125,12,125,WOOD)}
   stk(ell(0,0,94,94),WOOD,20);solid(ell(0,0,22,22),'#ffcc78');rs();
   const hull=poly([[-160,g],[760,g],[690,1650],[-80,1650]]);

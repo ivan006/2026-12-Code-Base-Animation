@@ -152,18 +152,17 @@ The crew spends days hauling water out of the hold. Every bucketful ends up back
 
 | Time | Action | Camera and transition | Continuity check |
 |---|---|---|---|
-| 150–152 s | Already upright, the captain steps closer and bends toward Red Cap. | Continue from the same framing. | Keep the wheel still and both knees pointing toward the sailors. |
-| 152–154 s | He bends down and pats Red Cap’s shoulder twice with an open palm. | Move close enough to see his hand settle. | Dim the foreground current during the pats. |
-| 154–156 s | Red Cap looks up. The captain smiles and brings a repaired bucket out from behind his back. | Follow his hand to the new handle and brass patch. | Keep the captain on the left. |
-| 156–158 s | Light catches the repair. Both sailors grin, Red Cap wipes away tears and his mate leans in. | Move from the glint to their faces. | Keep the bucket in view. |
-| 158–160 s | Red Cap springs up first and his mate follows. The captain lifts the bucket for inspection. | Widen and rise with the group. | All three finish standing inside the blue glow. |
+| 150–151.5 s | The captain approaches and pats Red Cap twice. | Follow his open palm. | Start upright. |
+| 151.5–153 s | Red Cap looks up. The captain smiles and shows him the repaired bucket. | Follow the glint on the brass patch. | One bucket only. |
+| 153–155 s | Both sailors grin and stand up. | Widen to hold all three. | The captain keeps the handle. |
+| 155–157 s | Red Cap takes the handle, grips both sides of the bucket and lifts it to his chest. His mate bursts out laughing. | Hold the handoff and follow the lift. | The captain lets go only after Red Cap takes hold. |
+| 157–160 s | Red Cap holds the bucket proudly at chest height while his friend laughs, clutching his belly. The captain smiles. | Widen as the light fills the sail and DIPLOMACY glows. | Stay in celebration through the last frame. |
 
-## Part 17 - All hands back to work (160-170 s, proposed)
+## Part 17 — All hands back to work (160–170 s)
 
 | Time | Action | Camera and transition | Continuity check |
 |---|---|---|---|
-| 160-162 s | The captain hands Red Cap the repaired bucket. A blue tendril of plasma curls over the rail. | Continue from Part 16, then follow the bucket into the tendril. | All three start standing inside the blue glow. |
-| 162-164 s | Synapses leap off the tendril. Red Cap scoops water and his mate grabs the pump handle. | Track from one job to the next. | The action starts on the last "integration". |
-| 164-167 s | The captain takes the other pump handle. "The hands were heard": their rhythm sends pulses up to him. "The head could see": his eyes light up and he points past the rock. | Push in on the hands, ride a pulse to his face. | Head and hands share one rhythm. |
-| 167-169 s | The captain swings the wheel while the sailors haul the sail. The plasma spreads across deck, mast and sail. | Pull back as the glow climbs. | The wheel is finally attended. |
-| 169-170 s | The whole boat is wrapped in blue and surges forward, clearing the rock. | Wide shot on "sailed on". | Carry the glow and heading into Part 18. |
+| 160–162 s | Red Cap lowers the bucket onto the deck and moves to the sling. His mate grabs the rope as the captain turns to his chart. | Move in from the glowing ship. | Begin with the bucket at chest height. |
+| 162–164 s | His mate makes five alternating pulls. Red Cap rises and opens a spyglass. | Follow him up the mast. | Each pull lifts the sling. |
+| 164–167 s | A circular spyglass view reveals a gap between two reefs. Red Cap signals down. The captain looks up and traces the opening on his chart. | Follow a blue pulse down the rope to the chart. | Match the reefs to the chart. |
+| 167–170 s | The captain takes the wheel, turns onto the new heading and gets a thumbs-up from the lookout. | Widen as the bow enters the channel. | Keep the crew connected through the glow. |

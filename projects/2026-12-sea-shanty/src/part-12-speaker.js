@@ -6,7 +6,7 @@ function part12(s,next){
     [116.65,[565,1175,2.16]],[117.94,[610,1190,2.75]],[120,[615,1177,4.1]]]);
   const shake=ph(110.24,111.9)*(1-ph(112,112.28))*Math.sin(s*28);
   cam[0]+=shake*9;
-  part11(s,{cam,crew:next?.crew,pose:next?.pose,hideGull:s>=117.85,kick:1-ph(114.9,115.55),prop:.32*ph(114,114.85),
+  part11(s,{cam,wheel:next?.wheel,farReefs:next?.farReefs,crew:next?.crew,pose:next?.pose,hideGull:s>=117.85,kick:1-ph(114.9,115.55),prop:.32*ph(114,114.85),
     // Keep Part 11's contact points. Only the heads and bracing arm rise.
     react(P,i){
       const follow=ph(112,113.52),lift=ph(114+i*.37,114.8+i*.37);
