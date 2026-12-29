@@ -7,7 +7,7 @@ const { Script } = require('node:vm');
 const root = path.dirname(__dirname);
 const src = __dirname;
 const duration = JSON.parse(fs.readFileSync(path.join(src, 'film.json'), 'utf8')).duration;
-const base = ['shared.js', 'synapse.js', 'part-2-6-timeline.js', 'part-3-6-crew.js',
+const base = ['shared.js', 'synapse.js', 'part-1-harbour.js', 'part-2-6-timeline.js', 'part-3-6-crew.js',
   'part-4-dream.js', 'part-5-6-trouble.js'];
 const parts = new Map();
 for (const file of fs.readdirSync(src)) {
@@ -46,7 +46,8 @@ const loader = [
   'for (const file of ' + JSON.stringify(files, null, 2) + ') {',
   '  document.write(\'<script src="/film/src/\' + file + \'"></script>\');',
   '}',
-  'SCN.push({a:10,z:' + duration + ',draw(s){',
+  'SCN.push({a:0,z:' + duration + ',draw(s){',
+  '  if (s < 10) return part1(s);',
   ...routes,
   '  return drawEarlyVoyage(s);',
   '}});', ''

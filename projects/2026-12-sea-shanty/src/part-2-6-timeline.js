@@ -1,5 +1,5 @@
 // ===== SHARED | Timeline, ship motion and camera =====
-function drawEarlyVoyage(songTime){
+function drawEarlyVoyage(songTime,intro){
   const t=songTime-10; // elapsed time for the existing dock choreography
   const crest=io(P0(t,46.3,47.52))*(1-io(P0(t,47.52,48.56)));
   const g=1400,dg=g,k=1,by=-206*crest+(8+15*io(P0(t,15,17)))*Math.sin(t*2.1);
@@ -18,6 +18,7 @@ function drawEarlyVoyage(songTime){
     {x:lerp(follow,1225+dx,widen),y:lerp(1110-110*Math.sin(PI*jump),975,widen),
      z:lerp(1.19,.825,widen)};
 
+  if(intro)Object.assign(cam,intro.cam);
   const wind=phase(14.55,15.8)-.38*phase(26,28)+.54*phase(28.55,29.35)+.85*(phase(44.25,44.97)-phase(47.6,48.91));
   if(t>=10){
     // ===== SHARED | Camera keys for Parts 3-6 use local t =====
@@ -37,19 +38,20 @@ function drawEarlyVoyage(songTime){
   SET.cput('c1',180+14*t,330,1.1);
   if(dark>0){SET.cput('c2',1950-970*dark,300,2);SET.cput('c2',-350+450*dark,480,1.6)}rs();
   if(t>30.8)passingDays(t,night);
-  const wave=(y0,amp,sp,c1,c2)=>{const p=[];for(let x=-1000;x<=16000;x+=40)p.push([x,y0-206*crest*Math.exp(-(((x-dx-1220)/960)**2))+amp*Math.sin(x*.016+t*sp)]);
-    p.push([16000,3200],[-1000,3200]);solid(poly(p),LG(b,0,y0,0,y0+600,[[0,c1],[1,c2]]))};
+  const wave=(y0,amp,sp,c1,c2)=>{const p=[];for(let x=intro?-4000:-1000;x<=16000;x+=40)p.push([x,y0-206*crest*Math.exp(-(((x-dx-1220)/960)**2))+amp*Math.sin(x*.016+t*sp)]);
+    p.push([16000,3200],[intro?-4000:-1000,3200]);solid(poly(p),LG(b,0,y0,0,y0+600,[[0,c1],[1,c2]]))};
   sv();VIEW(cam.x,cam.y,cam.z);
   // Distant headlands, then the water and its moving reflections.
   for(let j=0;j<2;j++){
-    const pts=[[-1600,1400]];
-    for(let x=-1600;x<=16000;x+=40)pts.push([x,1160+j*60+53*Math.sin(x*.006+j*2)+23*Math.cos(x*.014+j)]);
+    const pts=[[intro?-4000:-1600,1400]];
+    for(let x=intro?-4000:-1600;x<=16000;x+=40)pts.push([x,1160+j*60+53*Math.sin(x*.006+j*2)+23*Math.cos(x*.014+j)]);
     pts.push([16000,1400]);solid(poly(pts),j?'#659696':'#90afa9');
   }
   wave(1260,10,1.6,'#4f9aa8','#1d4a68');
   for(let i=0;i<64;i++){const x=-1100+hash(i+400)*4200+18*Math.sin(t+i),y=1280+hash(i+800)*420;
     line(poly([[x,y],[x+20+hash(i)*80,y]]),'#a7dedb88',4)}
 
+  if(intro)intro.harbour();
   for(let i=0;i<4;i++){const up=P0(t,1.4+i*.15,4);gull(160+i*230+120*t*(i%2?1:-.4),620+i*70-260*up+20*Math.sin(t*3+i),1+.2*(i%2),Math.sin(t*9+i*2))}
   // ===== SHARED | Ship, sail and hull lettering =====
   // ship
@@ -112,7 +114,7 @@ function drawEarlyVoyage(songTime){
   const plank=phase(2.83,3.57);
   if(plank<1)box(551+dx+157*plank,g-8+by,190*(1-plank),17,'#ca8d55',4);
   if(t<10){
-  const d=1260*(1-(1-Math.min(t/2.93,1))**1.32);
+  const d=intro?intro.travel:1260*(1-(1-Math.min(t/2.93,1))**1.32);
   const x=-215+d+dx,deck=g+by*phase(1.58,1.97),stop=phase(2.63,3.03);
   const A=goer({c:'sailor',x,g:deck,k,d,S:90,am:1-stop});
   A.tilt=.28*(1-stop);A.hands=[ARM([30,20]),ARM([32,18])];
@@ -177,6 +179,7 @@ function drawEarlyVoyage(songTime){
       b.save();b.globalAlpha=wind*(1-u);line(poly([[x,y],[x-88*wind,y+7]]),'#b4e2e5',4+6*hash(i));b.restore()
     }
   }
+  if(intro)intro.near();
   rs();
   vg(.28+.15*dark,'#1a1c40');
   if(night>0||dusk>0){

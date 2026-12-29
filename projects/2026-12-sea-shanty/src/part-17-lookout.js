@@ -2,28 +2,47 @@
 function part17(s){
   const ph=(a,z)=>io(P0(s,a,z)),pulse=(a,z)=>Math.sin(PI*ph(a,z));
   const mix=(a,b,t)=>a.map((v,i)=>lerp(v,b[i],t));
-  const cam=KF(s,[[160,[300,917,.855]],[160.87,[217,1121,1.48]],
-    [161.68,[247,1218,1.39]],[162.58,[293,1091,1.63]],[163.77,[245,1134,1.46]],
-    [164.32,[89,1032,1.35]],[165.18,[-98,933,2.43]],[166.49,[-96,927,2.66]],
-    [167.32,[-28,963,2.07]],[168.34,[138,1033,1.35]],[169,[163,1024,1.39]],[170,[283,991,.94]]]);
-  const beats=[160.23,161.58,162.73,163.88,165.03,166.18,168.79];
-  const together=ph(161.21,162.03),pause=ph(166.98,167.45)-ph(168.54,168.91);
+  const cam=KF(s,[[160,[300,917,.855]],[160.56,[226,1106,1.23]],
+    [161.31,[248,1619,1.26]],[161.64,[249,1628,1.28]],[162.42,[241,1266,.98]],
+    [163.62,[225,1323,.95]],[164.38,[144,1165,1.12]],[165.18,[-98,933,2.43]],
+    [166.49,[-96,927,2.66]],[167.32,[-28,963,2.07]],[168.34,[138,1033,1.35]],
+    [169,[174,1175,1.13]],[170,[270,1230,.91]]]);
+  const beats=[160.56,162.64,164.39,168.27];
+  const rig=ph(160.06,160.52),together=ph(160.36,161.04);
   const blush=ph(164.18,165.16),scratch=ph(164.69,165.36)-ph(166.12,166.81);
   const thumbs=ph(166.64,167.38)-ph(168.87,169.57);
-  let dip=0,toss=0,load=0,sweep=0,drained=0,flash=0;
+  let dip=0,toss=0,load=0,drained=0,flash=0,tug=0;
   for(const a of beats){
-    dip+=ph(a,a+.38)-ph(a+.46,a+.78);
-    toss+=ph(a+.49,a+.8)-ph(a+.86,a+1.13);
-    load+=ph(a+.32,a+.49)-ph(a+.71,a+.84);
-    sweep+=ph(a-.17,a+.27)-ph(a+.42,a+.85);
-    drained+=ph(a+.69,a+1.05);
-    flash+=pulse(a+.55,a+1.1)
+    const slow=a===160.56?.27:0;
+    dip+=ph(a,a+.50+slow)-ph(a+.68+slow,a+1.15+slow);
+    toss+=ph(a+1.13+slow,a+1.36+slow)-ph(a+1.46+slow,a+1.68+slow);
+    load+=ph(a+.47+slow,a+.65+slow)-ph(a+1.33+slow,a+1.5+slow);
+    drained+=ph(a+.66+slow,a+1.1+slow);
+    flash+=pulse(a+.74+slow,a+1.49+slow);
+    tug+=pulse(a+.62+slow,a+.94+slow)+pulse(a+.94+slow,a+1.2+slow)
   }
-  const level=ph(160.04,160.65)*Math.max(0,1-drained/7);
+  const level=1618+57*drained,reach=ph(160.08,160.54);
+  const center=[156+102*reach+17*toss,1078+23*reach+(level-1104)*dip+12*toss];
+  const angle=1.26*toss+1.35*dip;
+  const at=(x,y)=>[center[0]+x*Math.cos(angle)-y*Math.sin(angle),center[1]+x*Math.sin(angle)+y*Math.cos(angle)];
+  const hook=at(0,-103);
   part12(s,{cam,crew,perform(){},after(){
-    guides16(s,ph);
-    for(const a of beats)pour17(s-a-.7);
+    guides16(s,ph);hold17(rig,()=>{
+    const helper=stand({c:'fisher',v:'34',x:489,g:1880,k:1,t:s});
+    helper.face=flash>.4?'talk':'smile';helper.tilt=-.09-.14*dip;
+    helper.hands=[ARM([-36-38*dip,17]),ARM([31+47*flash,19])];man(helper,1,1880,LT);
+    });
+    if(center[1]>=1260){
+      drawPail(true)
+    }
+    if(rig)water17(s,rig,level,dip);
+    for(const a of beats)pour17(s-a-1.31-(a===160.56?.27:0));
   }});
+  function drawPail(below=false){
+    if(rig&&(!below||hook[1]>1290)){sv();b.globalAlpha*=rig;cable([[258,below?1290:727],hook]);rs()}
+    sv();TR(...center);RO(angle);bucket16([0,-103],1,0);
+    if(load>.01)solid(ell(0,-48,49*load,8),'#7ceaff');rs()
+  }
   function actor(c,x,y){
     const P=stand({c,v:'34',x,g:y+149,k:1,t:s});
     P.hip=[x,y];P.noL0=P.noL1=true;P.hands=[ARM([-26,20]),ARM([26,20])];
@@ -42,48 +61,39 @@ function part17(s){
     wake16(s,ph);
     sv();b.globalAlpha*=.14*(1-ph(160,160.74));plasma15(s,ph,false,151,157);rs();
     const relax=ph(160,160.42),grin=pulse(167.47,168.74);
-    const red=actor('red_cap_sailor',151,1151+107*dip-7*toss+7*grin);
-    red.head=[15,0];red.tilt=.003+.12*dip+.16*toss-.14*grin;
-    red.ht=-.06+.17*dip-.19*toss-.07*grin;red.els=[1,-1];
-    const center=[156+13*dip+41*toss,1078+119*dip+17*toss+9*grin];
-    const angle=.98*dip+1.31*toss;
-    const at=(x,y)=>[center[0]+x*Math.cos(angle)-y*Math.sin(angle),center[1]+x*Math.sin(angle)+y*Math.cos(angle)];
-    red.hw=[at(-51,0),at(51,0)];
+    const red=actor('red_cap_sailor',151,1151+23*dip-7*toss+7*grin);
+    red.head=[15,0];red.tilt=.003+.17*reach+.08*toss-.14*grin;
+    red.ht=-.06+.23*dip-.19*toss-.07*grin;red.els=[1,-1];
+    const free=ph(160.23,160.56);
+    red.hw=[mix(at(-51,0),[134,1102],free),mix(at(51,0),[258,1081],free)];
+    red.hw[1]=mix(red.hw[1],[hook[0]-19,hook[1]+35],toss);
     const laugh=.5+.5*Math.sin((s-156)*12);
-    const mate=actor('sailor',407,1138+13*laugh*(1-relax)+34*sweep*together+9*grin);
-    mate.tilt=lerp(.105-.14*laugh,-.13-.16*sweep+.1*pause,relax);
-    mate.ht=lerp(.10-.19*laugh,.16+.09*sweep-.26*grin,relax);
+    const mate=actor('sailor',407,1138+13*laugh*(1-relax)+38*tug+9*grin);
+    mate.tilt=lerp(.105-.14*laugh,-.11+.14*tug,relax);
+    mate.ht=lerp(.1-.19*laugh,.18+.14*tug-.26*grin,relax);
     if(s<160.41||grin>.25)mate.face=laugh16(mate.c,1,laugh);
-    const blade=[399-144*sweep,1265],high=[405-47*sweep,974+28*sweep];
-    const grip=t=>mix(high,blade,t);
-    mate.hands[1]=ARM([39+48-17*laugh,20]);
-    mate.hw=[mix([392,1080+15*laugh],grip(.42),together),mix(handAt(mate,1,1),grip(.18),together)];
-    captain();draw(mate,1287,.26*sweep*together);
-    if(together){
-      sv();b.globalAlpha*=together;
-      const shaft=polyOpen([high,blade]);stk(shaft,INK,15);stk(shaft,'#dd9955',9);
-      const [x,y]=blade;box(x-56,y-8,112,27,INK,6);box(x-53,y-5,106,14,'#74d3c2',4);
-      mate.hw.forEach(p=>palm(p));rs()
-    }
-    draw(red,1300,.72*dip);
-    sv();TR(...center);RO(angle);bucket16([0,-103],1,0);
-    if(load>.01)solid(ell(0,-48,49*load,8),'#7ceaff');rs();
-    red.hw.forEach((p,i)=>palm(p,angle+(i?PI:0)));
-    if(level>.001){
-      const wave=Array.from({length:73},(_,i)=>{
-        const x=12+9*i;
-        return [x,1287-level*(82+6*Math.sin(i*.58+s*8)+24*sweep*together*Math.exp(-(((x-blade[0]+36)/51)**2)))]
-      });
-      sv();b.globalAlpha*=Math.min(1,level*8);
-      solid(poly([...wave,[660,1297],[12,1297]]),'#329ed3b0');
-      stk(polyOpen(wave),'#b4f8ff',5);
-      for(let i=0;i<11;i++){
-        const x=35+54*i+12*Math.sin(s*4+i);
-        stk(polyOpen([[x,1288-level*(17+i%3*13)],[x+26,1288-level*(20+i%3*13)]]),'#ddffffaa',3)
+    mate.hw=[mix([392,1080+15*laugh],[375,970+115*tug],together),
+      mix([502,1098],[375,1083-88*tug],together)];
+    mate.els=[1,-1];
+    captain();
+    if(rig){sv();b.globalAlpha*=rig;cable([[258,727],[375,727],[375,1240]]);rs()}
+    draw(mate,1287,.26*tug);draw(red,1300,.19*dip);
+    if(rig){
+      sv();b.globalAlpha*=rig;
+      box(197,1284,126,23,'#1c1629',5);
+      box(241,694,154,18,'#875131',5);
+      cable([[375,947],[375,1240]]);
+      for(const x of [258,375]){
+        solid(ell(x,727,24,24),INK);solid(ell(x,727,17,17),'#ffc16d');solid(ell(x,727,6,6),INK)
       }
+      for(let i=0;i<12;i++)solid(ell(375,764+i*38+((1900-center[1])%38),4,6),'#9e643f');
+      if(flash)halo(318,725,126,'50,218,255',.85*flash);
       rs()
     }
-    if(flash)halo(236,1255,150,'50,218,255',.68*flash)
+    if(center[1]<1260)drawPail();
+    else cable([[258,727],[258,Math.min(1290,hook[1])]]);
+    if(together>.1)mate.hw.forEach(h=>palm(h,1.24));
+    if(free<1)palm(red.hw[0]);palm(red.hw[1],.98)
   }
   function captain(){
     const dipHead=pulse(164.46,166.93),rub=scratch*Math.sin(18*s);
@@ -113,40 +123,3 @@ function part17(s){
   }
 }
 
-function shy17(c,blush,down,approval){
-  const key=c+'_34_shy17',canvas=IM[key]??(IM[key]=document.createElement('canvas'));
-  if(!BOX[key]){canvas.width=560;canvas.height=480;BOX[key]=[310,347,140,120]}
-  const q=canvas.getContext('2d');q.setTransform(4,0,0,4,0,0);q.clearRect(0,0,140,120);
-  q.translate(82,47+5*down);q.lineCap='round';q.lineWidth=4;q.strokeStyle=INK;
-  function curve(x,y,a,h,X,Y){q.beginPath();q.moveTo(x,y);q.quadraticCurveTo(a,h,X,Y);q.stroke()}
-  function oval(x,y,w,h,color){q.fillStyle=color;q.beginPath();q.ellipse(x,y,w,h,0,0,2*PI);q.fill()}
-  for(const d of [-1,1]){
-    const x=23*d;
-    if(blush)oval(x*1.27,15,15*blush,8*blush,'#ef807a99');
-    curve(x-10,-19-5*d*down,x,-23,x+10,-19+5*d*down);
-    if(approval>.6)curve(x-9,4,x,-9,x+9,4);
-    else{oval(x+5,3+5*down,6,8,INK);oval(x+3,1+5*down,2,2,'white')}
-  }
-  if(approval>.6){oval(0,29,15,10,INK);oval(0,33,8,4,'#e78487')}
-  else curve(-14,25,0,35-5*down,14,25-6*blush)
-  return 'shy17'
-}
-
-// A ribbon breaks into droplets as it clears the near rail.
-function pour17(t){
-  if(t<0||t>1.08)return;
-  const at=u=>[245+234*u,1080-350*u+893*u*u];
-  const pts=[];
-  for(let i=0;i<=24;i++){
-    const u=(t-i*.011)/.9;if(u>=0&&u<=.95)pts.push(at(u))
-  }
-  if(pts.length>1){
-    stk(polyOpen(pts),'#238fcf',36);stk(polyOpen(pts),'#70ddfc',26);stk(polyOpen(pts),'#edffff',6)
-  }
-  for(let i=0;i<24;i++){
-    const u=(t-i*.009)/.9;if(u<0||u>1)continue;
-    const [x,y]=at(u),r=3+i%6;
-    solid(ell(x+u*47*Math.sin(i*11),y+u*67*Math.cos(i*3),r,r*1.4),'#bbfaff')
-  }
-  splash(476,1587,P0(t,.79,1.08))
-}

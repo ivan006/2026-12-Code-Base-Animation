@@ -1,8 +1,17 @@
 # Sea Shanty
 
-## Part 2 — Dock departure
+All 19 parts use the audio.mp3 timeline. Animate at 15 fps and export at 30 fps with each frame displayed twice.
 
-The ten-second vertical clip begins at song time 0:10. All times below use the audio.mp3 timeline in this folder. Select Part 2 for the dock, Part 3 for the passage Part 4 for the dream or Part 5 for the return to work. Animate at 15 fps. Export at 30 fps by displaying each frame twice.
+## Part 1 — Morning at the harbour (0–10 s)
+
+| Time | Action | Camera and transition | Continuity check |
+|---|---|---|---|
+| 0–2 s | Bubbles drift upward as the water slides off the lens, revealing the lighthouse. | Continue the splash from Part 19. | The lens is completely covered at the replay point. |
+| 2–4 s | Fishing boats bob beneath gulls in front of the warehouses. | Glide past the mooring posts. | The last drops slide away. |
+| 4–7 s | Dockworkers move cargo as the rat scurries along the jetty. | Pass the foreground ropes and barrels. | Follow the same loader into Part 2. |
+| 7–10 s | Reveal DIPLOMACY in full, then settle on the jetty. | Match the opening camera and barrel rotation of Part 2. | Continue directly into the first sung line. |
+
+## Part 2 — Dock departure
 
 | Time | Action | Camera and transition | Continuity check |
 |---|---|---|---|
@@ -158,11 +167,32 @@ The crew spends days hauling water out of the hold. Every bucketful ends up back
 | 155–157 s | Red Cap takes the handle, grips both sides of the bucket and lifts it to his chest. His mate bursts out laughing. | Hold the handoff and follow the lift. | The captain lets go only after Red Cap takes hold. |
 | 157–160 s | Red Cap holds the bucket proudly at chest height while his friend laughs, clutching his belly. The captain smiles. | Widen as the light fills the sail and DIPLOMACY glows. | Stay in celebration through the last frame. |
 
-## Part 17 — All hands back to work (160–170 s)
+## Part 17 — The hands were heard (160–170 s)
 
 | Time | Action | Camera and transition | Continuity check |
 |---|---|---|---|
-| 160–162 s | Red Cap lowers the bucket onto the deck and moves to the sling. His mate grabs the rope as the captain turns to his chart. | Move in from the glowing ship. | Begin with the bucket at chest height. |
-| 162–164 s | His mate makes five alternating pulls. Red Cap rises and opens a spyglass. | Follow him up the mast. | Each pull lifts the sling. |
-| 164–167 s | A circular spyglass view reveals a gap between two reefs. Red Cap signals down. The captain looks up and traces the opening on his chart. | Follow a blue pulse down the rope to the chart. | Match the reefs to the chart. |
-| 167–170 s | The captain takes the wheel, turns onto the new heading and gets a thumbs-up from the lookout. | Widen as the bow enters the channel. | Keep the crew connected through the glow. |
+| 160–162 s | Red Cap hooks the repaired bucket to the hoist. His mate lowers it through the hatch into the flooded hold. | Follow it through the cutaway to the lantern and the deckhand below. | Start with the bucket at chest height. The upper deck stays dry. |
+| 162–164 s | His mate hauls on the line. Red Cap tips each full bucket overboard. | Widen to show the working hoist and falling water level together. | The bottom stays shut. Each load removes water from below deck. |
+| 164–167 s | The captain sees the difference, blushes, looks down and scratches his head. | Push in on the sheepish smile. | Keep the hoist working during the reaction. |
+| 167–169 s | The captain gives the sailors a thumbs-up. They grin back. | Ease out to include both sailors. | Hold the exchange long enough to read. |
+| 169–170 s | They tip another load into the sea. | End wide on the nearly drained hold. | Keep the blue glow pulsing with the work. |
+
+## Part 18 — One last bucketful (170–180 s)
+
+| Time | Action | Camera and transition | Continuity check |
+|---|---|---|---|
+| 170–172 s | The sailors make room as the soaked deckhand climbs out of the hold. The bucket comes to rest beside the hatch. | Follow him up the ladder from the cutaway. | Keep the final splash and the low water level from Part 17. |
+| 172–174 s | He drips in silence, glances at his crewmates and lifts off his straw hat. | Push in on his deadpan stare. | Leave a pause before the squeeze. |
+| 174–176 s | He twists the hat. A torrent goes over the rail and the rat tumbles into the repaired bucket. | Widen to show the stream and the landing. | The rat peeks over the rim. |
+| 176–178 s | He puts his buckled hat back on. The captain laughs first, then the sailors join in. | Widen for the group reaction. | The deckhand keeps a straight face. |
+| 178–180 s | He finally breaks into laughter too. | Pull back to the illuminated ship. | End with the rat in the bucket and the hat still crooked. |
+
+## Part 19 — One for the audience (180–190 s)
+
+| Time | Action | Camera and transition | Continuity check |
+|---|---|---|---|
+| 180–182 s | Black Cap spots the water in the bucket and grins. | Move from the laughing crew to the bucket and his face. | Keep the rat peeking out and the straw hat crooked. |
+| 182–184 s | He picks up the bucket. The rat leaps clear and scurries toward Red Cap. | Follow the escape, then return to Black Cap. | The rat clears the bucket before the windup. |
+| 184–186 s | Black Cap looks straight at us, winks and flings the water at the lens. | Follow the rising crest until it fills the frame. | Keep both hands on the bucket. |
+| 186–188 s | The splash floods the lens. Bubbles and shafts of light fill the frame. | Hide the ship completely. | Keep the water on the lens. |
+| 188–190 s | Bubbles continue rising through the blue. | Carry the same motion across the replay boundary. | Drain only in Part 1. |
