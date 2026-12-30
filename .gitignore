@@ -4,3 +4,6 @@ projects/2026-12-sea-shanty/full.mp4
 projects/2026-12-sea-shanty/check.jpg
 projects/2026-12-sea-shanty/test-10s-720p.mp4
 *.mp4
+/game/node_modules
+/game/dist/assets
+/game/dist

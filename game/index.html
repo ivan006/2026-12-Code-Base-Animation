@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Beacon Run • Gull Island</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#158fad;color:white;font: bold 16px "Segoe UI",sans-serif;user-select:none}canvas{width:100vw;height:100vh;display:block;outline:none}
+header,footer,#action,#win{position:absolute;display:flex;align-items:center;gap:14px;background:#102d40ed;border:2px solid #ffffff38;box-shadow:0 5px 0 #10253645;border-radius:18px;padding:14px 20px}
+header{left:3vw;top:4vh}small{display:block;color:#79ede2;letter-spacing:2px;font-size:11px}h1{font:italic 900 26px Arial;margin:2px 0 0;letter-spacing:-1px}b{color:#ffdb61}#meter{border-left:1px solid #ffffff47;padding-left:16px}#cells{display:flex;gap:5px;margin-top:6px}i{width:32px;height:9px;border-radius:3px;background:#547080}i.on{background:#ffda55}
+footer,#action,#win{left:50%;transform:translateX(-50%);white-space:nowrap}footer{bottom:4vh;font-size:14px;gap:18px}kbd{background:#fff7dd;color:#163446;border-radius:5px;padding:3px 7px;font:bold 13px Arial;box-shadow:0 2px #b2c5bf}#action{bottom:15vh;background:#fff2bd;color:#17394a;padding:9px 16px}#win{top:36%;display:none;text-align:center;padding:28px 40px}#win h1{font-size:38px;color:#ffda55;margin-bottom:15px}#zone{position:absolute;right:3vw;top:5vh;text-shadow:0 2px 4px #12425b;letter-spacing:2px;font-size:14px}
+@media(max-width:720px){footer{gap:7px;font-size:11px;padding:10px}#zone{display:none}header{scale:.8;transform-origin:top left}}
+</style></head><body><canvas id="game"></canvas>
+<header><div><small>GULL ISLAND</small><h1>BEACON <b>RUN</b></h1></div><div id="meter">Power the beacon · <b id="count">0/3</b><div id="cells"><i></i><i></i><i></i></div></div></header>
+<div id="zone">01 &nbsp; / &nbsp; SUNREACH COVE</div><div id="action"></div>
+<footer><span><kbd>WASD</kbd> Move</span><span><kbd>Space</kbd> Jump</span><span><kbd>E</kbd> Interact</span><span><kbd>R</kbd> Restart</span></footer>
+<div id="win"><small>MISSION COMPLETE</small><h1>Beacon online!</h1>Press R to play again</div>
+<script type="module" src="/main.ts"></script></body></html>
