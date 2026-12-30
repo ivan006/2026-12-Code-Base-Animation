@@ -2,16 +2,9 @@ import { Vector3 as V } from '@babylonjs/core/Maths/math.vector'
 import { FreeCamera } from '@babylonjs/core/Cameras/freeCamera'
 import { engine, scene } from './render'
 import { ground } from './terrain'
-export const follow = {
-  verticalFov: 0.76,
-  height: 10.5,
-  distance: 15.5,
-  targetHeight: 0.6,
-  lookAhead: 2.55,
-  tracking: 0.82,
-}
+import { follow } from './framing'
 const cam = new FreeCamera('follow', new V(0, 12, -15), scene)
-cam.fov = follow.verticalFov
+cam.fov = .76
 const focus = new V(0, 0, -3)
 export function updateCamera(p: V, overview: boolean) {
   focus.y += (ground(p.x, p.z) - focus.y) * 0.12
@@ -26,3 +19,4 @@ export function updateCamera(p: V, overview: boolean) {
     cam.setTarget(new V(focus.x, follow.targetHeight + focus.y, focus.z + follow.lookAhead))
   }
 }
+

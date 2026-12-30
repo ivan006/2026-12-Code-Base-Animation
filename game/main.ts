@@ -1,7 +1,8 @@
 import { engine, scene } from './src/render'
 import { buildLandscape } from './src/landscape'
 import { buildScenery } from './src/scenery'
-import { player } from './src/runner'
+import { follow } from './src/framing'
+import { player, scaleRunner } from './src/runner'
 import { base, updatePrompt } from './src/mission'
 import { overview } from './src/controls'
 import { simulate } from './src/movement'
@@ -12,6 +13,7 @@ const blockers = [...buildScenery(), base.position]
 const tick = (dt: number) => simulate(dt, blockers)
 let acc = 0
 engine.runRenderLoop(() => {
+  scaleRunner(follow.scale)
   acc += Math.min(0.1, engine.getDeltaTime() / 1000)
   while (acc >= 1 / 60) {
     tick(1 / 60)
@@ -22,3 +24,4 @@ engine.runRenderLoop(() => {
   scene.render()
 })
 window.onresize = () => engine.resize()
+

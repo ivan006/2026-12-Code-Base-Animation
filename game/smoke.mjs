@@ -25,7 +25,12 @@ try {
   await p.goto(s.resolvedUrls.local[0])
   await p.waitForFunction(() => window.tick !== undefined)
   await p.waitForTimeout(900)
-  await p.screenshot({ path: 'preview.png' })
+  await p.keyboard.press('c')
+  await p.waitForTimeout(650)
+  await p.screenshot({path:'original.png'})
+  await p.keyboard.press('c')
+  await p.waitForTimeout(650)
+  await p.screenshot({path:'preview.png'})
   await p.keyboard.press('m')
   await p.waitForTimeout(500)
   await p.screenshot({ path: 'overview.png' })
@@ -67,3 +72,4 @@ try {
   await b.close()
   await s.close()
 }
+

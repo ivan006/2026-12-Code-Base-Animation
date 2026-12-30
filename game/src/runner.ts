@@ -95,3 +95,8 @@ export function animateRunner(time: number, moving: boolean, carrying: boolean) 
   })
 }
 export { player, body }
+
+export function scaleRunner(scale:number){
+  player.scaling.setAll(scale)
+  shadow.scaling.set(1.48*scale,.022,scale)
+}

@@ -59,7 +59,7 @@ function interact() {
   } else held = near() || null
 }
 export function updateMission(time: number) {
-  if (held) held.position.set(p.x, p.y + 2.5, p.z)
+  if (held) held.position.set(p.x, p.y + 2.5 * player.scaling.y, p.z)
   light.position.y = 2.82 + 0.09 * Math.sin(time * 3)
 }
 export function updatePrompt() {
@@ -76,3 +76,4 @@ export function updatePrompt() {
 }
 
 export { interact, held, score, base }
+
