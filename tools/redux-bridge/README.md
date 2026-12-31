@@ -1,6 +1,6 @@
 # Redux bridge
 
-Local PCSX-Redux diagnostics using its HTTP server and a Lua handler. Node 22, no npm install. Run commands here.
+Local PCSX-Redux diagnostics using its HTTP server and a Lua handler. Node 22. Run `npm.cmd ci` for image analysis and tests. The launcher and CPU trace need no packages. Run commands here.
 
 ## Windows setup
 
@@ -31,3 +31,16 @@ node redux.mjs resume
 Step and press accept 1–600 VSyncs and leave Redux paused. A VSync can repeat a game frame. Use `node redux.mjs stop` to cancel a pending action and release the button. Run only one experiment at a time.
 
 Keep local settings, captures, emulator binaries, BIOS, game images and saves out of Git.
+
+
+## Passive diagnostics first
+
+Run `node trace.mjs 120` while Redux is running. The Lua probe records up to 600 consecutive VSync samples with no screenshots, controller changes or pauses. The JSON in sessions/ includes PC, 34 register values, guest FPS when supported and last-frame GPU write statistics when available. The bridge does not enable GPU logging. Missing stats are null. Sampling at VSync can repeatedly catch the same interrupt routine. Neither a repeated PC nor zero guest FPS proves a hang.
+
+Optionally append up to eight decimal or hex RAM byte offsets in the first 2 MiB. Values are sampled read-only. Use one trace at a time.
+
+## Optional visual sessions
+
+With Redux paused, run `node observer.mjs 5 NONE:10 RIGHT:30 NONE:10`. This advances gameplay and presses Right. Each phase is divided into intervals of up to five VSyncs. The result stays paused. Open the printed folder's index.html or run `node observer.mjs report sessions/NAME` to reanalyse saved PNGs and session.json. Patch estimates measure screen movement within ±16 pixels per interval. They cannot isolate player movement.
+
+Run `npm.cmd test` offline.

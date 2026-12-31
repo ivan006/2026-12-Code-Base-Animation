@@ -6,3 +6,4 @@
 /*.iso
 /*.exe
 /screen-*.png
+/node_modules/
