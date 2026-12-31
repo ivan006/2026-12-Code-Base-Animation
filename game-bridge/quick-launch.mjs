@@ -33,13 +33,18 @@ export async function restoreSlotOne(request = api, sleep = wait) {
       last = error.cause?.code || error.message
     }
     if (ready) {
-      // Stop the clock before restoring, then guard against auto-resume.
+      // Start the one-second interval from a known state.
       await ensurePaused(request, sleep)
       // Never retry a load after an ambiguous response.
       const result = await request('state/load?slot=1')
       if (!/load successful/i.test(result)) throw Error('Load not confirmed: ' + result)
-      await ensurePaused(request, sleep)
-      console.log('Slot 1 restored and paused.')
+      try {
+        await request('execution-flow?function=resume', '')
+        await sleep(1000)
+      } finally {
+        await ensurePaused(request, sleep)
+      }
+      console.log('Slot 1 restored, ran for one second and paused.')
       return
     }
     await sleep(750)
