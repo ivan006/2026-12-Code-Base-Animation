@@ -2,6 +2,16 @@
 
 Local PCSX-Redux diagnostics using its HTTP server and a Lua handler. Node 22. Run `npm.cmd ci` for image analysis and tests. The launcher and CPU trace need no packages. Run commands here.
 
+## Launch modes
+
+From the repo’s `game` folder, use one launcher at a time. Close Redux between runs. All use the same interpreter, BIOS and disc without test mode.
+
+- `Start-Redux-Normal.cmd` turns HTTP off and skips the Lua probe.
+- `Start-Redux-HTTP.cmd` turns HTTP on and skips the Lua probe.
+- `Start-Redux.cmd` turns HTTP on and loads the full Lua bridge.
+
+Redux saves the web-server setting. Use HTTP only on a trusted network. Append `--check` to verify paths and flags without launching.
+
 ## Windows setup
 
 1. Copy `local.example.json` to `local.json`. Set absolute paths to your emulator, BIOS and disc. Forward slashes work.
@@ -48,3 +58,4 @@ Run `npm.cmd test` offline.
 ## Local files
 
 Run commands from the repository’s `game-bridge` folder. Offline test fixtures go to `temp/`. Screenshots, traces and observation reports go to `sessions/`. Both folders are ignored by Git. Keep any sessions you want to analyse later. The launcher still deploys its Lua runtime copy next to the external emulator.
+

@@ -2,7 +2,9 @@
 
 ## Overview
 
-Beacon Run lives in `%USERPROFILE%\Documents\Github\2026-12-Code-Base-Animation\game`. Deliver three power cells to Gull Island’s beacon. Combat, AI and construction are future ideas.
+The user calls this project a **Team Buddies browser clone**. The goal is a browser-based squad action and strategy game with crate stacking, construction, team control and combat. Use original code and assets.
+
+The project lives in `%USERPROFILE%\Documents\Github\2026-12-Code-Base-Animation\game`. “Beacon Run” is the temporary prototype label. Its three-cell delivery mission tests movement, carrying and camera framing. Squad AI, construction and combat are still unimplemented.
 
 ## Coding framework
 
@@ -30,5 +32,5 @@ From the game folder, run `npm.cmd ci` if dependencies are missing. Use `Play.cm
 - In `src/`, `render.ts` provides shared drawing tools.
 - `terrain.ts`, `landscape.ts`, `textures.ts`, `scenery.ts` build the world.
 - `runner.ts`, `movement.ts`, `controls.ts` handle character, physics, input and demo.
-- `mission.ts` handles cells, beacon and victory.
+- `mission.ts` currently runs the temporary delivery test.
 - `camera.ts` follows the player. `framing.ts` owns presets and sliders.

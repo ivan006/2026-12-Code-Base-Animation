@@ -5,8 +5,10 @@ import { once } from 'node:events'
 
 async function launch() {
   const options = process.argv.slice(2)
-  if (options.length && (options.length !== 1 || options[0] !== '--check')) {
-    throw Error('Usage: node launch.mjs [--check]')
+  const modes = options.filter(arg => arg !== '--check')
+  const mode = modes[0] ?? 'bridge'
+  if (modes.length > 1 || !['normal','http','bridge'].includes(mode)) {
+    throw Error('Usage: node launch.mjs [normal|http|bridge] [--check]')
   }
   const config = new URL('./local.json', import.meta.url)
   const probe = new URL('./probe.lua', import.meta.url)
@@ -18,23 +20,24 @@ async function launch() {
     }
   }
   const {emulator, bios, disc} = paths
-  if (!(await stat(probe)).isFile()) throw Error('Missing probe.lua')
+  if (mode === 'bridge' && !(await stat(probe)).isFile()) throw Error('Missing probe.lua')
   if (disc.toLowerCase().endsWith('.cue')) {
     const cue = await readFile(disc, 'utf8')
     for (const [,track] of cue.matchAll(/^\s*FILE\s+"([^"]+)"/gmi)) {
       if (!(await stat(join(dirname(disc), track))).isFile()) throw Error('Missing track ' + track)
     }
   }
+  const args = ['-interpreter', mode === 'normal' ? '-no-webserver' : '-webserver',
+    '-bios', bios, '-iso', disc]
+  if (mode === 'bridge') args.push('-dofile', 'redux-bridge-probe.lua')
+  args.push('-run')
   if (options.includes('--check')) {
-    console.log('Emulator, BIOS, disc, referenced tracks and Lua probe found.')
+    console.log(JSON.stringify({mode, args}))
     return
   }
   const cwd = dirname(emulator)
-  // Redux resolves -dofile in its own working directory.
-  await copyFile(probe, join(cwd, 'redux-bridge-probe.lua'))
-  const child = spawn(emulator, ['-interpreter', '-webserver', '-bios', bios,
-    '-iso', disc, '-dofile', 'redux-bridge-probe.lua', '-run'],
-    {cwd, detached:true, stdio:'ignore'})
+  if (mode === 'bridge') await copyFile(probe, join(cwd, 'redux-bridge-probe.lua'))
+  const child = spawn(emulator, args, {cwd, detached:true, stdio:'ignore'})
   await once(child, 'spawn')
   child.unref()
 }

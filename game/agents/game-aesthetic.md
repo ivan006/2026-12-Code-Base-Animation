@@ -2,9 +2,9 @@
 
 ## Art direction
 
-Bright, playful low-poly forms. Use geometry for silhouettes and flat repeating textures for detail.
+Use Team Buddies as a reference for playful, low-poly squad action. Keep characters readable in groups. Use geometry for silhouettes and flat repeating textures for detail.
 
-## Runner
+## Player character
 
 One capsule body with a painted face, detached gloves and boots. Keep the shadow and carried cell aligned at both scales.
 
@@ -32,11 +32,11 @@ Short tapered trunks and broad, faceted crowns. Leave sightlines open.
 
 Use a flat patterned lagoon and turquoise sea with sparse highlights.
 
-## Power cells
+## Crates (prototype power cells)
 
 Gold crates with bold contrasting markings. Readable from above and while carried.
 
-## Beacon
+## Beacon (temporary test objective)
 
 Central circular platform with three visible power indicators and a victory beam.
 

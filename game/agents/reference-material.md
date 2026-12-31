@@ -2,7 +2,7 @@
 
 ## Overview
 
-Team Buddies is a gameplay and art reference. Keep Beacon Run’s code and assets original.
+Team Buddies is the reference for the browser project. Distinguish measured behaviour from visual estimates.
 
 ## How to inspect the original
 
@@ -19,7 +19,15 @@ Redux HTTP defaults to 127.0.0.1:8080. Override with `REDUX_PORT`. Timed input a
 
 ## Managing the emulator wisely
 
-Check for an existing window even if HTTP fails. The user closes instances. Avoid duplicates and preserve saves. Use the launcher on a trusted network. It enables the web server and interpreter without test mode. Tell the user when paused. Stop immediately when asked to wait.
+Check for an existing window even if HTTP fails. The user closes instances. Avoid duplicates and preserve saves. Tell the user when paused. Stop immediately when asked to wait.
+
+From the repo’s `game` folder, use one launcher at a time. Close Redux between runs. All use the same interpreter, BIOS and disc without test mode.
+
+- `Start-Redux-Normal.cmd` turns HTTP off and skips the Lua probe.
+- `Start-Redux-HTTP.cmd` uses native HTTP for status, pause, resume and screenshots. No Lua probe.
+- `Start-Redux.cmd` adds the Lua probe to HTTP for pad input, VSync stepping, registers and telemetry.
+
+Redux saves the web-server setting. Use HTTP only on a trusted network. Append `--check` to verify paths and flags without launching.
 
 ## Emulator keyboard controls
 
@@ -36,5 +44,3 @@ Relative to `%USERPROFILE%` on this PC.
 - Archive — `Downloads\pcsx-redux-nightly-36290.20261230.17-x64.zip`
 - BIOS — `Downloads\bios\scph5501.bin`
 - Disc — `Downloads\Team Buddies\Team Buddies (USA)\Team Buddies (USA).cue`. Keep both BIN tracks beside it.
-
-
