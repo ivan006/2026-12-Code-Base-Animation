@@ -1,5 +1,10 @@
 import { el } from './render'
 import { score, interact } from './mission'
+const help = el('help')
+help.onclick = () => {
+  help.setAttribute('aria-expanded', String(document.body.classList.toggle('help')))
+  help.blur()
+}
 const keys = new Set<string>()
 let jumpRequested = false
 export function takeJump() {

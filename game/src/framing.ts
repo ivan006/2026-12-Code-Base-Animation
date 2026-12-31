@@ -1,20 +1,22 @@
 const original = { height: 10.5, distance: 15.5, targetHeight: .6, lookAhead: 2.55, tracking: .82, scale: 1 }
-const closer = { height: 8.5, distance: 12.8, targetHeight: .82, lookAhead: 0, tracking: 1, scale: .66 }
+const closer = { height: 7.8, distance: 10.8, targetHeight: .82, lookAhead: 0, tracking: 1, scale: .57 }
 const tuned = { ...closer }
 export const follow = { ...closer }
 let useOriginal = false
 const panel = document.createElement('aside')
 panel.id = 'framing'
 panel.innerHTML = '<button id="compare"></button><details><summary>Adjust camera</summary><div id="sliders"></div><button id="defaults">Reset B</button></details>'
+panel.hidden = true
 document.body.append(panel)
 const toggle = panel.querySelector('button')!
 function apply(){
  Object.assign(follow, useOriginal ? original : tuned)
  toggle.textContent = useOriginal ? 'A · Original   ⇄   C' : 'B · Closer   ⇄   C'
- toggle.title = 'Switch Beacon Run camera presets (C)'
+ toggle.title = 'Switch Tea Buddies camera presets (C)'
 }
 toggle.onclick = () => { useOriginal = !useOriginal; apply(); toggle.blur() }
 window.addEventListener('keydown', e=>{
+ if(e.code==='KeyF' && !e.repeat)panel.hidden = !panel.hidden
  if(e.code==='KeyC' && !e.repeat && !document.body.classList.contains('overview'))toggle.click()
 })
 function sliders(){

@@ -80,13 +80,17 @@ const boots = [-1, 1].map((s) => ball(navy, s * 0.37, 0.18, 0.09, 0.54, 0.36, 0.
 const gloves = [-1, 1].map((s) => ball(cream, s * 0.98, 1, 0.15, 0.42, 0.47, 0.5, body))
 
 body.rotation.y = Math.PI
-export function animateRunner(time: number, moving: boolean, carrying: boolean) {
+let phase = 0
+export function animateRunner(time: number, distance: number, carrying: boolean, airborne: boolean, landing: number) {
   const p = player.position,
     floor = ground(p.x, p.z)
   shadow.position.set(p.x, floor + 0.064, p.z)
   shadow.rotation.x = Math.atan(ground(p.x, p.z - 0.5) - ground(p.x, p.z + 0.5))
   shadow.rotation.z = Math.atan(ground(p.x + 0.5, p.z) - ground(p.x - 0.5, p.z))
-  const stride = moving ? Math.sin(time * 15) : 0
+  if (!airborne) phase += distance * 2.35
+  const stride = airborne ? 0.65 : Math.sin(phase) * Math.min(1, distance * 15)
+  body.scaling.y = 1 - landing * 0.12
+  body.scaling.x = 1 + landing * 0.07
   boots.forEach((a, i) => (a.position.z = stride * (i ? 1 : -1) * 0.23))
   body.position.y = Math.abs(stride) * 0.09
   gloves.forEach((g, i) => {

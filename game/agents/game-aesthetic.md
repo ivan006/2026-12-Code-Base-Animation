@@ -52,7 +52,7 @@ Small red and cream route markers.
 
 ## Camera
 
-Default B uses runner scale 0.66, height 8.5, distance 12.8, target height 0.82, look-ahead 0, tracking 1 and vertical FOV 0.76 radians. Keep A for comparison.
+Default B uses runner scale 0.57, height 7.8, distance 10.8, target height 0.82, look-ahead 0, tracking 1 and vertical FOV 0.76 radians. Velocity adds a small directional lead. C compares presets and F opens tuning.
 
 ## HUD
 

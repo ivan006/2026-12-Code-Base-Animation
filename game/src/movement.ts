@@ -7,6 +7,8 @@ const p = player.position
 let altitude = 0,
   vy = 0,
   time = 0
+export const velocity = { x: 0, z: 0 }
+let landing = 0
 function traverse(dx: number, dz: number) {
   if (passable(p.x + dx, p.z + dz)) {
     p.x += dx
@@ -23,9 +25,17 @@ export function simulate(dt: number, blockers: V[]) {
   const x = down('D', 'Right') - down('A', 'Left'),
     z = down('W', 'Up') - down('S', 'Down'),
     len = Math.hypot(x, z)
+  const top = held ? 4.7 : 6.6
+  const speed = len ? top / len : 0
+  const response = 1 - Math.exp(-dt * (len ? 18 : 20))
+  velocity.x += (x * speed - velocity.x) * response
+  velocity.z += (z * speed - velocity.z) * response
+  if (Math.hypot(velocity.x, velocity.z) < 0.04) velocity.x = velocity.z = 0
+  const lastX = p.x, lastZ = p.z
+  traverse(velocity.x * dt, velocity.z * dt)
+  if (p.x === lastX) velocity.x = 0
+  if (p.z === lastZ) velocity.z = 0
   if (len) {
-    const speed = ((held ? 4.7 : 6.6) * dt) / len
-    traverse(x * speed, z * speed)
     const angle = Math.atan2(x, z) - body.rotation.y
     body.rotation.y += Math.atan2(Math.sin(angle), Math.cos(angle)) * 0.24
   }
@@ -40,9 +50,11 @@ export function simulate(dt: number, blockers: V[]) {
   }
   vy -= 19 * dt
   altitude = Math.max(0, altitude + vy * dt)
+  landing = Math.max(0, landing - dt * 6)
+  if (!altitude && vy < -2) landing = 1
   if (!altitude) vy = 0
   const floor = ground(p.x, p.z)
   p.y = floor + altitude
-  animateRunner(time, len > 0, !!held)
+  animateRunner(time, Math.hypot(p.x-lastX,p.z-lastZ), !!held, altitude > 0, landing)
   updateMission(time)
 }
