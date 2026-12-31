@@ -1,12 +1,14 @@
-# Overview
+# reference-material.md
+
+## Overview
 
 Team Buddies is a gameplay and art reference. Keep Beacon Run’s code and assets original.
 
-# How to inspect the original
+## How to inspect the original
 
 Compare screenshots before and after short inputs. Check scale, framing, routes and which details are painted. Battle Hill was last saved in slot 1. Verify before loading.
 
-# The emulator-to-command-line bridge
+## The emulator-to-command-line bridge
 
 From the bridge workspace’s `work` folder, run `node ../outputs/redux.mjs status`. Substitute these commands as needed.
 
@@ -15,17 +17,17 @@ From the bridge workspace’s `work` folder, run `node ../outputs/redux.mjs stat
 
 Redux HTTP defaults to 127.0.0.1:8080. Override with `REDUX_PORT`. Timed input and inspection use `probe.lua`. GPU recording remains untested.
 
-# Managing the emulator wisely
+## Managing the emulator wisely
 
 Check for an existing window even if HTTP fails. The user closes instances. Avoid duplicates and preserve saves. Use the launcher on a trusted network. It enables the web server and interpreter without test mode. Tell the user when paused. Stop immediately when asked to wait.
 
-# Emulator keyboard controls
+## Emulator keyboard controls
 
 - Arrows move. Enter starts. Backspace selects.
 - X = Cross, Z = Square, S = Triangle, D = Circle.
 - Q/R = L1/R1, A/F = L2/R2, W/T = L3/R3.
 
-# Where the original game and emulator files are
+## Where the original game and emulator files are
 
 Relative to `%USERPROFILE%` on this PC.
 

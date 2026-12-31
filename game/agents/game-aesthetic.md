@@ -1,55 +1,57 @@
-# Art direction
+# game-aesthetic.md
+
+## Art direction
 
 Bright, playful low-poly forms. Use geometry for silhouettes and flat repeating textures for detail.
 
-# Runner
+## Runner
 
 One capsule body with a painted face, detached gloves and boots. Keep the shadow and carried cell aligned at both scales.
 
-# Walkable hills
+## Walkable hills
 
 Shallow slopes around flat plateaus. Use straight edges, 45° corner cuts and smaller tiers on top.
 
-# Mountains
+## Mountains
 
 Same shape, taller and steeper. Block climbing. Group peaks around passes and sheltered openings. Paint rock streaks, grass fringes and rail motifs directly onto faces.
 
-# Grass and foliage
+## Grass and foliage
 
 Use green gradients and clusters of painted leaves. Keep routes legible.
 
-# Paths and borders
+## Paths and borders
 
 Wrap shallow slopes with tiled cobbles. Vary colours between tiers.
 
-# Trees
+## Trees
 
 Short tapered trunks and broad, faceted crowns. Leave sightlines open.
 
-# Water
+## Water
 
 Use a flat patterned lagoon and turquoise sea with sparse highlights.
 
-# Power cells
+## Power cells
 
 Gold crates with bold contrasting markings. Readable from above and while carried.
 
-# Beacon
+## Beacon
 
 Central circular platform with three visible power indicators and a victory beam.
 
-# Lighthouse
+## Lighthouse
 
 Striped landmark on the raised western plateau.
 
-# Flags
+## Flags
 
 Small red and cream route markers.
 
-# Camera
+## Camera
 
 Default B uses runner scale 0.66, height 8.5, distance 12.8, target height 0.82, look-ahead 0, tracking 1 and vertical FOV 0.76 radians. Keep A for comparison.
 
-# HUD
+## HUD
 
 Compact prompts and progress indicators. Keep the play area clear.
