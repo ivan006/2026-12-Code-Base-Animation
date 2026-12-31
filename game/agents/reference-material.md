@@ -25,7 +25,7 @@ From the repo’s `game` folder, use one launcher at a time. Close Redux between
 
 - `Start-Redux-Normal.cmd` turns HTTP off and skips the Lua probe.
 - `Start-Redux-HTTP.cmd` uses native HTTP for status, pause, resume and screenshots. No Lua probe.
-- `Start-Redux-Quick-Slot1.cmd` starts the full bridge and restores slot 1 for the configured disc. Close Redux first. No saves are written.
+- `Start-Redux-Quick-Slot1.cmd` starts the full bridge, restores slot 1 and verifies that Redux is paused. Close Redux first. No saves are written.
 - `Start-Redux-HTTP-And-Lua-Bridge.cmd` adds the Lua probe to HTTP for pad input, VSync stepping, registers and telemetry.
 
 Redux saves the web-server setting. Use HTTP only on a trusted network. Append `--check` to verify paths and flags without launching.

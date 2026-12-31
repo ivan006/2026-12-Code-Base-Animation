@@ -9,6 +9,15 @@ export function checkClosed() {
   }
 }
 
+async function ensurePaused(request, sleep) {
+  for (let attempt = 0; attempt < 5; attempt++) {
+    await request('execution-flow?function=pause', '')
+    if ((await request('execution-flow')).running === false) return
+    await sleep(100)
+  }
+  throw Error('Redux did not confirm pause. Check the emulator window.')
+}
+
 export async function restoreSlotOne(request = api, sleep = wait) {
   console.log('Waiting for Redux and the current disc’s slot 1...')
   const deadline = Date.now() + 90000
@@ -24,13 +33,17 @@ export async function restoreSlotOne(request = api, sleep = wait) {
       last = error.cause?.code || error.message
     }
     if (ready) {
+      // Stop the clock before restoring, then guard against auto-resume.
+      await ensurePaused(request, sleep)
       // Never retry a load after an ambiguous response.
       const result = await request('state/load?slot=1')
       if (!/load successful/i.test(result)) throw Error('Load not confirmed: ' + result)
-      console.log('Slot 1 restored.')
+      await ensurePaused(request, sleep)
+      console.log('Slot 1 restored and paused.')
       return
     }
     await sleep(750)
   }
   throw Error(last + '. Quick Launch timed out. Redux has been left open.')
 }
+
