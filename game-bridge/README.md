@@ -44,3 +44,7 @@ Optionally append up to eight decimal or hex RAM byte offsets in the first 2 MiB
 With Redux paused, run `node observer.mjs 5 NONE:10 RIGHT:30 NONE:10`. This advances gameplay and presses Right. Each phase is divided into intervals of up to five VSyncs. The result stays paused. Open the printed folder's index.html or run `node observer.mjs report sessions/NAME` to reanalyse saved PNGs and session.json. Patch estimates measure screen movement within ±16 pixels per interval. They cannot isolate player movement.
 
 Run `npm.cmd test` offline.
+
+## Local files
+
+Run commands from the repository’s `game-bridge` folder. Offline test fixtures go to `temp/`. Screenshots, traces and observation reports go to `sessions/`. Both folders are ignored by Git. Keep any sessions you want to analyse later. The launcher still deploys its Lua runtime copy next to the external emulator.

@@ -4,8 +4,8 @@ import { PNG } from 'pngjs'
 import { compare,report } from './analysis.mjs'
 import { plan,capture } from './observer.mjs'
 import { summarize } from './trace.mjs'
-import {mkdtemp} from 'node:fs/promises'
-import {tmpdir} from 'node:os'
+import {mkdir,mkdtemp} from 'node:fs/promises'
+import {fileURLToPath} from 'node:url'
 import {join} from 'node:path'
 test('passive register and RAM changes',()=>{
  const row={tick:1,pc:20,bytes:[8],gpr:[0,1],guestFPS:null,writes:null}
@@ -16,7 +16,9 @@ test('passive register and RAM changes',()=>{
  assert.throws(()=>summarize([row,row]))
 })
 test('timed steps, baseline and report',async()=>{
- const dir=await mkdtemp(join(tmpdir(),'redux-test-'))
+ const root=fileURLToPath(new URL('./temp/',import.meta.url))
+ await mkdir(root,{recursive:true})
+ const dir=await mkdtemp(join(root,'redux-test-'))
  let tick=1
  const command=async ([cmd,key,n])=>{
   if(cmd==='status')return {running:false}
@@ -41,3 +43,4 @@ test('known screen translation',()=>{
  const s=compare(a,b)
  assert.deepEqual([s.dx,s.dy],[3,-2])
 })
+
