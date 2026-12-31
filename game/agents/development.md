@@ -4,15 +4,11 @@
 
 The user calls this project a **Team Buddies browser clone**. The goal is a browser-based squad action and strategy game with crate stacking, construction, team control and combat. Use original code and assets.
 
-The project lives in `%USERPROFILE%\Documents\Github\2026-12-Code-Base-Animation\game`. “Beacon Run” is the temporary prototype label. Its three-cell delivery mission tests movement, carrying and camera framing. Squad AI, construction and combat are still unimplemented.
+The project lives in `%USERPROFILE%\Documents\Github\2026-12-Code-Base-Animation\game`. “Beacon Run” is the temporary prototype label. Its three-crate delivery mission tests movement, carrying and camera framing. Squad AI, construction and combat are still unimplemented.
 
 ## Coding framework
 
 Babylon.js 8, TypeScript, Vite and Node 22. No emulator or Blender needed.
-
-## How to form the world
-
-Define footprints in terrain, build meshes in landscape, paint surfaces in textures and place props in scenery. Keep collision aligned with the visible slopes. Check routes while carrying a cell.
 
 ## How to write game code
 

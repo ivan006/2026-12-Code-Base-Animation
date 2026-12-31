@@ -1,12 +1,14 @@
 # game-aesthetic.md
 
-## Art direction
+## Overview
 
 Use Team Buddies as a reference for playful, low-poly squad action. Keep characters readable in groups. Use geometry for silhouettes and flat repeating textures for detail.
 
+Define footprints in terrain, build meshes in landscape, paint surfaces in textures and place props in scenery. Keep collision aligned with the visible slopes. Check routes while carrying a crate.
+
 ## Player character
 
-One capsule body with a painted face, detached gloves and boots. Keep the shadow and carried cell aligned at both scales.
+One capsule body with a painted face, detached gloves and boots. Keep the shadow and carried crate aligned at both scales.
 
 ## Walkable hills
 
@@ -32,7 +34,7 @@ Short tapered trunks and broad, faceted crowns. Leave sightlines open.
 
 Use a flat patterned lagoon and turquoise sea with sparse highlights.
 
-## Crates (prototype power cells)
+## Crates
 
 Gold crates with bold contrasting markings. Readable from above and while carried.
 

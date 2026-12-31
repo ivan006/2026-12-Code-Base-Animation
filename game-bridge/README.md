@@ -8,7 +8,8 @@ From the repo’s `game` folder, use one launcher at a time. Close Redux between
 
 - `Start-Redux-Normal.cmd` turns HTTP off and skips the Lua probe.
 - `Start-Redux-HTTP.cmd` turns HTTP on and skips the Lua probe.
-- `Start-Redux.cmd` turns HTTP on and loads the full Lua bridge.
+- `Start-Redux-Quick-Slot1.cmd` starts the full bridge and restores slot 1 for the configured disc. Close Redux first. No saves are written.
+- `Start-Redux-HTTP-And-Lua-Bridge.cmd` turns HTTP on and loads the full Lua bridge.
 
 Redux saves the web-server setting. Use HTTP only on a trusted network. Append `--check` to verify paths and flags without launching.
 
@@ -58,4 +59,5 @@ Run `npm.cmd test` offline.
 ## Local files
 
 Run commands from the repository’s `game-bridge` folder. Offline test fixtures go to `temp/`. Screenshots, traces and observation reports go to `sessions/`. Both folders are ignored by Git. Keep any sessions you want to analyse later. The launcher still deploys its Lua runtime copy next to the external emulator.
+
 
