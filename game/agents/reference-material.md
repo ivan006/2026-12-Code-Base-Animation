@@ -15,7 +15,7 @@ From [game-bridge](../../game-bridge/README.md), run `node redux.mjs status`. Of
 - `screen` saves a PNG in ignored `sessions/`. `regs` reads MIPS registers. `caps` checks GPU dump support.
 - `pause` before `step 1` or `press DOWN 6`. Both count VSyncs and leave Redux paused. Use `resume` to continue.
 
-Redux HTTP defaults to 127.0.0.1:8080. Override with `REDUX_PORT`. Timed input and inspection use `probe.lua`. GPU recording remains untested.
+Redux HTTP defaults to 127.0.0.1:8080. Override with `REDUX_PORT`. Timed input and inspection use `probe.lua`. From paused with manual logging off, node gpu.mjs 12 requests overdraw stats with the updated probe. Live overdraw verified at 25 guest FPS with writes every other VSync. Zero writes on one tick alone do not indicate a freeze. Use node gpu.mjs --vram 12 to count changed video memory words. Both advance gameplay without input. New byKind fields count pixel writes per category. From paused, node pair.mjs 2 RIGHT:12 NONE:8 compares against idle and restores a temporary snapshot. Check comparison.json for visual onset and estimated background shifts. See bridge README for recovery.
 
 ## Managing the emulator wisely
 

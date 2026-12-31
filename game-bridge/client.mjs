@@ -7,6 +7,11 @@ export async function api(path,body){
  const r=await fetch('http://127.0.0.1:'+port+'/api/v1/'+path,{
   redirect:'error',signal:AbortSignal.timeout(3000),method:body===undefined?'GET':'POST',body})
  if(!r.ok) throw Error(path+' HTTP '+r.status+(r.status===404?' — load probe.lua in Redux':''))
+ if(path==='gpu/vram/raw'){
+  const bytes=Buffer.from(await r.arrayBuffer())
+  if(![1048576,2097152].includes(bytes.length))throw Error('Unexpected VRAM size')
+  return bytes
+ }
  if(path==='screen/still'){
   const png=Buffer.from(await r.arrayBuffer())
   if(png.subarray(0,8).toString('hex')!=='89504e470d0a1a0a') throw Error('Expected PNG')

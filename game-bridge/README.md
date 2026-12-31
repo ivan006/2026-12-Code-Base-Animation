@@ -46,7 +46,7 @@ Keep local settings, captures, emulator binaries, BIOS, game images and saves ou
 
 ## Passive diagnostics first
 
-Run `node trace.mjs 120` while Redux is running. The Lua probe records up to 600 consecutive VSync samples with no screenshots, controller changes or pauses. The JSON in sessions/ includes PC, 34 register values, guest FPS when supported and last-frame GPU write statistics when available. The bridge does not enable GPU logging. Missing stats are null. Sampling at VSync can repeatedly catch the same interrupt routine. Neither a repeated PC nor zero guest FPS proves a hang.
+Run `node trace.mjs 120` while Redux is running. The Lua probe records up to 600 consecutive VSync samples with no screenshots, controller changes or pauses. The JSON in sessions/ includes PC, 34 register values, guest FPS when supported and last-frame GPU write statistics when available. Passive traces leave GPU logging unchanged. Missing stats are null. Sampling at VSync can repeatedly catch the same interrupt routine. Neither a repeated PC nor zero guest FPS proves a hang.
 
 Optionally append up to eight decimal or hex RAM byte offsets in the first 2 MiB. Values are sampled read-only. Use one trace at a time.
 
@@ -61,3 +61,17 @@ Run `npm.cmd test` offline.
 Run commands from the repository’s `game-bridge` folder. Offline test fixtures go to `temp/`. Screenshots, traces and observation reports go to `sessions/`. Both folders are ignored by Git. Keep any sessions you want to analyse later. The launcher still deploys its Lua runtime copy next to the external emulator.
 
 
+
+## GPU diagnostics
+
+Start paused with manual GPU logging off. Run `node gpu.mjs 12` after loading the updated probe. This enables logging with overdraw for a short no-input step and disables it on exit. A 404 means the probe needs reloading. Pixels counts distinct locations touched and writes includes repeated writes. Null means unavailable. No command dumps are saved.
+
+`node gpu.mjs --vram 12` compares 16-bit video memory words after each single step. Only counts are saved in sessions/. Zero changes can mean repeated values or stale readback. Neither mode proves a freeze.
+
+## Paired trials
+
+Reload the probe first. Start paused with no other probes, controller input or manual logging. Run node pair.mjs 2 RIGHT:12 NONE:8 for an idle control and a matching input sequence sampled every two VSyncs. Each run uses the same temporary snapshot. The bridge restores it at the end. Avoid experiments that write to memory cards. After interruption pause and use node pair.mjs finish before reloading Lua to recover an outstanding snapshot.
+
+Under sessions/pair-*, comparison.json reports the first sampled visual difference, matched-time screen shifts and successive input-frame shifts in pixels. Missing shifts are uncertain. A frame difference can come from any visible object. These are proxies for response timing and camera motion. Compare against an all-NONE pair before attributing changes to input.
+
+With the updated probe, node gpu.mjs 12 also reports byKind pixel writes for polygons, rectangles, lines and transfers. These measure workload. Primitive counts require separate command instrumentation.

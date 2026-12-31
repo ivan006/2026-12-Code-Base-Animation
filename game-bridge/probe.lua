@@ -64,9 +64,14 @@ local function sample()
     local gpu=P.GPU or {}
     local fps=optional(gpu.getGuestFPS)
     local stats=optional(gpu.getOverdrawStats)
-    return string.format('{"tick":%d,"pc":%u,"gpr":[%s],"bytes":[%s],"guestFPS":%s,"pixels":%s,"writes":%s}',
+    local kinds=stats and stats.byKind
+    local function writes(key)
+        local entry=kinds and kinds[key]
+        return number(entry and entry.total)
+    end
+    return string.format('{"tick":%d,"pc":%u,"gpr":[%s],"bytes":[%s],"guestFPS":%s,"pixels":%s,"writes":%s,"byKind":{"polygons":%s,"rectangles":%s,"lines":%s,"transfers":%s}}',
         b.tick,tonumber(r.pc),table.concat(g,","),table.concat(ram,","),number(fps),
-        number(stats and stats.pixels),number(stats and stats.total))
+        number(stats and stats.pixels),number(stats and stats.total),writes("polygons"),writes("rectangles"),writes("lines"),writes("transfers"))
 end
 function b.observe()
     if trace.remaining==0 then return end
@@ -97,3 +102,37 @@ P.WebServer.Handlers.telemetry=function(req)
     return '{"remaining":0,"rows":['..table.concat(trace.rows,",")..']}'
 end
 
+
+-- Explicit diagnostic opt-in. Passive traces never enable the GPU logger.
+P.WebServer.Handlers.gpustats=function(req)
+    local gpu=P.GPU or {}
+    if not gpu.setLogging or not gpu.getOverdrawStats then
+        return '{"error":"This Redux build lacks the GPU logging or overdraw API"}'
+    end
+    if req.method=="POST" or req.method=="HTTP_POST" then
+        if req.body=="enable" then
+            if b.left>0 or trace.remaining>0 then return '{"error":"probe busy"}' end
+            gpu.setLogging(true,true)
+            b.gpuLogging=true
+        elseif req.body=="disable" then
+            if b.gpuLogging then gpu.setLogging(false,false); b.gpuLogging=false end
+        else return '{"error":"unknown GPU action"}' end
+    end
+    return string.format('{"enabledByProbe":%s}',tostring(b.gpuLogging==true))
+end
+
+-- Private snapshot for paired experiments. Never touches numbered slots.
+local baseline
+P.WebServer.Handlers.trial=function(req)
+    if req.method~="POST" and req.method~="HTTP_POST" then return '{"error":"POST required"}' end
+    if b.left>0 or trace.remaining>0 or b.gpuLogging then return '{"error":"probe busy"}' end
+    if req.body=="capture" then
+        if baseline then return '{"error":"trial already active"}' end
+        baseline=P.createSaveState()
+        if not baseline then return '{"error":"capture failed"}' end
+    elseif baseline and (req.body=="reset" or req.body=="finish") then
+        if not P.loadSaveState(baseline) then return '{"error":"restore failed"}' end
+        if req.body=="finish" then baseline=nil end
+    else return '{"error":"missing trial or unknown action"}' end
+    return '{"ok":true}'
+end
