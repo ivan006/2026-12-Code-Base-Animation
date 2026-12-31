@@ -10,9 +10,9 @@ Compare screenshots before and after short inputs. Check scale, framing, routes 
 
 ## The emulator-to-command-line bridge
 
-From the bridge workspace’s `work` folder, run `node ../outputs/redux.mjs status`. Substitute these commands as needed.
+From [tools/redux-bridge](../../tools/redux-bridge/README.md), run `node redux.mjs status`. Substitute commands below.
 
-- `screen` saves a PNG here. `regs` reads MIPS registers. `caps` checks GPU dump support.
+- `screen` saves a PNG in ignored `sessions/`. `regs` reads MIPS registers. `caps` checks GPU dump support.
 - `pause` before `step 1` or `press DOWN 6`. Both count VSyncs and leave Redux paused. Use `resume` to continue.
 
 Redux HTTP defaults to 127.0.0.1:8080. Override with `REDUX_PORT`. Timed input and inspection use `probe.lua`. GPU recording remains untested.
@@ -31,8 +31,9 @@ Check for an existing window even if HTTP fails. The user closes instances. Avoi
 
 Relative to `%USERPROFILE%` on this PC.
 
-- Bridge workspace — `Documents\Codex\2026-12-30\referenced-chatgpt-conversation-this-is-an`
-- Inside it — `outputs\Launch-Redux.cmd`, `outputs\redux.mjs`, `outputs\probe.lua`, `work\redux\pcsx-redux.exe`
+- Bridge — `tools/redux-bridge/` in this repository. See `README.md` and ignored `local.json`.
+- Emulator — `Documents\Codex\2026-12-30\referenced-chatgpt-conversation-this-is-an\work\redux\pcsx-redux.exe`
 - Archive — `Downloads\pcsx-redux-nightly-36290.20261230.17-x64.zip`
 - BIOS — `Downloads\bios\scph5501.bin`
 - Disc — `Downloads\Team Buddies\Team Buddies (USA)\Team Buddies (USA).cue`. Keep both BIN tracks beside it.
+

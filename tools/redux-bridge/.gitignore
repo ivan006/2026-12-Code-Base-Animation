@@ -1,0 +1,8 @@
+/local.json
+/sessions/
+/*.gpd
+/*.bin
+/*.cue
+/*.iso
+/*.exe
+/screen-*.png
